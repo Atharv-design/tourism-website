@@ -3,8 +3,12 @@
   "version": "2.0.0",
   "description": "SAFAR Luxury Worldwide Escapes - MERN with Apollo GraphQL & Google Auth",
   "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
   "scripts": {
-    "build": "npm --prefix client install && npm --prefix client run build",
+    "build": "cd client && npm run build",
     "server": "npm --prefix server start",
     "server:dev": "npm --prefix server run dev",
     "client": "npm --prefix client dev",
@@ -22,6 +26,9 @@
     "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.9.5",
     "nodemailer": "^6.10.0"
+  },
+  "devDependencies": {
+    "vite": "^5.4.11"
   },
   "keywords": [
     "mern",
