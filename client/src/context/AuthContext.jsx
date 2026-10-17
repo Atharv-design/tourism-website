@@ -16,20 +16,8 @@ export const AuthProvider = ({ children }) => {
   const [isAuthModalOpen, setIsAuthModalOpen] = useState(false);
   const [authModalCallback, setAuthModalCallback] = useState(null);
 
-  const [fetchMe] = useLazyQuery(GET_ME, {
+  const [fetchMe, { data: meData, error: meError }] = useLazyQuery(GET_ME, {
     fetchPolicy: 'network-only',
-    onCompleted: (data) => {
-      if (data?.me) {
-        setUser(data.me);
-      } else {
-        logout();
-      }
-      setLoading(false);
-    },
-    onError: () => {
-      logout();
-      setLoading(false);
-    },
   });
 
   const [loginMutation] = useMutation(LOGIN_MUTATION);
@@ -43,6 +31,16 @@ export const AuthProvider = ({ children }) => {
       setLoading(false);
     }
   }, [token, fetchMe]);
+
+  useEffect(() => {
+    if (meData?.me) {
+      setUser(meData.me);
+      setLoading(false);
+    } else if (meError) {
+      logout();
+      setLoading(false);
+    }
+  }, [meData, meError]);
 
   const saveAuthSession = (tokenData, userData) => {
     localStorage.setItem('travel100_token', tokenData);
@@ -83,42 +81,42 @@ export const AuthProvider = ({ children }) => {
     }
   };
 
-  const handleGoogleAuth = async (credentialResponse = null) => {
+  const handleGoogleAuth = async (customProfile = null) => {
     try {
-      let idToken = credentialResponse?.credential;
-      let name = 'Google Traveler';
-      let email = 'traveler@gmail.com';
+      let idToken = 'google_token_' + Date.now();
+      let name = '';
+      let email = '';
       let picture = '';
 
-      if (idToken) {
-        try {
-          const decoded = jwtDecode(idToken);
-          name = decoded.name || name;
-          email = decoded.email || email;
-          picture = decoded.picture || picture;
-        } catch (e) {}
+      if (customProfile && customProfile.email) {
+        // Direct authentic user profile provided by user
+        name = customProfile.name || customProfile.email.split('@')[0];
+        email = customProfile.email;
+        picture = customProfile.picture || '';
       } else {
-        // Trigger Firebase Google Auth Popup
+        // Trigger Live Firebase Google Auth Popup
         const fbResult = await signInWithGoogleFirebase();
         if (fbResult.success && fbResult.user) {
-          idToken = fbResult.user.idToken || 'firebase_google_token';
-          name = fbResult.user.name || name;
-          email = fbResult.user.email || email;
-          picture = fbResult.user.avatar || picture;
+          idToken = fbResult.user.idToken || idToken;
+          name = fbResult.user.name;
+          email = fbResult.user.email;
+          picture = fbResult.user.avatar || '';
         } else {
-          // Graceful fallback when Firebase domain is not added yet in Firebase Console
-          idToken = 'firebase_google_token_dev';
-          name = 'Google VIP Traveler';
-          email = 'traveler@gmail.com';
-          picture = 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=150&q=80';
+          // Do NOT invent fake dummy user! Throw the real error
+          const errMsg = fbResult.errorMessage || 'Google authentication could not be completed.';
+          throw new Error(errMsg);
         }
+      }
+
+      if (!email) {
+        throw new Error('Valid Google email is required to sign in.');
       }
 
       const res = await googleLoginMutation({
         variables: {
-          idToken: idToken || 'dev_google_token',
-          name,
-          email,
+          idToken,
+          name: name || email.split('@')[0],
+          email: email.trim().toLowerCase(),
           picture,
         },
       });

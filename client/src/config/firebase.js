@@ -38,34 +38,31 @@ export async function signInWithGoogleFirebase() {
     return {
       success: true,
       user: {
-        name: user.displayName || 'Google VIP Traveler',
-        email: user.email || 'traveler@gmail.com',
+        name: user.displayName || user.email?.split('@')[0] || 'Traveler',
+        email: user.email,
         avatar: user.photoURL || '',
-        phone: user.phoneNumber || '+91 98765 43210',
+        phone: user.phoneNumber || '',
         idToken,
       },
     };
   } catch (error) {
-    console.warn('Firebase Google Auth notice:', error.code, error.message);
+    console.warn('Firebase Google Auth error:', error.code, error.message);
 
-    // If domain unauthorized in Firebase Console ('auth/unauthorized-domain') or API key invalid:
-    if (
-      error.code === 'auth/unauthorized-domain' ||
-      error.code === 'auth/api-key-not-valid' ||
-      error.code === 'auth/operation-not-allowed' ||
-      error.code === 'auth/invalid-api-key' ||
-      !import.meta.env.VITE_FIREBASE_API_KEY
-    ) {
-      console.info(
-        'ℹ️ Firebase Note: To enable live Firebase Google Auth, ensure http://localhost:3000 and your production domain are added under Firebase Console -> Authentication -> Settings -> Authorized Domains.'
-      );
+    let friendlyMessage = error.message;
+    if (error.code === 'auth/popup-closed-by-user') {
+      friendlyMessage = 'Google Sign-in popup was closed before completing.';
+    } else if (error.code === 'auth/unauthorized-domain') {
+      friendlyMessage = "Firebase Unauthorized Domain: Please add 'localhost' to Firebase Console -> Authentication -> Settings -> Authorized Domains.";
+    } else if (error.code === 'auth/api-key-not-valid' || error.code === 'auth/invalid-api-key' || !import.meta.env.VITE_FIREBASE_API_KEY) {
+      friendlyMessage = 'Firebase Web API Key is not configured yet in client/.env.';
+    } else if (error.code === 'auth/operation-not-allowed') {
+      friendlyMessage = "Google provider is disabled. Please enable 'Google' in Firebase Console -> Authentication -> Sign-in method.";
     }
 
-    // Return structured object so AuthContext can handle gracefully
     return {
       success: false,
       errorCode: error.code,
-      errorMessage: error.message,
+      errorMessage: friendlyMessage,
     };
   }
 }
