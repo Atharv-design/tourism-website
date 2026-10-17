@@ -29,8 +29,8 @@ export const SafarNavbarLogo = ({ isDark = false }) => {
       }, 2400);
     };
 
-    // Recurring interval: trigger every 10 seconds
-    intervalRef.current = setInterval(startFlightPulse, 10000);
+    // Recurring interval: trigger every 5 seconds
+    intervalRef.current = setInterval(startFlightPulse, 5000);
 
     const handleVisibilityChange = () => {
       if (document.hidden) {
