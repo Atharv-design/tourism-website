@@ -50,8 +50,9 @@ async function getExpressApp() {
     context: buildAuthContext,
   });
 
-  app.use('/graphql', apolloHandler);
-  app.use('/api/graphql', apolloHandler);
+  // Handle all GraphQL endpoints whether accessed as /graphql, /api/graphql, or /api/index rewrite
+  app.use(['/graphql', '/api/graphql', '/api/index', '/api'], apolloHandler);
+  app.use(apolloHandler);
 
   return app;
 }
