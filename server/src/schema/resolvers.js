@@ -34,14 +34,52 @@ export const resolvers = {
 
     destination: async (_, { id, slug }) => {
       if (id) return await Destination.findById(id);
-      if (slug) return await Destination.findOne({ slug: slug.toLowerCase() });
+      if (slug) {
+        const cleanSlug = slug.toLowerCase();
+        let dest = await Destination.findOne({ slug: cleanSlug });
+        if (!dest) {
+          const aliasMap = {
+            'amalfi-coast': 'amalfi',
+            'new-york': 'newyork',
+            'new-york-city': 'newyork',
+            'nyc': 'newyork',
+          };
+          if (aliasMap[cleanSlug]) {
+            dest = await Destination.findOne({ slug: aliasMap[cleanSlug] });
+          }
+        }
+        if (!dest) {
+          // Fallback search by regex on slug or name
+          const stripped = cleanSlug.replace(/[^a-z0-9]/g, '');
+          dest = await Destination.findOne({
+            $or: [
+              { slug: new RegExp(cleanSlug.split('-')[0], 'i') },
+              { name: new RegExp(cleanSlug.replace(/-/g, ' '), 'i') }
+            ]
+          });
+        }
+        return dest;
+      }
       return null;
     },
 
     packages: async (_, { destinationId, destinationSlug }) => {
       const filter = {};
       if (destinationId) filter.destinationId = destinationId;
-      if (destinationSlug) filter.destinationSlug = destinationSlug.toLowerCase();
+      if (destinationSlug) {
+        const cleanSlug = destinationSlug.toLowerCase();
+        const aliasMap = {
+          'amalfi-coast': 'amalfi',
+          'new-york': 'newyork',
+          'new-york-city': 'newyork',
+        };
+        const target = aliasMap[cleanSlug] || cleanSlug;
+        filter.$or = [
+          { destinationSlug: cleanSlug },
+          { destinationSlug: target },
+          { destinationSlug: new RegExp(cleanSlug.split('-')[0], 'i') }
+        ];
+      }
       return await Package.find(filter).sort({ price: 1 });
     },
 

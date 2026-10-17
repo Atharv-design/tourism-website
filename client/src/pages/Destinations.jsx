@@ -41,7 +41,7 @@ export const Destinations = () => {
         );
       }
       if (selectedCategory === 'European Culture') {
-        return ['paris', 'switzerland', 'santorini', 'amalfi-coast'].some(
+        return ['paris', 'switzerland', 'santorini', 'amalfi', 'amalfi-coast', 'rome', 'london'].some(
           (k) => dest.slug.includes(k) || dest.name.toLowerCase().includes(k)
         );
       }

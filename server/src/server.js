@@ -30,7 +30,7 @@ const startServer = async () => {
   await server.start();
 
   app.use(cors({
-    origin: '*',
+    origin: (origin, callback) => callback(null, true),
     credentials: true,
   }));
   app.use(express.json());
