@@ -1,0 +1,197 @@
+import React from 'react';
+import { useParams, Link } from 'react-router-dom';
+import { useQuery } from '@apollo/client';
+import { GET_BOOKING } from '../apollo/queries';
+import { CheckCircle2, Clock, Printer, ArrowRight, Compass, ShieldCheck, PhoneCall, Sparkles, AlertCircle } from 'lucide-react';
+import { WhatsAppDispatchCard } from '../components/WhatsAppDispatchCard';
+import { SafarLogo } from '../components/SafarLogo';
+
+export const BookingSuccess = () => {
+  const { id } = useParams();
+
+  const { data, loading, error } = useQuery(GET_BOOKING, {
+    variables: { id },
+  });
+
+  const booking = data?.booking;
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-stone-50 flex items-center justify-center text-amber-600">
+        <div className="w-12 h-12 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  if (error || !booking) {
+    return (
+      <div className="min-h-screen pt-32 text-center text-stone-600 bg-stone-50">
+        <h2 className="text-2xl font-bold mb-4 text-stone-900">Booking Record Not Found</h2>
+        <Link to="/my-bookings" className="text-amber-600 font-bold underline">View All Reservations</Link>
+      </div>
+    );
+  }
+
+  const isPending = booking.bookingStatus === 'Pending';
+  const referenceNumber = booking.bookingReference || `TRV-${booking.id.slice(-8).toUpperCase()}`;
+
+  return (
+    <div className="min-h-screen pt-28 pb-20 max-w-4xl mx-auto px-4 sm:px-6">
+      {/* Success Notification Banner */}
+      <div className={`p-6 sm:p-8 rounded-3xl text-center mb-8 border ${
+        isPending 
+          ? 'bg-amber-500/10 border-amber-500/30 text-amber-950'
+          : 'bg-emerald-50 border-emerald-300 text-emerald-950'
+      }`}>
+        {isPending ? (
+          <Clock className="w-12 h-12 text-amber-600 mx-auto mb-3" />
+        ) : (
+          <CheckCircle2 className="w-12 h-12 text-emerald-600 mx-auto mb-3" />
+        )}
+        <h1 className="text-2xl sm:text-3xl font-extrabold font-serif">
+          {isPending ? 'VIP Booking Request Submitted!' : 'Reservation Confirmed!'}
+        </h1>
+        <p className="text-stone-700 text-sm mt-2 max-w-xl mx-auto leading-relaxed">
+          Your reservation request has been officially logged under reference{' '}
+          <strong className="font-mono text-amber-800 bg-amber-100 px-2 py-0.5 rounded">{referenceNumber}</strong>.
+          Our VIP concierge team will review room availability and contact you within 2 hours.
+        </p>
+      </div>
+
+      {/* Automated WhatsApp Concierge Dispatch Status */}
+      <WhatsAppDispatchCard booking={booking} type="booking" />
+
+      {/* Official Luxury Tax Invoice & Confirmation Dossier */}
+      <div
+        id="printable-invoice"
+        className="p-8 sm:p-12 rounded-3xl bg-white border border-amber-900/15 shadow-xl shadow-amber-900/5 text-stone-900"
+      >
+        {/* Header */}
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 mb-8 border-b border-stone-200/80 gap-4">
+          <div className="flex items-center gap-3">
+            <SafarLogo variant="default" animated={false} showSubtitle={false} />
+          </div>
+
+          <div className="text-left sm:text-right">
+            <span className="text-xs text-stone-500 block">Booking Reference</span>
+            <span className="font-mono text-base font-bold text-amber-700 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-200 inline-block mt-0.5">
+              {referenceNumber}
+            </span>
+            <span className="text-xs text-stone-400 block mt-1.5">
+              Date: {new Date(Number(booking.createdAt) || Date.now()).toLocaleDateString('en-US', { day: 'numeric', month: 'short', year: 'numeric' })}
+            </span>
+          </div>
+        </div>
+
+        {/* Guest & Reservation Specifications */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 mb-8 text-sm">
+          <div className="bg-stone-50/80 border border-stone-200/70 p-5 rounded-2xl">
+            <h4 className="text-xs font-bold text-amber-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5" /> Billed Guest Profile
+            </h4>
+            <p className="text-base font-bold text-stone-900">{booking.guestName}</p>
+            <p className="text-stone-600 text-xs mt-1">{booking.guestEmail}</p>
+            <p className="text-stone-600 text-xs">{booking.guestPhone}</p>
+            {booking.city && <p className="text-stone-500 text-xs mt-1">{booking.city}, {booking.country}</p>}
+          </div>
+
+          <div className="bg-stone-50/80 border border-stone-200/70 p-5 rounded-2xl">
+            <h4 className="text-xs font-bold text-amber-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" /> Booking Specifications
+            </h4>
+            <p className="text-stone-700 text-xs mb-1">
+              <b className="text-stone-900">Dates:</b> {booking.checkIn} to {booking.checkOut}
+            </p>
+            <p className="text-stone-700 text-xs mb-1">
+              <b className="text-stone-900">Occupancy:</b> {booking.guests} Guests ({booking.rooms} {booking.rooms === 1 ? 'Room' : 'Rooms'})
+            </p>
+            <p className="text-stone-700 text-xs mb-1">
+              <b className="text-stone-900">Suite Tier:</b> {booking.roomType}
+            </p>
+            <p className="text-stone-700 text-xs">
+              <b className="text-stone-900">Payment Option:</b> {booking.paymentMethod}
+            </p>
+          </div>
+        </div>
+
+        {/* Special Requests Banner if any */}
+        {booking.specialRequests && (
+          <div className="mb-8 p-4 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs text-amber-900">
+            <span className="font-bold uppercase tracking-wider block mb-1">Special Concierge Requests:</span>
+            <span>{booking.specialRequests}</span>
+          </div>
+        )}
+
+        {/* Package & Service Table */}
+        <div className="overflow-x-auto mb-8">
+          <table className="w-full text-left text-sm border-collapse">
+            <thead>
+              <tr className="border-b border-stone-200 text-stone-500 text-xs uppercase tracking-wider font-semibold">
+                <th className="py-3 px-4">Item Description</th>
+                <th className="py-3 px-4">Luxury Resort / Hotel</th>
+                <th className="py-3 px-4 text-center">Rooms</th>
+                <th className="py-3 px-4 text-right">Estimated Total</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-stone-100">
+              <tr>
+                <td className="py-4 px-4 font-bold text-stone-900">
+                  {booking.package?.packageName || 'VIP Luxury Escapes Package'}
+                </td>
+                <td className="py-4 px-4 text-stone-600">
+                  {booking.package?.hotel || 'Curated 5-Star Hotel'}
+                </td>
+                <td className="py-4 px-4 text-center text-stone-700 font-medium">
+                  {booking.rooms}
+                </td>
+                <td className="py-4 px-4 text-right font-black text-amber-700 font-mono text-base">
+                  ₹{booking.totalPrice?.toLocaleString()}
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        {/* Status & Total Summary */}
+        <div className="p-6 rounded-2xl bg-gradient-to-r from-amber-50/80 to-stone-50 border border-amber-900/15 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Reservation Status</span>
+            <span className={`inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold ${
+              isPending 
+                ? 'bg-amber-100 text-amber-900 border border-amber-300'
+                : 'bg-emerald-100 text-emerald-900 border border-emerald-300'
+            }`}>
+              <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
+              {isPending ? 'Pending Concierge Verification' : booking.bookingStatus}
+            </span>
+            <p className="text-[11px] text-stone-400 mt-1">Payment Status: {booking.paymentStatus || 'Pending Verification'}</p>
+          </div>
+
+          <div className="text-left sm:text-right">
+            <span className="text-xs text-stone-500 uppercase tracking-wider block">Total Estimated Amount</span>
+            <span className="text-2xl sm:text-3xl font-black text-stone-900 font-mono">
+              ₹{booking.totalPrice?.toLocaleString()}
+            </span>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-stone-200">
+          <button
+            onClick={() => window.print()}
+            className="px-6 py-2.5 rounded-full bg-stone-100 hover:bg-stone-200 text-stone-800 text-sm font-semibold flex items-center gap-2 border border-stone-200 transition-colors cursor-pointer"
+          >
+            <Printer className="w-4 h-4 text-stone-600" /> Print / Save PDF
+          </button>
+
+          <Link
+            to="/my-bookings"
+            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-sm font-bold flex items-center gap-2 shadow-md shadow-amber-500/20 transition-all cursor-pointer"
+          >
+            Go to My Bookings <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </div>
+    </div>
+  );
+};

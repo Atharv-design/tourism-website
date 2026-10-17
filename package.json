@@ -1,0 +1,23 @@
+{
+  "name": "tourism-management-mern",
+  "version": "2.0.0",
+  "description": "Travel100 Luxury Tourism Management Platform - MERN with Apollo GraphQL & Google Auth",
+  "scripts": {
+    "server": "npm --prefix server start",
+    "server:dev": "npm --prefix server run dev",
+    "client": "npm --prefix client dev",
+    "client:build": "npm --prefix client run build",
+    "seed": "npm --prefix server run seed"
+  },
+  "keywords": [
+    "mern",
+    "apollo-server",
+    "apollo-client",
+    "graphql",
+    "react",
+    "mongodb",
+    "google-auth"
+  ],
+  "author": "Atharv",
+  "license": "ISC"
+}

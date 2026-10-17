@@ -1,0 +1,387 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body {
+    font-family: 'Lora', Georgia, serif !important;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Lora', Georgia, serif;
+  }
+}
+
+:root {
+  --primary-amber: #D97706;
+  --amber-gold: #F59E0B;
+  --amber-light: #FEF3C7;
+  --bg-offwhite: #FAF8F5;
+  --bg-card-white: #FFFFFF;
+  --text-primary: #1C1917;
+  --text-secondary: #57534E;
+  --border-amber: rgba(245, 158, 11, 0.22);
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  background-color: #FAF8F5;
+  color: #1C1917;
+  font-family: 'Lora', Georgia, serif;
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+/* Amber Light & Off-White Ambient Background */
+.amber-offwhite-bg {
+  background: 
+    radial-gradient(circle at 15% 15%, rgba(254, 243, 199, 0.6) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(253, 230, 138, 0.35) 0%, transparent 40%),
+    #FAF8F5;
+}
+
+/* Luxury Off-White Card */
+.lux-card {
+  background: #FFFFFF;
+  border: 1px solid rgba(245, 158, 11, 0.2);
+  box-shadow: 0 10px 30px rgba(180, 83, 9, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.lux-card:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 18px 45px rgba(180, 83, 9, 0.12), 0 0 25px rgba(245, 158, 11, 0.15);
+  transform: translateY(-4px);
+}
+
+/* Radiant Amber Gold Buttons */
+.btn-amber {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 6px 20px rgba(217, 119, 6, 0.3);
+}
+
+.btn-amber:hover {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  color: #1C1917;
+  box-shadow: 0 8px 25px rgba(217, 119, 6, 0.45);
+  transform: translateY(-2px);
+}
+
+.btn-gold {
+  background: linear-gradient(135deg, #F59E0B 0%, #D97706 100%);
+  color: #FFFFFF;
+  font-weight: 700;
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: 0 4px 18px rgba(217, 119, 6, 0.28);
+}
+
+.btn-gold:hover {
+  background: linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%);
+  color: #1C1917;
+  box-shadow: 0 6px 25px rgba(217, 119, 6, 0.4);
+  transform: translateY(-2px);
+}
+
+.btn-outline-amber {
+  border: 1.5px solid #D97706;
+  color: #D97706;
+  background: rgba(254, 243, 199, 0.3);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline-amber:hover {
+  background: #D97706;
+  color: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(217, 119, 6, 0.3);
+  transform: translateY(-2px);
+}
+
+.btn-outline-gold {
+  border: 1.5px solid #D97706;
+  color: #B45309;
+  background: rgba(254, 243, 199, 0.4);
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-outline-gold:hover {
+  background: #D97706;
+  color: #FFFFFF;
+  box-shadow: 0 4px 20px rgba(217, 119, 6, 0.3);
+  transform: translateY(-2px);
+}
+
+/* 3D Perspective Cinema */
+.perspective-cinema {
+  perspective: 1400px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+/* Hide scrollbar utility */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Custom Amber Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(217, 119, 6, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(217, 119, 6, 0.7);
+}
+
+/* Skeleton Loading Shimmer */
+@keyframes shimmerAnimation {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.skeleton-shimmer {
+  position: relative;
+  overflow: hidden;
+  background-color: #EFE7DE;
+  border-radius: 0.75rem;
+}
+
+.skeleton-shimmer::after {
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  transform: translateX(-100%);
+  background-image: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0,
+    rgba(254, 243, 199, 0.6) 30%,
+    rgba(255, 255, 255, 0.8) 60%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: shimmerAnimation 1.6s infinite;
+  content: '';
+}
+
+/* ============================================================
+   SAFAR ANIMATED LOGO & BRAND IDENTITY
+   ============================================================ */
+
+/* Trail draw animation */
+@keyframes safarTrailDraw {
+  0% {
+    stroke-dashoffset: 380;
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+}
+
+/* Orbit globe reveal */
+@keyframes safarGlobeReveal {
+  0% {
+    stroke-dashoffset: 600;
+    opacity: 0;
+    transform: rotate(-15deg);
+  }
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0.85;
+    transform: rotate(0deg);
+  }
+}
+
+/* Plane smooth flight path */
+@keyframes safarPlaneFlight {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  15% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  85% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Amber beacon pulse */
+@keyframes safarBeaconPulse {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  50% {
+    transform: scale(1.3);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+}
+
+/* Staggered letter reveal */
+@keyframes safarLetterReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    filter: blur(4px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+/* Floating ambient drift for intro badge */
+@keyframes safarBadgeFloat {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-4px);
+  }
+}
+
+.safar-trail-anim {
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+  animation: safarTrailDraw 1.8s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+
+.safar-globe-anim {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  transform-origin: center;
+  animation: safarGlobeReveal 2.2s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.safar-letter {
+  display: inline-block;
+  opacity: 0;
+  animation: safarLetterReveal 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .safar-trail-anim,
+  .safar-globe-anim,
+  .safar-letter {
+    animation: none !important;
+    stroke-dashoffset: 0 !important;
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+  }
+}
+
+/* =========================================================================
+   CINEMATIC HERO POP-IN & AMBIENT VFX KEYFRAMES
+   ========================================================================= */
+
+@keyframes heroPopInLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-40px, 20px, 0) scale(0.94);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 0.95;
+    transform: translate3d(4px, -2px, 0) scale(1.01);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes heroPopInRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(40px, 20px, 0) scale(0.94);
+    filter: blur(8px);
+  }
+  60% {
+    opacity: 0.95;
+    transform: translate3d(-4px, -2px, 0) scale(1.01);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+@keyframes emberDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.8);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(12px, -35px, 0) scale(1.2);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translate3d(-8px, -70px, 0) scale(0.8);
+    opacity: 0.15;
+  }
+}
+
+.animate-pop-in-left {
+  animation: heroPopInLeft 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-pop-in-right {
+  animation: heroPopInRight 0.55s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-ember {
+  animation: emberDrift 6s ease-in-out infinite alternate;
+}
+
