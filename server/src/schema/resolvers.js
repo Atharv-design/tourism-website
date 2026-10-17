@@ -12,6 +12,7 @@ import {
   generateWhatsAppBookingMessage,
   formatWhatsAppPhone,
 } from '../services/whatsappService.js';
+import { sendBookingEmailNotification } from '../services/emailService.js';
 
 const generateToken = (user) => {
   return jwt.sign(
@@ -305,12 +306,13 @@ export const resolvers = {
         bookingStatus: input.paymentMethod === 'Cash on Arrival' ? 'Pending' : 'Confirmed',
       });
 
-      // Dispatch automated WhatsApp notification
+      // Dispatch automated WhatsApp notification & Automated Email
       try {
         const pkg = await Package.findById(input.packageId);
         await sendWhatsAppNotification(booking, 'booking_created', pkg);
+        await sendBookingEmailNotification(booking, 'booking_created', pkg);
       } catch (err) {
-        console.warn('WhatsApp booking dispatch error:', err.message);
+        console.warn('Booking dispatch error:', err.message);
       }
 
       return booking;
@@ -327,12 +329,13 @@ export const resolvers = {
       booking.bookingStatus = 'Cancelled';
       await booking.save();
 
-      // Dispatch automated WhatsApp cancellation notification
+      // Dispatch automated WhatsApp & Email cancellation notifications
       try {
         const pkg = await Package.findById(booking.packageId);
         await sendWhatsAppNotification(booking, 'booking_cancelled', pkg);
+        await sendBookingEmailNotification(booking, 'booking_cancelled', pkg);
       } catch (err) {
-        console.warn('WhatsApp cancellation dispatch error:', err.message);
+        console.warn('Cancellation dispatch error:', err.message);
       }
 
       return booking;

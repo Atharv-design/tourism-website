@@ -59,39 +59,24 @@ export const WhatsAppDispatchCard = ({ booking, type = 'booking' }) => {
           : `A complete luxury booking dossier including voucher link, resort coordinates, guest names, and VIP concierge contacts has been automated for ${displayPhone}.`}
       </p>
 
-      {/* Buttons */}
-      <div className="mt-5 flex flex-wrap items-center gap-3">
-        <a
-          href={whatsappUrl}
-          target="_blank"
-          rel="noopener noreferrer"
-          className={`px-5 py-2.5 rounded-full text-white text-xs font-bold inline-flex items-center gap-2 transition-all shadow-md cursor-pointer ${
-            isCancelled
-              ? 'bg-stone-900 hover:bg-stone-800 shadow-stone-900/20'
-              : 'bg-[#25D366] hover:bg-[#20ba59] shadow-emerald-600/20'
-          }`}
-        >
-          <Send className="w-3.5 h-3.5" />
-          <span>Open in WhatsApp</span>
-          <ExternalLink className="w-3 h-3 opacity-70" />
-        </a>
-
-        <button
-          onClick={handleCopyLink}
-          className="px-4 py-2.5 rounded-full bg-white hover:bg-stone-100 text-stone-700 text-xs font-semibold inline-flex items-center gap-1.5 border border-stone-200 transition-all cursor-pointer shadow-xs"
-        >
-          {copied ? (
-            <>
-              <Check className="w-3.5 h-3.5 text-emerald-600" />
-              <span className="text-emerald-700 font-bold">Link Copied!</span>
-            </>
-          ) : (
-            <>
-              <Copy className="w-3.5 h-3.5 text-stone-500" />
-              <span>Copy Dispatch Link</span>
-            </>
+      {/* Automated Background Dispatch Status Badges */}
+      <div className="mt-5 pt-4 border-t border-stone-200/60 flex flex-wrap items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold border border-emerald-300">
+            <CheckCircle className="w-3.5 h-3.5 text-emerald-600" />
+            WhatsApp Dispatched to {displayPhone} & +91 9372392924
+          </span>
+          {booking.guestEmail && (
+            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold border border-amber-300">
+              <Check className="w-3.5 h-3.5 text-amber-600" />
+              Voucher Emailed to {booking.guestEmail}
+            </span>
           )}
-        </button>
+        </div>
+
+        <span className="text-[11px] font-semibold text-stone-500">
+          Auto-Delivered via Concierge Engine
+        </span>
       </div>
     </div>
   );

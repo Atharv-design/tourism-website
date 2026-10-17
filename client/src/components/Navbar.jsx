@@ -23,13 +23,21 @@ export const Navbar = () => {
     { label: 'Tour Packages', path: '/packages' },
   ];
 
+  const isHome = location.pathname === '/';
+
   return (
-    <nav className="fixed top-0 left-0 w-full z-40 bg-[#F8F4EC]/95 backdrop-blur-xl border-b border-[#E7B15B]/25 transition-all duration-300 shadow-xs">
+    <nav
+      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
+        isHome
+          ? 'bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg shadow-black/25 text-white'
+          : 'bg-[#F8F4EC]/90 backdrop-blur-xl border-b border-[#E7B15B]/25 text-stone-900 shadow-xs'
+      }`}
+    >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
           {/* Persistent SAFAR Navbar Logo with 10s Recurring Flight Animation */}
-          <SafarNavbarLogo />
+          <SafarNavbarLogo isDark={isHome} />
 
           {/* Desktop Nav Links */}
           <div className="hidden md:flex items-center gap-8">
@@ -41,13 +49,13 @@ export const Navbar = () => {
                   to={link.path}
                   className={`text-sm font-semibold transition-all relative py-1 ${
                     isActive
-                      ? 'text-amber-700 font-bold'
-                      : 'text-stone-600 hover:text-amber-600'
+                      ? isHome ? 'text-amber-400 font-bold' : 'text-amber-700 font-bold'
+                      : isHome ? 'text-stone-200 hover:text-amber-300' : 'text-stone-600 hover:text-amber-600'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-amber-500 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.5)]" />
+                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-amber-400 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
                   )}
                 </Link>
               );
@@ -60,7 +68,11 @@ export const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-amber-50/80 border border-amber-300 hover:border-amber-500 transition-colors shadow-xs cursor-pointer"
+                  className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
+                    isHome
+                      ? 'bg-white/10 hover:bg-white/20 border-white/20 text-stone-100 backdrop-blur-md shadow-xs'
+                      : 'bg-amber-50/80 hover:bg-amber-100/80 border-amber-300 hover:border-amber-500 text-stone-800 shadow-xs'
+                  }`}
                 >
                   {user?.avatar ? (
                     <img src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full object-cover border border-amber-400" />
@@ -69,7 +81,7 @@ export const Navbar = () => {
                       {user?.name?.[0]?.toUpperCase() || 'U'}
                     </div>
                   )}
-                  <span className="text-sm font-semibold text-stone-800 hidden sm:inline">{user?.name}</span>
+                  <span className={`text-sm font-semibold hidden sm:inline ${isHome ? 'text-stone-100' : 'text-stone-800'}`}>{user?.name}</span>
                 </button>
 
                 {/* Dropdown Menu */}
@@ -104,7 +116,11 @@ export const Navbar = () => {
             ) : (
               <button
                 onClick={() => openAuthModal()}
-                className="flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-amber-400/60 hover:border-amber-500 hover:bg-amber-50/50 text-stone-800 text-xs sm:text-sm font-bold shadow-xs hover:shadow-sm transition-all cursor-pointer"
+                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs ${
+                  isHome
+                    ? 'bg-white/10 hover:bg-white/20 border-amber-400/50 text-white backdrop-blur-md shadow-amber-900/10'
+                    : 'bg-white hover:bg-amber-50/50 border-amber-400/60 hover:border-amber-500 text-stone-800'
+                }`}
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

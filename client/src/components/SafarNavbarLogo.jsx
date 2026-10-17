@@ -7,7 +7,7 @@ import { Link } from 'react-router-dom';
  * - Automatically pauses when tab is in background or reduced motion is preferred
  * - Clean teardown on unmount
  */
-export const SafarNavbarLogo = () => {
+export const SafarNavbarLogo = ({ isDark = false }) => {
   const [pulseCount, setPulseCount] = useState(0);
   const [isAnimating, setIsAnimating] = useState(false);
   const intervalRef = useRef(null);
@@ -132,19 +132,23 @@ export const SafarNavbarLogo = () => {
 
       {/* Brand Wordmark */}
       <div className="flex flex-col justify-center">
-        <div className="flex items-center gap-0.5 font-serif font-black tracking-[0.22em] leading-none text-[#30261F]">
+        <div className={`flex items-center gap-0.5 font-serif font-black tracking-[0.22em] leading-none ${isDark ? 'text-stone-100' : 'text-[#30261F]'}`}>
           <span className="text-xl sm:text-2xl">S</span>
           <span className="text-xl sm:text-2xl">A</span>
-          <span className="text-xl sm:text-2xl text-[#C58A35]">F</span>
+          <span className="text-xl sm:text-2xl text-[#E7B15B]">F</span>
           <span className="text-xl sm:text-2xl">A</span>
           <span className="text-xl sm:text-2xl">R</span>
 
-          <span className="ml-1.5 px-1.5 py-0.5 rounded text-[8px] font-sans font-bold bg-[#F8F4EC] text-[#C58A35] border border-[#E7B15B]/40 uppercase tracking-widest hidden sm:inline-block">
+          <span className={`ml-1.5 px-1.5 py-0.5 rounded text-[8px] font-sans font-bold uppercase tracking-widest hidden sm:inline-block ${
+            isDark ? 'bg-amber-400/20 text-amber-300 border border-amber-400/40' : 'bg-[#F8F4EC] text-[#C58A35] border border-[#E7B15B]/40'
+          }`}>
             VIP
           </span>
         </div>
 
-        <span className="text-[8px] sm:text-[9px] tracking-[0.25em] uppercase font-sans font-medium text-[#30261F]/65 hidden sm:block mt-0.5">
+        <span className={`text-[8px] sm:text-[9px] tracking-[0.25em] uppercase font-sans font-medium hidden sm:block mt-0.5 ${
+          isDark ? 'text-stone-300/80' : 'text-[#30261F]/65'
+        }`}>
           Luxury Worldwide Escapes
         </span>
       </div>

@@ -292,7 +292,7 @@ export const Home = () => {
         className="relative h-[1350vh] w-full bg-warm-950 select-none overflow-x-clip"
       >
         {/* Sticky Fullscreen 3D Viewport with Warm Ambient Lighting */}
-        <div className="sticky top-0 h-screen w-full flex flex-col justify-between py-6 px-4 sm:px-8 overflow-hidden z-10">
+        <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-0 pb-6 px-4 sm:px-8 overflow-hidden z-10">
 
           {/* =========================================================================
               BACKGROUND DESTINATION SCENES (Warm Atmospheric Tint & Crossfades)
@@ -361,8 +361,8 @@ export const Home = () => {
               TOP SECTION: EXPEDITION STATUS & SEARCH TRIGGER (Unobtrusive)
               ========================================================================= */}
           {!isClimax && (
-            <div className="relative z-20 w-full flex items-center justify-between pointer-events-auto pt-16 sm:pt-20">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-warm-950/80 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-md shadow-lg">
+            <div className="relative z-20 w-full flex items-center justify-between pointer-events-auto pt-[86px] sm:pt-[90px]">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/35 border border-white/15 text-amber-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-xl shadow-xl shadow-black/30">
                 <Compass className="w-3.5 h-3.5 text-gold animate-spin" style={{ animationDuration: '20s' }} />
                 <span>Sanctuary {String(activeStageIndex + 1).padStart(2, '0')} of {numStages}</span>
                 <span className="text-amber-500/50">•</span>
@@ -372,7 +372,7 @@ export const Home = () => {
               <button
                 type="button"
                 onClick={() => setSearchModalOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-warm-950/80 hover:bg-amber-500 hover:text-stone-950 border border-amber-500/40 text-amber-400 font-bold text-xs uppercase tracking-wider backdrop-blur-md shadow-lg transition-all hover:scale-105 cursor-pointer"
+                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/35 hover:bg-amber-500 hover:text-stone-950 border border-white/15 hover:border-amber-400 text-amber-400 font-bold text-xs uppercase tracking-wider backdrop-blur-xl shadow-xl shadow-black/30 transition-all hover:scale-105 cursor-pointer"
               >
                 <Search className="w-3.5 h-3.5 stroke-[2.5]" />
                 <span className="hidden sm:inline">Search Stays & Flights</span>

@@ -86,16 +86,21 @@ export async function sendWhatsAppNotification(booking, type = 'booking_created'
     message = generateWhatsAppBookingMessage(booking, packageName, hotelName);
   }
 
+  const ownerPhone = formatWhatsAppPhone(process.env.OWNER_WHATSAPP || '919372392924');
   const encodedMessage = encodeURIComponent(message);
   const whatsappUrl = `https://api.whatsapp.com/send?phone=${cleanPhone}&text=${encodedMessage}`;
+  const ownerWhatsappUrl = `https://api.whatsapp.com/send?phone=${ownerPhone}&text=${encodedMessage}`;
 
   console.log(`\n======================================================`);
   console.log(`📲 [WHATSAPP AUTOMATION DISPATCH]`);
   console.log(`Event: ${type.toUpperCase()}`);
-  console.log(`Recipient: +${cleanPhone} (${booking.guestName})`);
+  console.log(`Guest Recipient: +${cleanPhone} (${booking.guestName})`);
+  console.log(`Owner Direct Alert: +${ownerPhone} (FamPay Account Owner)`);
   console.log(`Booking Reference: ${booking.bookingReference}`);
   console.log(`Timestamp: ${new Date().toISOString()}`);
-  console.log(`WhatsApp Direct Link: ${whatsappUrl}`);
+  console.log(`WhatsApp Direct Links:`);
+  console.log(`  Guest: ${whatsappUrl}`);
+  console.log(`  Owner: ${ownerWhatsappUrl}`);
   console.log(`======================================================\n`);
 
   // If Twilio or Meta WhatsApp Cloud API credentials are provided in .env, fire API call
