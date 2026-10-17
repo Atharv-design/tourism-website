@@ -7,8 +7,9 @@ import { useAuth } from '../context/AuthContext';
 import {
   Calendar, Users, Building, ShieldCheck, CreditCard,
   CheckCircle, ArrowRight, ArrowLeft, AlertCircle, Tag,
-  Coffee, Sparkles, Check, Info, HeartHandshake, Luggage
+  Coffee, Sparkles, Check, Info, HeartHandshake, Luggage, QrCode
 } from 'lucide-react';
+import { FamPayModal } from '../components/FamPayModal';
 
 export const BookNow = () => {
   const { packageId } = useParams();
@@ -24,6 +25,7 @@ export const BookNow = () => {
   });
 
   const [createBooking, { loading: bookingLoading }] = useMutation(CREATE_BOOKING_MUTATION);
+  const [showFamPayModal, setShowFamPayModal] = useState(false);
 
   // Meal Plan State
   const [mealPlan, setMealPlan] = useState('breakfast'); // 'room_only', 'breakfast', 'all_inclusive'
@@ -58,7 +60,7 @@ export const BookNow = () => {
     rooms: 1,
     idType: 'Aadhar Card',
     idNumber: '4567 8901 2345',
-    paymentMethod: 'UPI',
+    paymentMethod: 'FamPay UPI',
     payOption: 'pay_now', // 'pay_now' or 'pay_later'
     specialRequests: ['King Bed / High Floor', 'Airport Sedan Transfer'],
   });
@@ -117,15 +119,7 @@ export const BookNow = () => {
     });
   };
 
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setFormError('');
-
-    if (!formData.guestName || !formData.guestEmail || !formData.guestPhone) {
-      setFormError('Please fill in all mandatory guest details.');
-      return;
-    }
-
+  const handleBookingSubmit = async (paymentDetails = null) => {
     try {
       const res = await createBooking({
         variables: {
@@ -144,7 +138,8 @@ export const BookNow = () => {
             roomType: `${roomTypeParam} (${mealPlanAddons[mealPlan].name})`,
             idType: formData.idType,
             idNumber: formData.idNumber,
-            paymentMethod: formData.payOption === 'pay_later' ? 'Cash on Arrival' : (formData.paymentMethod === 'Credit Card' ? 'Card' : formData.paymentMethod),
+            paymentMethod: paymentDetails?.paymentMethod || (formData.payOption === 'pay_later' ? 'Cash on Arrival' : formData.paymentMethod),
+            transactionId: paymentDetails?.transactionId || '',
             totalPrice,
             specialRequests: Array.isArray(formData.specialRequests) ? formData.specialRequests.join(', ') : (formData.specialRequests || ''),
           },
@@ -158,6 +153,25 @@ export const BookNow = () => {
       console.error('Booking submission error:', err);
       setFormError(err.message || 'Booking submission failed. Please try again.');
     }
+  };
+
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    setFormError('');
+
+    if (!formData.guestName || !formData.guestEmail || !formData.guestPhone) {
+      setFormError('Please fill in all mandatory guest details.');
+      return;
+    }
+
+    // Open FamPay UPI QR & Animated Tickmark modal for instant payment
+    if (formData.payOption === 'pay_now' || formData.paymentMethod === 'FamPay UPI' || formData.paymentMethod === 'UPI') {
+      setShowFamPayModal(true);
+      return;
+    }
+
+    // Direct submission for Pay on Arrival / Pay Later
+    handleBookingSubmit();
   };
 
   if (pkgLoading) {
@@ -581,13 +595,25 @@ export const BookNow = () => {
                         name="paymentMethod"
                         value={formData.paymentMethod}
                         onChange={handleChange}
-                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs focus:outline-none focus:border-amber-500"
+                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs focus:outline-none focus:border-amber-500 font-medium"
                       >
-                        <option value="UPI">Instant UPI (Google Pay / PhonePe / Paytm / BHIM)</option>
+                        <option value="FamPay UPI">⭐ Instant FamPay UPI (9372392924@fam - QR & Apps)</option>
+                        <option value="UPI">Google Pay / PhonePe / Paytm / BHIM</option>
                         <option value="Card">Credit / Debit Card (Visa, MasterCard, Amex)</option>
                         <option value="Net Banking">Net Banking (HDFC, ICICI, SBI, Axis)</option>
                         <option value="Cash on Arrival">Pay at Luxury Desk Upon Arrival</option>
                       </select>
+                      {formData.payOption === 'pay_now' && (
+                        <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs text-stone-800">
+                          <span className="flex items-center gap-1.5 font-bold text-amber-800">
+                            <QrCode className="w-3.5 h-3.5 text-amber-600" />
+                            Live FamPay QR Ready
+                          </span>
+                          <span className="font-mono text-[11px] font-black text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md border border-amber-300">
+                            9372392924@fam
+                          </span>
+                        </div>
+                      )}
                     </div>
                   </div>
                 </div>
@@ -744,6 +770,19 @@ export const BookNow = () => {
 
         </div>
       </div>
+
+      {/* FamPay Live UPI QR & Animated Tickmark Confirmation Modal */}
+      <FamPayModal
+        isOpen={showFamPayModal}
+        onClose={() => setShowFamPayModal(false)}
+        totalPrice={totalPrice}
+        packageName={pkg?.packageName || 'VIP Luxury Escapes Package'}
+        guestName={`${formData.title} ${formData.guestName}`}
+        onPaymentSuccess={(paymentDetails) => {
+          setShowFamPayModal(false);
+          handleBookingSubmit(paymentDetails);
+        }}
+      />
     </div>
   );
 };

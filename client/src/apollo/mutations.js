@@ -70,6 +70,8 @@ export const CREATE_BOOKING_MUTATION = gql`
       totalPrice
       bookingStatus
       paymentStatus
+      paymentMethod
+      transactionId
       specialRequests
       whatsappUrl
     }

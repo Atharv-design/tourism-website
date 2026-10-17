@@ -101,6 +101,7 @@ export const typeDefs = `#graphql
     paymentMethod: String!
     paymentStatus: String!
     bookingStatus: String!
+    transactionId: String
     whatsappUrl: String
     createdAt: String
   }
@@ -144,6 +145,7 @@ export const typeDefs = `#graphql
     idNumber: String
     specialRequests: [String!]
     paymentMethod: String!
+    transactionId: String
     totalPrice: Float!
   }
 

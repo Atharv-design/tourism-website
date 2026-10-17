@@ -79,8 +79,13 @@ const bookingSchema = new mongoose.Schema({
   },
   paymentMethod: {
     type: String,
-    enum: ['Card', 'UPI', 'Net Banking', 'Cash on Arrival'],
-    default: 'UPI',
+    enum: ['Card', 'UPI', 'Net Banking', 'Cash on Arrival', 'FamPay UPI'],
+    default: 'FamPay UPI',
+  },
+  transactionId: {
+    type: String,
+    default: '',
+    trim: true,
   },
   paymentStatus: {
     type: String,

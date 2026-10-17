@@ -299,9 +299,10 @@ export const resolvers = {
         idNumber: input.idNumber || '',
         specialRequests: input.specialRequests || [],
         totalPrice: input.totalPrice,
-        paymentMethod: input.paymentMethod || 'UPI',
-        paymentStatus: 'Pending Verification',
-        bookingStatus: 'Pending', // Genuine booking-request workflow
+        paymentMethod: input.paymentMethod || 'FamPay UPI',
+        transactionId: input.transactionId || '',
+        paymentStatus: input.paymentMethod === 'Cash on Arrival' ? 'Pending' : 'Confirmed',
+        bookingStatus: input.paymentMethod === 'Cash on Arrival' ? 'Pending' : 'Confirmed',
       });
 
       // Dispatch automated WhatsApp notification

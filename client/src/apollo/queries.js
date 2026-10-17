@@ -167,6 +167,7 @@ export const GET_MY_BOOKINGS = gql`
       paymentMethod
       paymentStatus
       bookingStatus
+      transactionId
       whatsappUrl
       createdAt
       package {
@@ -202,6 +203,7 @@ export const GET_BOOKING = gql`
       paymentMethod
       paymentStatus
       bookingStatus
+      transactionId
       whatsappUrl
       createdAt
       package {

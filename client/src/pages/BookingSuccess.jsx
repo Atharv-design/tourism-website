@@ -111,6 +111,14 @@ export const BookingSuccess = () => {
             <p className="text-stone-700 text-xs">
               <b className="text-stone-900">Payment Option:</b> {booking.paymentMethod}
             </p>
+            {booking.transactionId && (
+              <p className="text-stone-700 text-xs mt-1">
+                <b className="text-stone-900">FamPay UTR:</b>{' '}
+                <span className="font-mono text-emerald-700 font-bold bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">
+                  {booking.transactionId}
+                </span>
+              </p>
+            )}
           </div>
         </div>
 
