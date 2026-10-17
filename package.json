@@ -1,13 +1,27 @@
 {
   "name": "tourism-management-mern",
   "version": "2.0.0",
-  "description": "Travel100 Luxury Tourism Management Platform - MERN with Apollo GraphQL & Google Auth",
+  "description": "SAFAR Luxury Worldwide Escapes - MERN with Apollo GraphQL & Google Auth",
+  "type": "module",
   "scripts": {
+    "build": "npm --prefix client install && npm --prefix client run build",
     "server": "npm --prefix server start",
     "server:dev": "npm --prefix server run dev",
     "client": "npm --prefix client dev",
     "client:build": "npm --prefix client run build",
     "seed": "npm --prefix server run seed"
+  },
+  "dependencies": {
+    "@apollo/server": "^4.11.3",
+    "bcryptjs": "^2.4.3",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "google-auth-library": "^9.15.1",
+    "graphql": "^16.10.0",
+    "jsonwebtoken": "^9.0.2",
+    "mongoose": "^8.9.5",
+    "nodemailer": "^6.10.0"
   },
   "keywords": [
     "mern",
@@ -16,7 +30,8 @@
     "graphql",
     "react",
     "mongodb",
-    "google-auth"
+    "google-auth",
+    "safar"
   ],
   "author": "Atharv",
   "license": "ISC"
