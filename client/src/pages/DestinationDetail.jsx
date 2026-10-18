@@ -244,6 +244,75 @@ export const DestinationDetail = () => {
     };
   };
 
+  // Comprehensive, deeply researched luxury narrative for all destinations
+  const getEnrichedDestinationNarrative = (dest) => {
+    const slug = (dest.slug || dest.name || '').toLowerCase();
+
+    const dossiers = {
+      paris: {
+        atmosphere: 'Spanning the iconic winding banks of the Seine, Paris is an architectural masterpiece defined by Baron Haussmann’s cream-hued limestone façades, tree-shaded boulevards, and ornate wrought-iron balconies. The light of the French capital carries an ethereal silver-gold radiance that reflects off zinc mansard rooftops and historic stone bridges that have linked the Right and Left Banks for over a millennium.',
+        heritage: 'From its origins as the Celtic settlement of Lutetia to the intellectual awakening of the Enlightenment, Paris has stood as the epicenter of Western literature, art, and philosophical thought. Iconic sovereign monuments including the Arc de Triomphe, the luminous Gothic stained-glass windows of Sainte-Chapelle, and the palace galleries of the Louvre narrate centuries of royal dynasties, imperial triumphs, and bohemian revolutions.',
+        lifestyle: 'To experience Paris through a bespoke luxury lens is to unlock private salons in prestigious Place Vendôme jewelry maisons, secure after-hours access to the Mona Lisa, and indulge in multi-Michelin-starred gastronomy curated by master chefs. From sunset champagne cruises aboard private mahogany Seine yachts to legendary palace hotel suites overlooking the sparkling Eiffel Tower, the city remains the quintessential benchmark of refined living.',
+        quote: 'Paris is not a city; it is a world of timeless beauty, where every avenue whispers history and every courtyard guards an artistic secret.'
+      },
+      'amalfi-coast': {
+        atmosphere: 'Carved into dramatic vertical limestone cliffs that plunge precipitously into the azure waters of the Tyrrhenian Sea, the Amalfi Coast stands as one of the Mediterranean’s most celebrated geological and aesthetic wonders. Pastel-hued villas cling effortlessly to sun-drenched coastal terraces draped in bougainvillea, while terraced lemon groves infuse the warm sea breeze with the sweet perfume of sfusato amalfitano.',
+        heritage: 'Once a formidable maritime republic rivaling Venice and Genoa in naval supremacy during the Middle Ages, Amalfi was the birthplace of the Tavole Amalfitane, one of the earliest maritime legal codes in human history. Byzantine-influenced basilicas like the Cathedral of Sant’Andrea and the cliffside gardens of Villa Cimbrone in Ravello have inspired composers, writers, and poets from Wagner to Virginia Woolf for centuries.',
+        lifestyle: 'The coastal lifestyle is epitomized by private Riva mahogany yacht charters skimming past the iconic Faraglioni rocks of Capri, secluded afternoon swims in the emerald grottoes of Li Galli, and sunset aperitifs perched hundreds of feet above the sea at cliffside palace retreats. Evenings celebrate freshly landed Mediterranean sea bass, handmade scialatielli pasta, and chilled artisanal limoncello under starlit pergolas.',
+        quote: 'The Amalfi Coast is a vertical dreamland suspended between azure sky and turquoise sea, where luxury is measured in cliffside panoramas and Mediterranean stillness.'
+      },
+      maldives: {
+        atmosphere: 'A breathtaking constellation of twenty-six natural atolls scattered across 90,000 square kilometers of equatorial Indian Ocean, the Maldives presents one of the planet’s purest marine sanctuaries. Luminous turquoise lagoons, powder-soft coral sandbars, and vibrant barrier reefs create a natural mosaic where sea and sky dissolve into infinite tranquility.',
+        heritage: 'Blessed with a rich seafaring history influenced by ancient maritime trade routes connecting Arabia, South Asia, and East Africa, the islands carry centuries-old legacies of sultanates, master coral-stone craftsmen, and traditional dhoni boatwrights whose handcrafted vessels have navigated treacherous equatorial currents for generations.',
+        lifestyle: 'Synonymous with overwater architectural mastery, the Maldives pioneers ultra-luxury private island seclusion with floating breakfasts, glass-floored villas, personal underwater cellars, and UNESCO-protected manta ray sanctuaries in Baa Atoll. Here, barefoot elegance is elevated into an art form where world-class hospitality meets pristine coral conservation.',
+        quote: 'The Maldives is the world’s ultimate barefoot sanctuary—an archipelago of secluded turquoise dreams where time gently stands still.'
+      },
+      switzerland: {
+        atmosphere: 'Dominated by the soaring granite pyramids of the Matterhorn, the Jungfrau massif, and crystalline glacial lakes, Switzerland is a dramatic amphitheater of pristine alpine majesty. Alpine meadows carpeted in wildflowers yield to pristine snowfields and mirror-still mountain reflections that shift in color with the changing alpine sun.',
+        heritage: 'Forged through centuries of independence, neutrality, and unmatched precision engineering, Swiss cultural heritage harmonizes Germanic, French, and Italian traditions. From historic Belle Époque grand hotels and mountain funiculars dating back to the 19th century to master horology ateliers in the Jura valley, the country embodies timeless craftsmanship.',
+        lifestyle: 'The Swiss luxury experience blends first-class Glacier Express panoramic rail voyages, helicopter glacier landings with vintage champagne, and deep rejuvenation in Peter Zumthor-designed thermal quartzite spas. Epicurean indulgence ranges from artisanal mountain cheese cellars to multi-star Michelin dining in St. Moritz and Zermatt palace hotels.',
+        quote: 'Switzerland represents the pinnacle of alpine majesty and horological perfection—a sanctuary where timeless peaks meet peerless hospitality.'
+      },
+      ladakh: {
+        atmosphere: 'Perched in the trans-Himalayan rain shadow between the Karakoram and Great Himalaya ranges, Ladakh is the breathtaking "Land of High Passes". Here, stark jagged peaks, silent cold-desert valleys, and wind-carved canyons contrast dramatically with azure high-altitude lakes like Pangong Tso and Tso Moriri under impossibly deep blue skies.',
+        heritage: 'Anchored by centuries of Tibetan Buddhist civilization, cliff-hanging gompas such as Thiksey, Diskit, and Hemis house priceless ancient frescoes, sacred thangkas, and centuries of contemplative scholarship. Ancient caravan trade routes through Nubra Valley still echo with the legends of Silk Route merchants and nomadic Changpa pastoralists.',
+        lifestyle: 'Ladakh offers an ultra-exclusive Himalayan sanctuary combining private glamping under celestial night skies, bespoke monastery meditation retreats with high lamas, and private helicopter charters over 18,000-foot passes. Guests savor organic Himalayan apricot delicacies and artisanal butter tea in restored royal heritage residences.',
+        quote: 'Ladakh is the roof of the world, where silence has a sound, mountains touch the heavens, and ancient spiritual traditions endure unchanged.'
+      },
+      bali: {
+        atmosphere: 'The fabled "Island of the Gods" is a lush volcanic paradise where cascading emerald rice terraces meet dramatic black and golden sand coastlines. Mist-shrouded volcanic calderas, sacred river gorges, and ancient banyan trees define a tropical haven infused with spiritual serenity.',
+        heritage: 'Deeply rooted in Balinese Hinduism, the island breathes a living philosophy of Tri Hita Karana—harmony between people, nature, and the spiritual realm. Elaborate cliffside sea temples like Uluwatu and Tanah Lot, sacred water cleansing rituals at Tirta Empul, and classical Gamelan dance traditions create an enchanting cultural tapestry.',
+        lifestyle: 'Ultra-luxurious cliffside villas suspended above crashing Indian Ocean surf, private river-valley bamboo sanctuaries in Ubud, and bespoke wellness retreats featuring holistic Ayurvedic and traditional Jamu herbal therapies. Gastronomy ranges from royal Balinese feast ceremonies to avant-garde organic farm-to-table dining.',
+        quote: 'Bali is a sensory awakening where sacred spirituality, emerald terraces, and warm hospitality create an eternal island sanctuary.'
+      },
+      santorini: {
+        atmosphere: 'Perched along the sheer volcanic rim of a prehistoric sunken caldera, Santorini is the crown jewel of the Cyclades. Whitewashed cubist houses, blue-domed churches, and bougainvillea-framed terraces cascade down dark volcanic cliffs into the azure depths of the Aegean Sea.',
+        heritage: 'Steeped in ancient mythology as the potential inspiration for lost Atlantis, Santorini holds the remarkably preserved Bronze Age ruins of Akrotiri, buried beneath volcanic ash in 1600 BC. Venetian castles and neoclassical captain mansions reflect centuries of Aegean seafaring dominance.',
+        lifestyle: 'Savor private catamaran cruises through volcanic hot springs, private sommelier tastings of crisp Assyrtiko wines grown in volcanic soil baskets, and infinity pool sunsets from secluded Oia cliff suites with uninterrupted Aegean horizons.',
+        quote: 'Santorini is where volcanic fire meets Aegean blue—an iconic amphitheater of sunsets and Cycladic romance.'
+      },
+      kyoto: {
+        atmosphere: 'Surrounded by tranquil forested mountains, Kyoto is Japan’s spiritual and cultural heart. Zen rock gardens, whispering bamboo groves, and weeping cherry blossoms create an atmosphere of meditative mindfulness and aesthetic refinement.',
+        heritage: 'Having served as the imperial capital of Japan for over a millennium until 1868, Kyoto boasts seventeen UNESCO World Heritage monuments, thousands of classical wooden Shinto shrines, gilded Buddhist temples like Kinkaku-ji, and the historic geisha districts of Gion.',
+        lifestyle: 'Experience private tea ceremonies hosted by revered grandmasters, stay in centuries-old luxury ryokans with cypress onsen baths, and savor multi-course Kaiseki haute cuisine crafted from delicate seasonal heirloom Kyoto vegetables.',
+        quote: 'Kyoto is the timeless soul of Japan, where centuries of Zen contemplation and imperial elegance live in every wooden pavilion.'
+      }
+    };
+
+    if (dossiers[slug]) {
+      return dossiers[slug];
+    }
+
+    // High-fidelity fallback narrative for any other destination
+    const locationName = dest.location || dest.country || dest.name;
+    return {
+      atmosphere: `${dest.name} in ${locationName} is blessed with an extraordinary natural topography and distinctive geographical character. From sweeping panoramic vistas to tranquil natural sanctuaries, the landscape offers discerning travelers an immersive sense of place where world-class beauty and serene natural elements converge.`,
+      heritage: `Steeped in centuries of cultural traditions and architectural prowess, ${dest.name} boasts landmarks and historic monuments that reflect its rich heritage. Generations of local craftsmen, artisans, and historical figures have shaped a legacy that resonates through its palaces, cultural quarters, and enduring traditions.`,
+      lifestyle: `The luxury travel experience in ${dest.name} revolves around exclusive access, curated private excursions, and bespoke culinary journeys. Discerning guests enjoy five-star accommodations, private guided tours led by regional historians, and authentic epicurean delights that capture the authentic spirit of ${locationName}.`,
+      quote: `${dest.name} invites the world to discover its exquisite harmony of cultural heritage, breathtaking scenery, and refined hospitality.`
+    };
+  };
+
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
   const nextLightbox = () => setLightboxIndex((prev) => (prev + 1) % galleryImages.length);
@@ -402,9 +471,52 @@ export const DestinationDetail = () => {
                   Global Luxury Destination
                 </span>
               </div>
-              <p className="text-stone-300 leading-relaxed font-light text-base sm:text-lg font-sans">
-                {destination.about}
-              </p>
+
+              {(() => {
+                const narrative = getEnrichedDestinationNarrative(destination);
+                return (
+                  <div className="space-y-6 font-sans">
+                    {/* Primary Atmospheric Paragraph */}
+                    <div className="p-6 rounded-2xl bg-warm-950/60 border border-amber-500/20">
+                      <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-widest block mb-2 font-mono">
+                        01 • Topography & Atmosphere
+                      </span>
+                      <p className="text-stone-200 leading-relaxed font-light text-base sm:text-lg">
+                        {narrative.atmosphere}
+                      </p>
+                    </div>
+
+                    {/* Historical & Cultural Paragraph */}
+                    <div className="p-6 rounded-2xl bg-warm-950/60 border border-amber-500/20">
+                      <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-widest block mb-2 font-mono">
+                        02 • Heritage, Architecture & Soul
+                      </span>
+                      <p className="text-stone-300 leading-relaxed font-light text-sm sm:text-base">
+                        {narrative.heritage}
+                      </p>
+                    </div>
+
+                    {/* Haute Luxury & Curated Pursuits */}
+                    <div className="p-6 rounded-2xl bg-warm-950/60 border border-amber-500/20">
+                      <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-widest block mb-2 font-mono">
+                        03 • The Haute Experience & Gastronomy
+                      </span>
+                      <p className="text-stone-300 leading-relaxed font-light text-sm sm:text-base">
+                        {narrative.lifestyle}
+                      </p>
+                    </div>
+
+                    {/* Pull Quote */}
+                    {narrative.quote && (
+                      <div className="p-6 rounded-2xl bg-gradient-to-r from-amber-500/10 via-amber-500/5 to-transparent border-l-4 border-amber-400 my-4">
+                        <p className="text-base sm:text-lg italic text-amber-200 font-serif font-light leading-relaxed">
+                          "{narrative.quote}"
+                        </p>
+                      </div>
+                    )}
+                  </div>
+                );
+              })()}
 
               {/* Quick Highlights Grid */}
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-amber-500/15 font-sans">
@@ -434,7 +546,7 @@ export const DestinationDetail = () => {
                     </span>
                     <h4 className="text-2xl font-normal text-white mt-1">Featured Resorts & Packages in {destination.name}</h4>
                     <p className="text-xs text-stone-400 mt-1 font-sans font-light">
-                      Choose your package and partner resort first; suite and room selections will be chosen smoothly in step 2.
+                      Browse handcrafted resort packages; selecting an itinerary unlocks its private bedroom suites, curated excursions, and inclusions.
                     </p>
                   </div>
                   <a
@@ -495,12 +607,12 @@ export const DestinationDetail = () => {
                       </div>
 
                       <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-amber-500/15 mt-2">
-                        <span className="text-xs text-stone-400 font-light">Step 1: Choose Package & Hotel</span>
+                        <span className="text-xs text-amber-400/80 font-serif italic tracking-wide">All-Inclusive Luxury Itinerary</span>
                         <Link
                           to={`/packages/${pkg.id}`}
                           className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
                         >
-                          <span>Select Package & Choose Room</span>
+                          <span>Explore Package & Select Room</span>
                           <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                       </div>

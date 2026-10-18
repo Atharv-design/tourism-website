@@ -144,6 +144,8 @@ export const GET_PACKAGE = gql`
         name
         slug
         location
+        places
+        heroImage
       }
     }
   }
