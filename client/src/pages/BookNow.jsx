@@ -226,11 +226,11 @@ export const BookNow = () => {
               </div>
             </div>
 
-            {/* Step 1: Select Meal Plan */}
+            {/* Select Meal Plan */}
             <div className="p-6 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
               <h2 className="text-lg font-bold text-stone-100 mb-3 flex items-center gap-2">
                 <Coffee className="w-5 h-5 text-amber-400" />
-                Step 1: Choose Your Dining & Meal Plan
+                Dining & Haute Meal Plan Experience
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-sans">
                 {Object.entries(mealPlanAddons).map(([key, item]) => (
@@ -260,12 +260,12 @@ export const BookNow = () => {
               </div>
             </div>
 
-            {/* Step 2: Traveler Information Form */}
+            {/* Traveler Information Form */}
             <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
               <div className="flex items-center justify-between pb-4 mb-6 border-b border-amber-500/15">
                 <h2 className="text-lg font-bold text-stone-100 flex items-center gap-2">
                   <Users className="w-5 h-5 text-amber-400" />
-                  Step 2: Primary Guest & Traveler Details
+                  Primary Guest & Reservation Details
                 </h2>
                 <span className="text-xs text-stone-400 font-sans">Fields with * are mandatory</span>
               </div>

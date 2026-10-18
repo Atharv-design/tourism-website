@@ -529,7 +529,7 @@ export const PackageDetail = () => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 bg-warm-950 text-stone-100 font-serif">
+    <div className="min-h-screen pt-28 pb-36 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 bg-warm-950 text-stone-100 font-serif">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs text-stone-400 mb-6 font-sans">
         <Link to="/" className="hover:text-amber-400 transition-colors">Home</Link>
@@ -539,10 +539,8 @@ export const PackageDetail = () => {
         <span className="text-amber-300 font-semibold truncate font-serif">{pkg.packageName}</span>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
-        {/* LEFT 2 COLUMNS: Images and Details */}
-        <div className="lg:col-span-2 space-y-8">
-          {/* Main Cover Image */}
+      <div className="space-y-10">
+        {/* Main Cover Image */}
           <div className="relative h-96 sm:h-[450px] rounded-3xl overflow-hidden bg-warm-900 border border-amber-500/25 shadow-2xl">
             <img
               src={pkg.images?.[0] || '/images/hero/hero1.jpg'}
@@ -816,43 +814,102 @@ export const PackageDetail = () => {
               ))}
             </div>
           </div>
+
+          {/* GRAND ANCHORED RESERVATION SUITE */}
+          <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-warm-900/95 to-warm-950/98 border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              {/* Left Details */}
+              <div className="lg:col-span-7 space-y-4">
+                <div className="flex items-center gap-2">
+                  <span className="text-xs font-semibold text-amber-400 tracking-widest uppercase font-sans">
+                    Reservation Dossier & Confirmation
+                  </span>
+                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500/15 text-amber-300 text-[10px] font-bold border border-amber-500/30">
+                    VIP Confirmed
+                  </span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-bold text-stone-100 font-serif">
+                  {pkg.packageName}
+                </h3>
+                
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3 border-t border-amber-500/15 text-xs font-sans">
+                  <div>
+                    <span className="text-stone-400 block text-[11px]">Selected Suite</span>
+                    <span className="font-semibold text-amber-300 font-serif text-sm truncate block">{currentRoom.type}</span>
+                  </div>
+                  <div>
+                    <span className="text-stone-400 block text-[11px]">Duration</span>
+                    <span className="font-semibold text-stone-100 text-sm block">{pkg.days}D / {pkg.nights}N</span>
+                  </div>
+                  <div>
+                    <span className="text-stone-400 block text-[11px]">Destination</span>
+                    <span className="font-semibold text-stone-100 text-sm block">{pkg.destination?.name || pkg.destinationSlug}</span>
+                  </div>
+                  <div>
+                    <span className="text-stone-400 block text-[11px]">Resort</span>
+                    <span className="font-semibold text-stone-100 text-sm truncate block">{pkg.hotel}</span>
+                  </div>
+                </div>
+              </div>
+
+              {/* Right Booking Action */}
+              <div className="lg:col-span-5 flex flex-col justify-center lg:items-end lg:border-l border-amber-500/15 lg:pl-8 space-y-4">
+                <div>
+                  <span className="text-xs text-stone-400 block lg:text-right font-sans">Total All-Inclusive Investment</span>
+                  <div className="flex items-baseline gap-2 lg:justify-end">
+                    <span className="text-3xl sm:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
+                      ₹{calculatedPrice.toLocaleString()}
+                    </span>
+                    <span className="text-xs text-stone-400 font-sans">/ package</span>
+                  </div>
+                </div>
+
+                <button
+                  onClick={handleBookNow}
+                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-sm font-bold flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer hover:scale-[1.02] transition-all font-sans"
+                >
+                  {isAuthenticated ? (
+                    <>
+                      <span>Proceed to Reservation</span>
+                      <ArrowRight className="w-4 h-4" />
+                    </>
+                  ) : (
+                    <>
+                      <Lock className="w-4 h-4" />
+                      <span>Sign In & Confirm Booking</span>
+                    </>
+                  )}
+                </button>
+
+                <p className="text-[11px] text-stone-400 flex items-center gap-1 font-medium font-sans lg:justify-end">
+                  🔒 Instant confirmation with digital tax invoice
+                </p>
+              </div>
+            </div>
+          </div>
         </div>
 
-        {/* RIGHT 1 COLUMN: Sticky Booking Summary Box */}
-        <div className="lg:col-span-1">
-          <div className="sticky top-28 p-8 rounded-3xl bg-gradient-to-b from-warm-900/95 to-warm-950/98 border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
-            <span className="text-xs font-semibold text-amber-400 tracking-widest uppercase block mb-1 font-sans">
-              Reservation Summary
-            </span>
-            <div className="flex items-baseline gap-2 mb-6">
-              <span className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
-                ₹{calculatedPrice.toLocaleString()}
-              </span>
-              <span className="text-xs text-stone-400 font-sans">/ all inclusive</span>
-            </div>
-
-            <div className="space-y-3 pb-6 mb-6 border-b border-amber-500/15 text-sm font-sans">
-              <div className="flex justify-between text-stone-300">
-                <span>Selected Tier</span>
-                <span className="font-semibold text-amber-300 text-right truncate max-w-[170px]">{currentRoom.type}</span>
+        {/* FIXED DOCKED BOTTOM BOOKING BAR */}
+        <div className="fixed bottom-0 left-0 right-0 z-40 bg-warm-950/95 backdrop-blur-xl border-t border-amber-500/30 px-4 sm:px-8 py-3.5 shadow-[0_-10px_35px_rgba(0,0,0,0.85)]">
+          <div className="max-w-5xl mx-auto flex items-center justify-between gap-4 font-sans">
+            <div className="flex items-center gap-4 truncate">
+              <div className="hidden sm:block">
+                <span className="text-[10px] text-amber-400 font-semibold uppercase tracking-widest block font-mono">Selected Suite</span>
+                <span className="text-sm font-bold text-stone-100 font-serif truncate block">{currentRoom.type}</span>
               </div>
-              <div className="flex justify-between text-stone-300">
-                <span>Destination</span>
-                <span className="font-semibold text-stone-100">{pkg.destination?.name || pkg.destinationSlug}</span>
-              </div>
-              <div className="flex justify-between text-stone-300">
-                <span>Duration</span>
-                <span className="font-semibold text-stone-100">{pkg.days} Days / {pkg.nights} Nights</span>
-              </div>
-              <div className="flex justify-between text-stone-300">
-                <span>Hotel</span>
-                <span className="font-semibold text-stone-100 truncate max-w-[150px]">{pkg.hotel}</span>
+              <div className="h-7 w-[1px] bg-amber-500/20 hidden sm:block" />
+              <div>
+                <span className="text-xs text-stone-400 block sm:inline mr-2">Total Package:</span>
+                <span className="text-lg sm:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
+                  ₹{calculatedPrice.toLocaleString()}
+                </span>
+                <span className="text-[10px] text-stone-400 ml-1">/ all-inclusive</span>
               </div>
             </div>
 
             <button
               onClick={handleBookNow}
-              className="w-full py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-sm font-bold flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer hover:scale-[1.02] transition-all font-sans"
+              className="px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer hover:scale-[1.02] transition-all shrink-0 font-sans"
             >
               {isAuthenticated ? (
                 <>
@@ -862,17 +919,12 @@ export const PackageDetail = () => {
               ) : (
                 <>
                   <Lock className="w-4 h-4" />
-                  <span>Sign In & Confirm Booking</span>
+                  <span>Sign In & Book</span>
                 </>
               )}
             </button>
-
-            <p className="text-[11px] text-center text-stone-400 mt-4 flex items-center justify-center gap-1 font-medium font-sans">
-              🔒 Instant confirmation with digital tax invoice
-            </p>
           </div>
         </div>
       </div>
-    </div>
-  );
-};
+    );
+  };
