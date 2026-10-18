@@ -1,12 +1,7 @@
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
-import { useQuery } from '@apollo/client';
-import { GET_PACKAGES } from '../apollo/queries';
 import { useAuth } from '../context/AuthContext';
 import { LuxeSearchWidget } from '../components/LuxeSearchWidget';
-import { LuxeOffersSection } from '../components/LuxeOffersSection';
-import { PackageCard } from '../components/PackageCard';
-import { PackageCardSkeleton } from '../components/SkeletonLoader';
 import { Footer } from '../components/Footer';
 import {
   Compass, ArrowRight, MapPin, ChevronDown, Star,
@@ -22,7 +17,9 @@ const scrollStages = [
     coords: '3.2028° N, 73.2207° E',
     vibe: 'Indian Ocean • Coral Atoll Sanctuaries',
     tint: 'rgba(245, 158, 11, 0.08)',
-    bg: '/images/destinations/maldives/maldives1.jpg',
+    frameCount: 60,
+    frameDir: '/frames/maldives',
+    bg: '/frames/maldives/frame_01.jpg',
   },
   {
     id: 'switzerland',
@@ -32,27 +29,21 @@ const scrollStages = [
     coords: '46.8182° N, 8.2275° E',
     vibe: 'Swiss Alps • 3,883m Matterhorn Glacier',
     tint: 'rgba(217, 119, 6, 0.09)',
-    bg: 'https://images.unsplash.com/photo-1530122037265-a5f1f91d3b99?auto=format&fit=crop&w=2000&q=85',
-  },
-  {
-    id: 'paris',
-    slug: 'paris',
-    name: 'Paris',
-    tagline: 'City of Lights & Haussmann Romance',
-    coords: '48.8566° N, 2.3522° E',
-    vibe: 'Eiffel View • Haute Gastronomy',
-    tint: 'rgba(245, 158, 11, 0.11)',
-    bg: '/images/destinations/paris/paris1.jpg',
+    frameCount: 60,
+    frameDir: '/frames/switzerland',
+    bg: '/frames/switzerland/frame_01.jpg',
   },
   {
     id: 'dubai',
     slug: 'dubai',
     name: 'Dubai',
-    tagline: 'Futuristic Gold Skyline & Arabian Dunes',
+    tagline: 'Futuristic Miracles, Golden Sand Dunes & Ultra-Luxury',
     coords: '25.2048° N, 55.2708° E',
-    vibe: 'Burj Khalifa Apex • Arabian Desert',
-    tint: 'rgba(234, 179, 8, 0.14)',
-    bg: 'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=2000&q=85',
+    vibe: 'Arabian Gulf • Burj Khalifa Skyline',
+    tint: 'rgba(245, 158, 11, 0.10)',
+    frameCount: 60,
+    frameDir: '/frames/dubai',
+    bg: '/frames/dubai/frame_01.jpg',
   },
   {
     id: 'tokyo',
@@ -62,57 +53,57 @@ const scrollStages = [
     coords: '35.6762° N, 139.6503° E',
     vibe: 'Shinjuku Twilight • Mount Fuji Horizon',
     tint: 'rgba(236, 72, 153, 0.10)',
-    bg: 'https://images.unsplash.com/photo-1503899036084-c55cdd92da26?auto=format&fit=crop&w=2000&q=85',
+    frameCount: 60,
+    frameDir: '/frames/tokyo',
+    bg: '/frames/tokyo/frame_01.jpg',
   },
   {
     id: 'amalfi',
     slug: 'amalfi',
     name: 'Amalfi Coast',
-    tagline: 'Cliffside Pastel Villas & Tyrrhenian Azure',
+    tagline: 'Sun-Drenched Terraces & Italian Riviera Glamour',
     coords: '40.6340° N, 14.6027° E',
-    vibe: 'Positano Cliffs • Mediterranean Sunset',
-    tint: 'rgba(245, 158, 11, 0.10)',
-    bg: 'https://images.unsplash.com/photo-1533105079780-92b9be482077?auto=format&fit=crop&w=2000&q=85',
-  },
-  {
-    id: 'bali',
-    slug: 'bali',
-    name: 'Bali',
-    tagline: 'Emerald Rice Terraces & Sacred Water Temples',
-    coords: '8.3405° S, 115.0920° E',
-    vibe: 'Ubud Sanctuaries • Clifftop Ocean Villas',
-    tint: 'rgba(16, 185, 129, 0.09)',
-    bg: '/images/destinations/bali/bali1.jpg',
+    vibe: 'Tyrrhenian Sea • Positano Cliffside Villas',
+    tint: 'rgba(251, 146, 60, 0.09)',
+    frameCount: 60,
+    frameDir: '/frames/amalfi',
+    bg: '/frames/amalfi/frame_01.jpg',
   },
   {
     id: 'kashmir',
     slug: 'kashmir',
     name: 'Kashmir',
-    tagline: 'Paradise on Earth, Dal Lake & Snow Glaciers',
+    tagline: 'Paradise on Earth, Alpine Meadows & Houseboats',
     coords: '34.0837° N, 74.7973° E',
-    vibe: 'Himalayan Valley • Royal Shikaras',
-    tint: 'rgba(217, 119, 6, 0.08)',
-    bg: '/images/destinations/kashmir/kashmir1.jpg',
-  },
-  {
-    id: 'jaipur',
-    slug: 'jaipur',
-    name: 'Jaipur',
-    tagline: 'The Pink City, Royal Fortresses & Amber Palaces',
-    coords: '26.9124° N, 75.7873° E',
-    vibe: 'Amer Fort • Maharaja Heritage',
-    tint: 'rgba(249, 115, 22, 0.12)',
-    bg: 'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=2000&q=85',
+    vibe: 'Himalayan Crown • Serene Dal Lake Shikaras',
+    tint: 'rgba(16, 185, 129, 0.09)',
+    frameCount: 60,
+    frameDir: '/frames/kashmir',
+    bg: '/frames/kashmir/frame_01.jpg',
   },
   {
     id: 'ladakh',
     slug: 'ladakh',
     name: 'Ladakh',
-    tagline: 'High-Altitude Himalayan Desert & Pangong Tso',
+    tagline: 'Rugged Moonscapes, Cold Deserts & Starlit Skies',
     coords: '34.1526° N, 77.5771° E',
-    vibe: 'Roof of the World • Ancient Monasteries',
-    tint: 'rgba(59, 130, 246, 0.10)',
-    bg: '/images/destinations/ladakh/ladakh1.jpg',
+    vibe: 'High-Altitude Pass • Pangong Tso & Monasteries',
+    tint: 'rgba(59, 130, 246, 0.09)',
+    frameCount: 60,
+    frameDir: '/frames/ladakh',
+    bg: '/frames/ladakh/frame_01.jpg',
+  },
+  {
+    id: 'jaipur',
+    slug: 'jaipur',
+    name: 'Jaipur',
+    tagline: 'Royal Rajputana Splendor & Heritage Forts',
+    coords: '26.9124° N, 75.7873° E',
+    vibe: 'Pink City • Hawa Mahal & Amber Palace',
+    tint: 'rgba(239, 68, 68, 0.09)',
+    frameCount: 60,
+    frameDir: '/frames/jaipur',
+    bg: '/frames/jaipur/frame_01.jpg',
   },
   {
     id: 'iceland',
@@ -122,38 +113,42 @@ const scrollStages = [
     coords: '64.9631° N, 19.0208° W',
     vibe: 'Northern Lights • Geothermal Sanctuaries',
     tint: 'rgba(6, 182, 212, 0.10)',
-    bg: 'https://images.unsplash.com/photo-1504893524553-b855bce32c67?auto=format&fit=crop&w=2000&q=85',
+    frameCount: 60,
+    frameDir: '/frames/iceland',
+    bg: '/frames/iceland/frame_01.jpg',
   },
   {
     id: 'santorini',
     slug: 'santorini',
     name: 'Santorini',
-    tagline: 'Cycladic White Villas & Aegean Sunsets',
+    tagline: 'Cobalt Domes, Whitewashed Cliffs & Aegean Breeze',
     coords: '36.3932° N, 25.4615° E',
-    vibe: 'Oia Caldera • Cobalt Blue Domes',
-    tint: 'rgba(14, 165, 233, 0.11)',
-    bg: 'https://images.unsplash.com/photo-1570077188670-e3a8d69ac5ff?auto=format&fit=crop&w=2000&q=85',
+    vibe: 'Cyclades Archipelago • Oia Sunset Caldera',
+    tint: 'rgba(14, 165, 233, 0.10)',
+    frameCount: 60,
+    frameDir: '/frames/santorini',
+    bg: '/frames/santorini/frame_01.jpg',
   },
   {
     id: 'newyork',
     slug: 'newyork',
     name: 'New York City',
-    tagline: 'Iconic Manhattan Skylines & Central Park Grandeur',
+    tagline: 'The Global Epicenter of Ambition & High Culture',
     coords: '40.7128° N, 74.0060° W',
-    vibe: 'Empire State • 5th Avenue & Broadway',
-    tint: 'rgba(245, 158, 11, 0.10)',
-    bg: 'https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=2000&q=85',
+    vibe: 'Manhattan Skyline • Central Park & 5th Avenue',
+    tint: 'rgba(168, 85, 247, 0.09)',
+    frameCount: 60,
+    frameDir: '/frames/newyork',
+    bg: '/frames/newyork/frame_01.jpg',
   },
 ];
 
 const allFeaturedDestinations = [
   { name: 'Maldives', slug: 'maldives' },
   { name: 'Switzerland', slug: 'switzerland' },
-  { name: 'Paris', slug: 'paris' },
   { name: 'Dubai', slug: 'dubai' },
   { name: 'Tokyo', slug: 'tokyo' },
   { name: 'Amalfi Coast', slug: 'amalfi' },
-  { name: 'Bali', slug: 'bali' },
   { name: 'Kashmir', slug: 'kashmir' },
   { name: 'Ladakh', slug: 'ladakh' },
   { name: 'Jaipur', slug: 'jaipur' },
@@ -164,15 +159,15 @@ const allFeaturedDestinations = [
 
 export const Home = () => {
   const containerRef = useRef(null);
+  const canvasRef = useRef(null);
+  const imageCacheRef = useRef(new Map());
+  const [imagesReady, setImagesReady] = useState(false);
   const navigate = useNavigate();
   const { openAuthModal } = useAuth();
 
   const [scrollProgress, setScrollProgress] = useState(0);
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [searchModalOpen, setSearchModalOpen] = useState(false);
-
-  const { data: pkgData, loading: pkgLoading } = useQuery(GET_PACKAGES);
-  const featuredPackages = pkgData?.packages?.slice(0, 6) || [];
 
   // 1. High Performance Reliable Scroll Listener
   useEffect(() => {
@@ -207,12 +202,50 @@ export const Home = () => {
     };
   }, []);
 
-  // 2. Preload Destination Hero Images
+  // 2. Progressive Frame Preloading Strategy (Instant opening view + background buffering)
   useEffect(() => {
+    let isMounted = true;
+
+    // Immediately load the opening frames of all sanctuaries
     scrollStages.forEach((stage) => {
-      const img = new Image();
-      img.src = stage.bg;
+      for (let f = 1; f <= 3; f++) {
+        const numStr = String(f).padStart(2, '0');
+        const img = new Image();
+        img.src = `${stage.frameDir}/frame_${numStr}.jpg`;
+        const key = `${stage.id}_${f - 1}`;
+        imageCacheRef.current.set(key, img);
+        if (f === 1 && stage.id === scrollStages[0].id) {
+          img.onload = () => {
+            if (isMounted) setImagesReady(true);
+          };
+        }
+      }
     });
+
+    // In background, progressively buffer remaining 60 frames per destination
+    const bufferRemaining = () => {
+      scrollStages.forEach((stage) => {
+        for (let f = 4; f <= stage.frameCount; f++) {
+          const numStr = String(f).padStart(2, '0');
+          const key = `${stage.id}_${f - 1}`;
+          if (!imageCacheRef.current.has(key)) {
+            const img = new Image();
+            img.src = `${stage.frameDir}/frame_${numStr}.jpg`;
+            imageCacheRef.current.set(key, img);
+          }
+        }
+      });
+    };
+
+    if ('requestIdleCallback' in window) {
+      window.requestIdleCallback(bufferRemaining, { timeout: 1500 });
+    } else {
+      setTimeout(bufferRemaining, 300);
+    }
+
+    return () => {
+      isMounted = false;
+    };
   }, []);
 
   // 3. Pointer Parallax
@@ -228,15 +261,13 @@ export const Home = () => {
     setMouseOffset({ x: 0, y: 0 });
   }, []);
 
-  // 4. Stage Calculation across 13 Destinations
-  const climaxThreshold = 0.90;
+  // 4. Stage Calculation across all 11 Signature Destinations
   const numStages = scrollStages.length;
-  const stageSpan = climaxThreshold / numStages;
+  const stageSpan = 1.0 / numStages;
 
-  const effectiveProgress = Math.min(climaxThreshold, scrollProgress);
   const activeStageIndex = Math.min(
     numStages - 1,
-    Math.floor(effectiveProgress / stageSpan)
+    Math.floor(scrollProgress / stageSpan)
   );
   const currentStage = scrollStages[activeStageIndex];
 
@@ -244,9 +275,94 @@ export const Home = () => {
   const stageStart = activeStageIndex * stageSpan;
   const stageFraction = Math.min(1, Math.max(0, (scrollProgress - stageStart) / stageSpan));
 
-  // Climax state
-  const isClimax = scrollProgress >= climaxThreshold;
-  const climaxProgress = Math.min(1, Math.max(0, (scrollProgress - climaxThreshold) / (1 - climaxThreshold)));
+  // 5. Hardware-Accelerated Canvas Live Video Scrubbing & Cross-Dissolve
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d', { alpha: false });
+    if (!ctx) return;
+
+    let animId;
+
+    const render = () => {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      if (w === 0 || h === 0) return;
+
+      if (canvas.width !== w * dpr || canvas.height !== h * dpr) {
+        canvas.width = w * dpr;
+        canvas.height = h * dpr;
+      }
+
+      const cw = canvas.width;
+      const ch = canvas.height;
+
+      const stage = scrollStages[activeStageIndex];
+      if (!stage) return;
+
+      // Calculate frame index: 0 to (frameCount - 1)
+      const frameIndex = Math.min(
+        stage.frameCount - 1,
+        Math.max(0, Math.floor(stageFraction * (stage.frameCount - 1)))
+      );
+
+      // Helper to render image cover (preserving aspect ratio)
+      const drawCover = (img, alpha = 1) => {
+        if (!img || !img.complete || img.naturalWidth === 0) return false;
+        const iw = img.naturalWidth;
+        const ih = img.naturalHeight;
+        const scale = Math.max(cw / iw, ch / ih);
+        const nw = iw * scale;
+        const nh = ih * scale;
+        const ox = (cw - nw) / 2;
+        const oy = (ch - nh) / 2;
+
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, Math.min(1, alpha));
+        ctx.drawImage(img, ox, oy, nw, nh);
+        ctx.restore();
+        return true;
+      };
+
+      // Retrieve primary frame image with progressive fallback
+      let img = imageCacheRef.current.get(`${stage.id}_${frameIndex}`);
+      if (!img || !img.complete || img.naturalWidth === 0) {
+        for (let offset = 1; offset <= 12; offset++) {
+          const fallback = imageCacheRef.current.get(`${stage.id}_${Math.max(0, frameIndex - offset)}`);
+          if (fallback && fallback.complete && fallback.naturalWidth > 0) {
+            img = fallback;
+            break;
+          }
+        }
+        if (!img || !img.complete || img.naturalWidth === 0) {
+          img = imageCacheRef.current.get(`${stage.id}_0`);
+        }
+      }
+
+      // Smooth transition to next sanctuary near the end of stage (0.80 to 1.0)
+      const transitionThreshold = 0.80;
+      const hasNext = activeStageIndex < numStages - 1;
+
+      if (hasNext && stageFraction > transitionThreshold) {
+        // Draw current destination live frame
+        drawCover(img, 1);
+
+        // Blend next destination's opening frame with cinematic dissolve
+        const nextStage = scrollStages[activeStageIndex + 1];
+        const nextImg = imageCacheRef.current.get(`${nextStage.id}_0`);
+        const blend = (stageFraction - transitionThreshold) / (1 - transitionThreshold);
+        drawCover(nextImg, blend);
+      } else {
+        drawCover(img, 1);
+      }
+    };
+
+    animId = requestAnimationFrame(render);
+    return () => {
+      cancelAnimationFrame(animId);
+    };
+  }, [scrollProgress, activeStageIndex, stageFraction, numStages, imagesReady]);
 
   // Navigation shortcuts
   const scrollToStage = (stageIdx) => {
@@ -254,12 +370,6 @@ export const Home = () => {
     const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
     const targetP = stageIdx * stageSpan + stageSpan * 0.3;
     window.scrollTo({ top: targetP * totalScrollable, behavior: 'smooth' });
-  };
-
-  const scrollToClimax = () => {
-    if (!containerRef.current) return;
-    const totalScrollable = containerRef.current.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: totalScrollable, behavior: 'smooth' });
   };
 
   const scrollToTop = () => {
@@ -289,58 +399,34 @@ export const Home = () => {
         ref={containerRef}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative h-[1350vh] w-full bg-warm-950 select-none overflow-x-clip"
+        className="relative h-[1100vh] w-full bg-warm-950 select-none overflow-x-clip"
       >
         {/* Sticky Fullscreen 3D Viewport with Warm Ambient Lighting */}
         <div className="sticky top-0 h-screen w-full flex flex-col justify-between pt-0 pb-6 px-4 sm:px-8 overflow-hidden z-10">
 
           {/* =========================================================================
-              BACKGROUND DESTINATION SCENES (Warm Atmospheric Tint & Crossfades)
+              LIVE VIDEO CANVAS ENGINE (Hardware-Accelerated Frame Scroller)
               ========================================================================= */}
-          {scrollStages.map((stage, idx) => {
-            const thisStageStart = idx * stageSpan;
-            const thisStageEnd = (idx + 1) * stageSpan;
+          <div
+            className="absolute inset-0 transition-transform duration-75 ease-out will-change-transform"
+            style={{
+              transform: `scale(1.02) translate3d(${mouseOffset.x * 0.2}px, ${mouseOffset.y * 0.2}px, 0)`,
+            }}
+          >
+            <canvas
+              ref={canvasRef}
+              className="absolute inset-0 w-full h-full object-cover"
+              style={{
+                filter: 'none',
+              }}
+            />
 
-            let opacity = 0;
-            let scale = 1.05;
-
-            if (scrollProgress >= thisStageStart && scrollProgress < thisStageEnd) {
-              opacity = 1;
-              scale = 1.02 + stageFraction * 0.08;
-            } else if (idx === activeStageIndex + 1 && stageFraction > 0.65) {
-              const blend = (stageFraction - 0.65) / 0.35;
-              opacity = blend;
-              scale = 1.10 - blend * 0.08;
-            } else if (idx === activeStageIndex - 1 && stageFraction < 0.35) {
-              const blend = (0.35 - stageFraction) / 0.35;
-              opacity = blend;
-              scale = 1.02 + (1 - blend) * 0.08;
-            }
-
-            const stageOpacity = isClimax ? Math.max(0, 0.35 - climaxProgress * 0.3) : opacity;
-            const stageFilter = isClimax
-              ? `blur(${12 + climaxProgress * 10}px) brightness(${0.65 - climaxProgress * 0.3})`
-              : 'none';
-
-            return (
-              <div
-                key={stage.id}
-                className="absolute inset-0 bg-cover bg-center transition-opacity duration-300 ease-out will-change-transform"
-                style={{
-                  backgroundImage: `url('${stage.bg}')`,
-                  opacity: stageOpacity,
-                  transform: `scale(${scale}) translate3d(${mouseOffset.x * 0.2}px, ${mouseOffset.y * 0.2}px, 0)`,
-                  filter: stageFilter,
-                }}
-              >
-                {/* Destination subtle atmosphere color tint */}
-                <div
-                  className="absolute inset-0 transition-opacity duration-700"
-                  style={{ backgroundColor: stage.tint }}
-                />
-              </div>
-            );
-          })}
+            {/* Destination Atmospheric Tint */}
+            <div
+              className="absolute inset-0 transition-colors duration-700 pointer-events-none"
+              style={{ backgroundColor: currentStage ? currentStage.tint : 'transparent' }}
+            />
+          </div>
 
           {/* Warm Ambient Vignette Overlays that keep center panoramic view clear */}
           <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/40 to-warm-950/45 pointer-events-none" />
@@ -360,32 +446,30 @@ export const Home = () => {
           {/* =========================================================================
               TOP SECTION: EXPEDITION STATUS & SEARCH TRIGGER (Unobtrusive)
               ========================================================================= */}
-          {!isClimax && (
-            <div className="relative z-20 w-full flex items-center justify-between pointer-events-auto pt-[86px] sm:pt-[90px]">
-              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/35 border border-white/15 text-amber-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-xl shadow-xl shadow-black/30">
-                <Compass className="w-3.5 h-3.5 text-gold animate-spin" style={{ animationDuration: '20s' }} />
-                <span>Sanctuary {String(activeStageIndex + 1).padStart(2, '0')} of {numStages}</span>
-                <span className="text-amber-500/50">•</span>
-                <span className="text-amber-100 font-medium hidden sm:inline">{currentStage.name}</span>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSearchModalOpen(true)}
-                className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/35 hover:bg-amber-500 hover:text-stone-950 border border-white/15 hover:border-amber-400 text-amber-400 font-bold text-xs uppercase tracking-wider backdrop-blur-xl shadow-xl shadow-black/30 transition-all hover:scale-105 cursor-pointer"
-              >
-                <Search className="w-3.5 h-3.5 stroke-[2.5]" />
-                <span className="hidden sm:inline">Search Stays & Flights</span>
-                <span className="sm:hidden">Search</span>
-              </button>
+          <div className="relative z-20 w-full flex items-center justify-between pointer-events-auto pt-[86px] sm:pt-[90px]">
+            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-black/35 border border-white/15 text-amber-300 text-xs font-semibold uppercase tracking-wider backdrop-blur-xl shadow-xl shadow-black/30">
+              <Compass className="w-3.5 h-3.5 text-gold animate-spin" style={{ animationDuration: '20s' }} />
+              <span>Sanctuary {String(activeStageIndex + 1).padStart(2, '0')} of {numStages}</span>
+              <span className="text-amber-500/50">•</span>
+              <span className="text-amber-100 font-medium hidden sm:inline">{currentStage ? currentStage.name : ''}</span>
             </div>
-          )}
+
+            <button
+              type="button"
+              onClick={() => setSearchModalOpen(true)}
+              className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-black/35 hover:bg-amber-500 hover:text-stone-950 border border-white/15 hover:border-amber-400 text-amber-400 font-bold text-xs uppercase tracking-wider backdrop-blur-xl shadow-xl shadow-black/30 transition-all hover:scale-105 cursor-pointer"
+            >
+              <Search className="w-3.5 h-3.5 stroke-[2.5]" />
+              <span className="hidden sm:inline">Search Stays & Flights</span>
+              <span className="sm:hidden">Search</span>
+            </button>
+          </div>
 
           {/* =========================================================================
               ALTERNATING FLOATING POP-UP: LEFT ON EVEN, RIGHT ON ODD
               Center is wide open for unobstructed panoramic landscape view!
               ========================================================================= */}
-          {!isClimax && currentStage && (
+          {currentStage && (
             <div
               key={currentStage.id}
               className={`absolute z-30 bottom-16 sm:bottom-24 max-w-lg pointer-events-auto transition-all ${
@@ -441,222 +525,205 @@ export const Home = () => {
           {/* =========================================================================
               BOTTOM SECTION: EXPEDITION TIMELINE DOTS & SCROLL PROMPT
               ========================================================================= */}
-          {!isClimax && (
-            <div className="relative z-20 pb-2 text-center pointer-events-auto">
-              {/* Interactive Stage Jump Dots */}
-              <div className="flex items-center justify-center gap-1.5 sm:gap-2 max-w-full overflow-x-auto px-2">
-                {scrollStages.map((st, i) => (
-                  <button
-                    key={st.id}
-                    onClick={() => scrollToStage(i)}
-                    title={`Jump to ${st.name}`}
-                    aria-label={`Jump to ${st.name}`}
-                    className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
-                      i === activeStageIndex
-                        ? 'w-8 sm:w-10 bg-amber-500 shadow-[0_0_16px_#F59E0B]'
-                        : 'w-2 bg-warm-800/80 hover:bg-amber-400/60'
-                    }`}
-                  />
-                ))}
+          <div className="relative z-20 pb-2 text-center pointer-events-auto">
+            {/* Interactive Stage Jump Dots */}
+            <div className="flex items-center justify-center gap-1.5 sm:gap-2 max-w-full overflow-x-auto px-2">
+              {scrollStages.map((st, i) => (
                 <button
-                  onClick={scrollToClimax}
-                  title="Jump to Finale Catalog"
-                  aria-label="Jump to Finale Catalog"
-                  className="w-2 h-2 rounded-full bg-warm-800/80 hover:bg-amber-400 transition-colors cursor-pointer"
+                  key={st.id}
+                  onClick={() => scrollToStage(i)}
+                  title={`Jump to ${st.name}`}
+                  aria-label={`Jump to ${st.name}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    i === activeStageIndex
+                      ? 'w-8 sm:w-10 bg-amber-500 shadow-[0_0_16px_#F59E0B]'
+                      : 'w-2 bg-warm-800/80 hover:bg-amber-400/60'
+                  }`}
                 />
-              </div>
-
-              {/* Scroll Navigation Prompt */}
-              <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] text-amber-200/70 font-light animate-bounce">
-                <span>Scroll to journey across 13 sanctuaries</span>
-                <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
-              </div>
+              ))}
             </div>
-          )}
 
-        {/* =========================================================================
-            PHASE 4: GRAND FINALE "EXPLORE DESTINATIONS" PORTAL
-            ========================================================================= */}
-        {isClimax && (
-          <div
-            className="relative z-40 max-w-3xl mx-auto px-4 text-center my-auto transition-all duration-500 ease-out will-change-transform"
-            style={{
-              opacity: climaxProgress,
-              transform: `scale(${0.92 + climaxProgress * 0.08}) translate3d(${mouseOffset.x * 0.1}px, ${mouseOffset.y * 0.1}px, 0)`,
-            }}
-          >
-            <div className="p-8 sm:p-12 md:p-14 rounded-3xl bg-warm-950/95 border-2 border-gold/50 shadow-[0_25px_100px_rgba(245,158,11,0.25)] backdrop-blur-3xl">
-              {/* Compass Crest Icon */}
-              <div className="w-20 h-20 rounded-full bg-gold/10 border border-gold/50 flex items-center justify-center text-gold mx-auto mb-6 shadow-2xl">
-                <Compass className="w-10 h-10 animate-spin" style={{ animationDuration: '16s' }} />
-              </div>
-
-              {/* Accent Badge */}
-              <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-gold/10 border border-gold/30 text-gold text-xs font-bold tracking-widest uppercase mb-3">
-                <Sparkles className="w-3.5 h-3.5" />
-                <span>Curated Luxury Catalog</span>
-              </div>
-
-              {/* Headline */}
-              <h2 className="text-3xl sm:text-5xl md:text-6xl font-extrabold text-white mb-4 tracking-tight">
-                Explore All 15 Destinations
-              </h2>
-
-              {/* Description */}
-              <p className="text-amber-100/90 text-sm sm:text-base font-light mb-7 leading-relaxed max-w-xl mx-auto">
-                Handcrafted global escapes with verified 5-star sanctuaries, 10-photo high-res galleries, 5-day VIP itineraries, and private yachts.
-              </p>
-
-              {/* Clickable Destination Quick-Chips */}
-              <div className="flex flex-wrap items-center justify-center gap-2 mb-8 max-w-xl mx-auto">
-                {allFeaturedDestinations.map((d) => (
-                  <button
-                    key={d.slug}
-                    onClick={() => navigate(`/destinations/${d.slug}`)}
-                    className="px-3 py-1 rounded-full text-xs font-medium bg-warm-900 border border-warm-700 text-amber-100 hover:text-gold hover:border-gold transition-colors cursor-pointer"
-                  >
-                    {d.name}
-                  </button>
-                ))}
-              </div>
-
-              {/* Primary Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                <button
-                  onClick={() => navigate('/destinations')}
-                  className="w-full sm:w-auto px-8 py-4 rounded-full btn-gold text-sm font-bold flex items-center justify-center gap-2.5 shadow-2xl hover:scale-105 transition-transform cursor-pointer"
-                >
-                  Enter Destination Catalog <ArrowRight className="w-4 h-4" />
-                </button>
-
-                <button
-                  onClick={() => navigate('/packages')}
-                  className="w-full sm:w-auto px-8 py-4 rounded-full btn-outline-gold text-sm font-semibold flex items-center justify-center gap-2 backdrop-blur-md hover:scale-105 transition-transform cursor-pointer"
-                >
-                  Browse Tour Packages
-                </button>
-              </div>
-
-              {/* Trust & Guest Safety Note */}
-              <div className="flex items-center justify-center gap-2 text-[11px] text-amber-200/70 uppercase tracking-widest mt-7">
-                <ShieldCheck className="w-4 h-4 text-gold shrink-0" />
-                <span>Free Guest Exploration • Sign in required only for confirmed reservations</span>
-              </div>
-
-              {/* Return to Top Shortcut */}
-              <button
-                onClick={scrollToTop}
-                className="mt-6 inline-flex items-center gap-1.5 text-xs text-amber-200/60 hover:text-gold transition-colors cursor-pointer"
-              >
-                <ArrowUp className="w-3.5 h-3.5" />
-                <span>Back to start</span>
-              </button>
+            {/* Scroll Navigation Prompt */}
+            <div className="mt-2.5 inline-flex items-center gap-1.5 text-[11px] text-amber-200/70 font-light animate-bounce">
+              <span>Scroll to journey across {numStages} bespoke sanctuaries</span>
+              <ChevronDown className="w-3.5 h-3.5 text-amber-400" />
             </div>
           </div>
-        )}
 
-      </div>
+        </div>
       </div> {/* Closes containerRef (3D Scroll Hero) cleanly */}
 
       {/* =========================================================================
           TRAVEL100 LUXE EXPERIENCE (Scrollable Portal Content Below 3D Hero)
           ========================================================================= */}
-      <div className="relative z-30 bg-offwhite-50 text-stone-900 pt-12 border-t border-amber-500/20">
+      {/* =========================================================================
+          SAFAR LUXURY ODYSSEY — BRAND ARCHITECTURE & CREATOR SPOTLIGHT
+          ========================================================================= */}
+      <div className="relative z-30 bg-warm-950 text-stone-100 pt-24 pb-0 border-t border-amber-500/25 overflow-hidden">
         
-        {/* Luxury Search Bar Embedded in Body */}
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30 mb-12">
-          <LuxeSearchWidget />
-        </div>
+        {/* Ambient Warm Golden Glow Orbs */}
+        <div className="absolute top-1/4 -left-48 w-96 h-96 rounded-full bg-amber-500/10 blur-[130px] pointer-events-none" />
+        <div className="absolute top-2/3 -right-48 w-96 h-96 rounded-full bg-yellow-500/10 blur-[140px] pointer-events-none" />
 
-        {/* Exclusive Bank & Promo Perks Strip */}
-        <LuxeOffersSection />
-
-        {/* Featured 5-Star Tour Packages (TRAVEL100 Luxe Selection) */}
-        <section className="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
-            <div>
-              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E7B15B]/15 border border-[#E7B15B]/35 text-[#C58A35] text-xs font-bold uppercase tracking-wider mb-2">
-                <Sparkles className="w-3.5 h-3.5 text-[#C58A35]" /> SAFAR Luxe Curation
-              </div>
-              <h2 className="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">
-                Trending 5-Star Luxury Packages & Stays
-              </h2>
-            </div>
-            <Link
-              to="/packages"
-              className="mt-4 md:mt-0 text-sm font-bold text-[#C58A35] hover:text-[#E7B15B] flex items-center gap-1.5 cursor-pointer"
-            >
-              <span>View All 15+ Packages</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
+        {/* 1. BRAND MANIFESTO & PHILOSOPHY */}
+        <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-24">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-md">
+            <Sparkles className="w-4 h-4 text-amber-400" />
+            <span>The SAFAR Luxury Standard</span>
           </div>
 
-          {pkgLoading ? (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {[1, 2, 3, 4, 5, 6].map((n) => (
-                <PackageCardSkeleton key={n} />
-              ))}
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-              {featuredPackages.map((pkg) => (
-                <PackageCard key={pkg.id} pkg={pkg} />
-              ))}
-            </div>
-          )}
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight uppercase leading-tight mb-6">
+            A New Standard In <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200">Bespoke World Travel</span>
+          </h2>
+
+          <p className="text-base sm:text-lg text-amber-100/80 font-light leading-relaxed max-w-3xl mx-auto">
+            SAFAR is an ultra-exclusive travel atelier engineered for discerning travelers who seek timeless refinement, absolute privacy, and rare global destinations. We replace mass-market package tours with hand-curated private sanctuaries, rare global expeditions, and living visual journeys that ignite true wanderlust before you ever pack your bags.
+          </p>
         </section>
 
-        {/* 4-Pillar Luxury Guarantees */}
-        <section className="py-16 bg-[#F8F4EC]/70 border-t border-[#E7B15B]/20">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="text-center max-w-2xl mx-auto mb-12">
-              <span className="text-xs font-bold text-[#C58A35] uppercase tracking-widest">
-                The SAFAR Luxe Promise
-              </span>
-              <h2 className="text-3xl font-black text-stone-900 mt-1">
-                Why Discerning Travelers Book With Us
-              </h2>
-            </div>
+        {/* 2. WHAT YOU DISCOVER INSIDE (4 CURATED PILLARS) */}
+        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
+          <div className="text-center mb-16">
+            <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">Everything Inside SAFAR</span>
+            <h3 className="text-2xl sm:text-4xl font-extrabold text-white mt-2">What Awaits Your Arrival</h3>
+          </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-              {[
-                {
-                  title: '100% Verified 5★ Stays',
-                  desc: 'Every property is hand-inspected for luxury standards, premium bedding, and world-class hygiene.',
-                  icon: ShieldCheck,
-                },
-                {
-                  title: 'Free 24h Cancellation',
-                  desc: 'Plans change. Cancel up to 24 hours prior to check-in with zero penalty and instant 100% refund.',
-                  icon: CheckCircle,
-                },
-                {
-                  title: 'Book with ₹0 Deposit',
-                  desc: 'Reserve your suite today at guaranteed prices. Pay at the hotel check-in desk upon arrival.',
-                  icon: Palmtree,
-                },
-                {
-                  title: '24/7 Dedicated Butler',
-                  desc: 'Personal WhatsApp concierge for private yacht charters, Michelin reservations, and airport transfers.',
-                  icon: Globe,
-                },
-              ].map((item, idx) => {
-                const Icon = item.icon;
-                return (
-                  <div key={idx} className="p-6 rounded-2xl bg-white border border-amber-500/25 hover:border-amber-500 transition-all shadow-[0_4px_20px_rgba(217,119,6,0.06)] hover:shadow-[0_8px_30px_rgba(217,119,6,0.12)]">
-                    <div className="w-10 h-10 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-600 mb-4">
-                      <Icon className="w-5 h-5" />
-                    </div>
-                    <h3 className="text-base font-bold text-stone-900 mb-1.5">{item.title}</h3>
-                    <p className="text-xs text-stone-600 leading-relaxed">{item.desc}</p>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                icon: Hotel,
+                title: '13 Bespoke Sanctuaries',
+                subtitle: 'Verified 5-Star Luxury',
+                desc: 'From overwater bungalows in Maldives to Alpine chalets in St. Moritz and neon suites in Tokyo. Each with 10-photo 4K galleries.',
+              },
+              {
+                icon: Compass,
+                title: '5-Day VIP Itineraries',
+                subtitle: 'Day-by-Day Master Plans',
+                desc: 'Meticulously crafted private yacht excursions, Michelin chef tables, private chauffeurs, and insider local secrets.',
+              },
+              {
+                icon: ShieldCheck,
+                title: 'Real-Time NPCI Payments',
+                subtitle: 'Automated 12-Digit UTR',
+                desc: 'Direct bank-grade UPI verification with instant reservation confirmation, zero platform fees, and ₹0 deposit arrival options.',
+              },
+              {
+                icon: Globe,
+                title: '24/7 Dedicated Concierge',
+                subtitle: 'Personal Travel Director',
+                desc: 'Around-the-clock WhatsApp support for bespoke requests, private jet connections, custom bookings, and 24h risk-free cancellations.',
+              },
+            ].map((pillar, idx) => {
+              const Icon = pillar.icon;
+              return (
+                <div
+                  key={idx}
+                  className="p-8 rounded-3xl bg-warm-900/60 border border-amber-500/25 hover:border-amber-400/60 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
+                >
+                  <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
+                    <Icon className="w-6 h-6" />
                   </div>
-                );
-              })}
+                  <span className="text-[11px] font-bold text-amber-400/80 uppercase tracking-widest block mb-1">
+                    {pillar.subtitle}
+                  </span>
+                  <h4 className="text-lg font-bold text-white mb-3">{pillar.title}</h4>
+                  <p className="text-xs text-amber-100/70 leading-relaxed font-light">{pillar.desc}</p>
+                </div>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* 3. CREATOR & ARCHITECT SHOWCASE (Crafted by Atharv .R. Gupta) */}
+        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
+          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border-2 border-amber-500/30 shadow-[0_25px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
+            <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+              
+              {/* Creator Crest / Monogram */}
+              <div className="shrink-0 relative">
+                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 p-0.5 shadow-2xl shadow-amber-500/30 flex items-center justify-center">
+                  <div className="w-full h-full rounded-[22px] bg-warm-950 flex flex-col items-center justify-center">
+                    <span className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-200">
+                      A
+                    </span>
+                    <span className="text-[9px] text-amber-400/80 font-bold tracking-widest uppercase mt-0.5">
+                      CREATOR
+                    </span>
+                  </div>
+                </div>
+                <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center shadow-lg">
+                  <Sparkles className="w-4 h-4" />
+                </div>
+              </div>
+
+              {/* Bio & Vision */}
+              <div className="flex-1">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-bold uppercase tracking-wider mb-2">
+                  <span>Architect & Lead Engineer</span>
+                </div>
+                <h3 className="text-2xl sm:text-3xl font-black text-white">
+                  Crafted & Engineered by <span className="text-amber-400">Atharv .R. Gupta</span>
+                </h3>
+                <p className="text-xs sm:text-sm text-amber-100/80 font-light mt-3 leading-relaxed">
+                  SAFAR is designed as a masterclass in modern digital craftsmanship. Combining a Full-Stack MERN architecture with Apollo GraphQL, real-time banking verification, and an ultra-fluid 60fps canvas scrollytelling engine — built to deliver the absolute pinnacle of luxury web experiences.
+                </p>
+
+                {/* Tech & Craft Badges */}
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-5">
+                  {[
+                    'Full-Stack MERN Architecture',
+                    'Apollo GraphQL Engine',
+                    '60fps Live Video Canvas',
+                    'Real-Time NPCI / FamPay Integration',
+                    'Tailwind & Editorial Glassmorphism',
+                  ].map((tag, i) => (
+                    <span
+                      key={i}
+                      className="px-3 py-1 rounded-full text-[11px] font-medium bg-warm-900 border border-amber-500/30 text-amber-200/90"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
             </div>
           </div>
         </section>
 
-        {/* Luxury Footer */}
+        {/* 4. GRAND GATEWAY TO DESTINATIONS & PACKAGES */}
+        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-24">
+          <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-r from-amber-500/10 via-amber-500/15 to-yellow-500/10 border border-amber-500/40 backdrop-blur-2xl">
+            <h3 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight mb-4">
+              Step Inside The Full Odyssey
+            </h3>
+            <p className="text-xs sm:text-sm text-amber-100/80 font-light max-w-xl mx-auto mb-8 leading-relaxed">
+              Ready to explore? All 13 global destinations, verified 5-star packages, detailed itineraries, and secure reservations await inside the private catalog.
+            </p>
+
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+              <button
+                type="button"
+                onClick={() => navigate('/destinations')}
+                className="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_10px_35px_rgba(245,158,11,0.45)] hover:scale-105 transition-all cursor-pointer"
+              >
+                <span>Enter Destination Catalog</span>
+                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => navigate('/packages')}
+                className="w-full sm:w-auto px-9 py-4 rounded-full bg-warm-900/90 hover:bg-warm-850 text-amber-200 hover:text-white border border-amber-500/50 hover:border-amber-400 text-sm font-bold flex items-center justify-center gap-2 backdrop-blur-xl shadow-lg hover:scale-105 transition-all cursor-pointer"
+              >
+                <span>Explore Tour Packages</span>
+              </button>
+            </div>
+          </div>
+        </section>
+
+        {/* Luxury Dark Footer */}
         <Footer />
       </div>
     </div>

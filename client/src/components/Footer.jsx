@@ -61,33 +61,33 @@ export const Footer = () => {
             </ul>
           </div>
 
-          {/* VIP Concierge & Newsletter */}
-          <div className="space-y-4">
-            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800 mb-2">VIP Concierge & Deals</h4>
-            <p className="text-xs text-stone-500 leading-relaxed">
-              Subscribe to unlock private secret villa discounts, complimentary yacht charters, and member upgrades.
-            </p>
-            <div className="flex gap-2">
-              <input
-                type="email"
-                placeholder="Enter your VIP email"
-                className="w-full px-3.5 py-2.5 rounded-xl bg-white border border-amber-300 text-stone-900 text-xs focus:outline-none focus:border-amber-600 shadow-xs"
-              />
-              <button
-                type="button"
-                className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white font-bold text-xs uppercase shadow-sm cursor-pointer"
-              >
-                <Send className="w-3.5 h-3.5" />
-              </button>
+          {/* Architect & Creator Profile */}
+          <div className="space-y-3.5">
+            <h4 className="text-xs font-bold uppercase tracking-wider text-amber-800 flex items-center gap-1.5">
+              <Sparkles className="w-3.5 h-3.5 text-amber-600" /> Platform Architect
+            </h4>
+            <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-400/30">
+              <div className="flex items-center gap-3 mb-2">
+                <div className="w-9 h-9 rounded-full bg-gradient-to-br from-amber-500 to-amber-700 text-white font-black text-sm flex items-center justify-center shadow-md">
+                  A
+                </div>
+                <div>
+                  <h5 className="text-sm font-extrabold text-stone-900 leading-tight">Atharv .R. Gupta</h5>
+                  <span className="text-[11px] font-semibold text-amber-700">Lead Engineer & Creator</span>
+                </div>
+              </div>
+              <p className="text-xs text-stone-600 leading-relaxed font-normal">
+                Architect of SAFAR Worldwide Luxury. Engineered with modern MERN architecture, Apollo GraphQL, and live 60fps canvas scrollytelling.
+              </p>
             </div>
-            <div className="pt-2 text-xs text-stone-600 space-y-1">
+            <div className="text-xs text-stone-600 space-y-1.5 pt-1">
               <div className="flex items-center gap-2">
-                <Phone className="w-3.5 h-3.5 text-amber-600" />
-                <span>24/7 Butler: +91 98765 43210</span>
+                <ShieldCheck className="w-3.5 h-3.5 text-amber-600" />
+                <span>Verified Independent Engineering</span>
               </div>
               <div className="flex items-center gap-2">
-                <Mail className="w-3.5 h-3.5 text-amber-600" />
-                <span>concierge@travel100.vip</span>
+                <Sparkles className="w-3.5 h-3.5 text-amber-600" />
+                <span>Handcrafted with Full-Stack Passion</span>
               </div>
             </div>
           </div>
@@ -97,7 +97,7 @@ export const Footer = () => {
         {/* Bottom Copyright & Security Seal */}
         <div className="pt-8 border-t border-[#E7B15B]/20 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#30261F]/60">
           <div>
-            &copy; {new Date().getFullYear()} <span className="font-bold text-[#30261F]">SAFAR VIP</span>. All rights reserved. Handcrafted Worldwide Luxury.
+            &copy; {new Date().getFullYear()} <span className="font-bold text-[#30261F]">SAFAR VIP</span>. Crafted by <span className="font-bold text-amber-800">Atharv .R. Gupta</span>.
           </div>
           <div className="flex items-center gap-4 text-stone-600">
             <span>256-Bit SSL Encrypted</span>
