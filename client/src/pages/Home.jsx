@@ -466,61 +466,129 @@ export const Home = () => {
           </div>
 
           {/* =========================================================================
-              ALTERNATING FLOATING POP-UP: LEFT ON EVEN, RIGHT ON ODD
-              Center is wide open for unobstructed panoramic landscape view!
+              ORGANIC SMOKY MIST LAYER & CURVED KINETIC TYPOGRAPHY HERO
+              Left ~28% soft atmospheric smoke shade with vertical curved name & upward scroll
               ========================================================================= */}
+          {/* 1. Organic Luxury Smoky Mist Vignette on Left */}
+          <div
+            className="absolute inset-y-0 left-0 w-full sm:w-[55vw] lg:w-[38vw] pointer-events-none z-20 transition-opacity duration-700"
+            style={{
+              background: 'radial-gradient(ellipse at 10% 50%, rgba(8,6,4,0.97) 0%, rgba(8,6,4,0.88) 42%, rgba(8,6,4,0.45) 72%, transparent 100%), linear-gradient(to right, rgba(8,6,4,0.98) 0%, rgba(8,6,4,0.86) 38%, rgba(8,6,4,0.35) 68%, transparent 100%)',
+            }}
+          />
+
+          {/* 2. Left Content: Editorial Info & Action Buttons (Inside Deep Smoky Core) */}
           {currentStage && (
-            <div
-              key={currentStage.id}
-              className={`absolute z-30 bottom-16 sm:bottom-24 max-w-lg pointer-events-auto transition-all ${
-                activeStageIndex % 2 === 0
-                  ? 'left-4 sm:left-10 lg:left-16 text-left items-start animate-pop-in-left'
-                  : 'right-4 sm:right-10 lg:right-16 text-right items-end animate-pop-in-right'
-              }`}
-            >
-              <div className="p-6 sm:p-8 rounded-3xl bg-warm-950/80 backdrop-blur-2xl border border-amber-400/35 shadow-[0_25px_60px_rgba(0,0,0,0.85)]">
-                {/* Coordinates & Vibe Pill */}
-                <div className={`flex items-center gap-2 mb-3 ${activeStageIndex % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-                  <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-bold uppercase tracking-wider">
-                    <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{currentStage.coords}</span>
-                    <span className="text-amber-500/50">•</span>
-                    <span className="text-stone-200 font-normal">{currentStage.vibe}</span>
-                  </div>
-                </div>
+            <div className="absolute z-30 left-6 sm:left-10 lg:left-14 top-1/2 -translate-y-1/2 max-w-xs sm:max-w-sm pointer-events-auto">
+              {/* Coordinates & Location Pill */}
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/15 border border-amber-500/35 text-amber-300 text-[11px] font-bold uppercase tracking-wider mb-4 shadow-lg backdrop-blur-md">
+                <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+                <span>{currentStage.coords}</span>
+              </div>
 
-                {/* Grand Destination Title */}
-                <h1 className="text-4xl sm:text-6xl font-black text-white uppercase tracking-tight leading-none drop-shadow-[0_10px_30px_rgba(0,0,0,0.9)]">
-                  {currentStage.name}
-                </h1>
+              {/* Editorial Tagline */}
+              <p className="text-sm sm:text-base text-transparent bg-clip-text bg-gradient-to-r from-amber-100 via-amber-200 to-stone-200 font-serif leading-relaxed mb-4 drop-shadow">
+                {currentStage.tagline}
+              </p>
 
-                {/* Editorial Tagline */}
-                <p className="text-xs sm:text-sm text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-300 to-yellow-100 font-light tracking-wide mt-2 leading-relaxed drop-shadow">
-                  {currentStage.tagline}
-                </p>
+              {/* Vibe / Atmosphere description */}
+              <p className="text-xs text-amber-400/80 font-medium tracking-wide mb-6">
+                {currentStage.vibe}
+              </p>
 
-                {/* Action Buttons */}
-                <div className={`flex flex-wrap items-center gap-3 mt-6 ${activeStageIndex % 2 === 0 ? 'justify-start' : 'justify-end'}`}>
-                  <button
-                    type="button"
-                    onClick={() => navigate(`/destinations/${currentStage.slug}`)}
-                    className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 text-xs font-bold uppercase tracking-wider flex items-center gap-2 shadow-lg shadow-amber-500/30 transition-transform hover:scale-105 cursor-pointer"
-                  >
-                    <span>Explore {currentStage.name}</span>
-                    <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-                  </button>
+              {/* Luxury Action Buttons */}
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => navigate(`/destinations/${currentStage.slug}`)}
+                  className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-amber-500/30 transition-transform hover:scale-105 cursor-pointer"
+                >
+                  <span>Explore Sanctuary</span>
+                  <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setSearchModalOpen(true)}
-                    className="px-5 py-3 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs font-semibold uppercase tracking-wider backdrop-blur-md border border-white/30 transition-all cursor-pointer hover:border-amber-400/50"
-                  >
-                    Check Stays & Dates
-                  </button>
-                </div>
+                <button
+                  type="button"
+                  onClick={() => setSearchModalOpen(true)}
+                  className="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold uppercase tracking-wider backdrop-blur-md border border-white/20 transition-all cursor-pointer hover:border-amber-400/50 text-center"
+                >
+                  Check Stays
+                </button>
               </div>
             </div>
           )}
+
+          {/* 3. Curved Kinetic Typography: Letters follow the organic curved contour */}
+          {currentStage && (() => {
+            const letters = currentStage.name.toUpperCase().replace(/\s+/g, '•').split('');
+            const n = letters.length;
+            const letterSpacing = Math.min(54, Math.max(34, 380 / Math.max(n, 1)));
+            
+            // Dynamic upward motion on scroll:
+            // As user scrolls through stageFraction (0 -> 1), text glides smoothly UP
+            const scrollShiftY = (stageFraction - 0.5) * 160;
+            // Opacity fade out when reaching the end of the stage (> 0.78)
+            const textOpacity = stageFraction > 0.78 
+              ? Math.max(0, 1 - (stageFraction - 0.78) / 0.22) 
+              : Math.min(1, stageFraction / 0.10);
+
+            return (
+              <div
+                className="absolute inset-y-0 left-0 w-full pointer-events-none z-30 transition-opacity duration-300 hidden sm:block"
+                style={{ opacity: textOpacity }}
+              >
+                {/* Upward Scroll Indicator Pill at top of the curve arc */}
+                {(() => {
+                  const arrowNormY = -0.68;
+                  const arrowBulge = Math.max(0, 1 - arrowNormY * arrowNormY) * 110;
+                  const arrowX = 350 + arrowBulge;
+                  const arrowY = 540 + arrowNormY * 340 - scrollShiftY;
+                  const arrowAngle = -arrowNormY * 18;
+
+                  return (
+                    <div
+                      className="absolute flex flex-col items-center justify-center pointer-events-none transition-transform duration-75 ease-out select-none"
+                      style={{
+                        left: `${arrowX}px`,
+                        top: `${arrowY}px`,
+                        transform: `translate(-50%, -50%) rotate(${arrowAngle}deg)`,
+                      }}
+                    >
+                      <span className="text-amber-400 text-xl font-bold leading-none animate-bounce">↑</span>
+                      <span className="text-amber-400/70 text-[9px] font-bold tracking-widest uppercase mt-0.5">SCROLL</span>
+                    </div>
+                  );
+                })()}
+
+                {/* Curved Letters hugging the arc */}
+                {letters.map((char, i) => {
+                  const letterYOffset = (i - (n - 1) / 2) * letterSpacing - scrollShiftY;
+                  const normY = letterYOffset / 340;
+                  const clampedNormY = Math.max(-1.1, Math.min(1.1, normY));
+                  const arcBulge = Math.max(0, 1 - clampedNormY * clampedNormY) * 115;
+                  const letterX = 350 + arcBulge;
+                  const letterY = 540 + letterYOffset;
+                  const letterAngle = -clampedNormY * 18; // Tangent angle
+
+                  return (
+                    <div
+                      key={`${currentStage.id}_${i}`}
+                      className="absolute font-serif font-black text-3xl md:text-5xl lg:text-6xl select-none transition-transform duration-75 ease-out will-change-transform"
+                      style={{
+                        left: `${letterX}px`,
+                        top: `${letterY}px`,
+                        transform: `translate(-50%, -50%) rotate(${letterAngle}deg)`,
+                        color: '#FFF8E7',
+                        textShadow: '0 4px 20px rgba(0,0,0,0.95), 0 0 15px rgba(245,158,11,0.3)',
+                      }}
+                    >
+                      {char}
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })()}
 
           {/* =========================================================================
               BOTTOM SECTION: EXPEDITION TIMELINE DOTS & SCROLL PROMPT
