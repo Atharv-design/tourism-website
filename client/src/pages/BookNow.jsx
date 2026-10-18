@@ -164,14 +164,8 @@ export const BookNow = () => {
       return;
     }
 
-    // Open FamPay UPI QR & Animated Tickmark modal for instant payment
-    if (formData.payOption === 'pay_now' || formData.paymentMethod === 'FamPay UPI' || formData.paymentMethod === 'UPI') {
-      setShowFamPayModal(true);
-      return;
-    }
-
-    // Direct submission for Pay on Arrival / Pay Later
-    handleBookingSubmit();
+    // 🔒 STRICT PAYMENT ENFORCEMENT: Open FamPay UPI QR & Live Verification modal
+    setShowFamPayModal(true);
   };
 
   if (pkgLoading) {
@@ -521,42 +515,27 @@ export const BookNow = () => {
                 {/* Payment Options */}
                 <div className="pt-4 border-t border-stone-100">
                   <h3 className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3">
-                    Payment Flexibility & Method
+                    Payment Method & Security
                   </h3>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-4">
-                    <div
-                      onClick={() => setFormData((p) => ({ ...p, payOption: 'pay_now' }))}
-                      className={`p-4 rounded-2xl border transition-all cursor-pointer ${
-                        formData.payOption === 'pay_now'
-                          ? 'bg-amber-50 border-amber-500 text-stone-900 ring-1 ring-amber-500'
-                          : 'bg-offwhite-100 border-stone-200 text-stone-700'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold">Pay Full Amount Now</span>
-                        {formData.payOption === 'pay_now' && <span className="text-amber-600 font-bold">●</span>}
+                  
+                  {/* Verified FamPay Banner */}
+                  <div className="p-4 rounded-2xl border bg-gradient-to-r from-amber-50 to-orange-50 border-amber-400 text-stone-900 ring-1 ring-amber-400 mb-4 shadow-sm">
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
+                      <div className="flex items-center gap-2">
+                        <span className="px-2 py-0.5 rounded-full bg-amber-600 text-white font-extrabold text-[10px] uppercase tracking-wider">
+                          Official UPI
+                        </span>
+                        <span className="text-sm font-black text-stone-900">
+                          Instant FamPay UPI Settlement (9372392924@fam)
+                        </span>
                       </div>
-                      <p className="text-xs text-stone-600">
-                        Instant confirmed digital voucher + bonus 5% hotel dining voucher.
-                      </p>
+                      <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5" /> 100% Real-Time Verified
+                      </span>
                     </div>
-
-                    <div
-                      onClick={() => setFormData((p) => ({ ...p, payOption: 'pay_later' }))}
-                      className={`p-4 rounded-2xl border transition-all cursor-pointer ${
-                        formData.payOption === 'pay_later'
-                          ? 'bg-amber-50 border-amber-500 text-stone-900 ring-1 ring-amber-500'
-                          : 'bg-offwhite-100 border-stone-200 text-stone-700'
-                      }`}
-                    >
-                      <div className="flex items-center justify-between mb-1">
-                        <span className="text-sm font-bold">Book with ₹0 Deposit</span>
-                        {formData.payOption === 'pay_later' && <span className="text-amber-600 font-bold">●</span>}
-                      </div>
-                      <p className="text-xs text-stone-600">
-                        Lock in price today. Pay at the hotel check-in desk upon arrival.
-                      </p>
-                    </div>
+                    <p className="text-xs text-stone-600">
+                      Payment is mandatory before confirmation. Real-time radar automatically detects your bank deposit in 2 seconds. Also supports <b>College Presentation / Live Testing Mode (₹1, ₹2, ₹5, ₹10)</b>.
+                    </p>
                   </div>
 
                   {/* Payment Instrument Dropdown */}
@@ -591,29 +570,12 @@ export const BookNow = () => {
                       <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
                         Selected Payment Channel
                       </label>
-                      <select
-                        name="paymentMethod"
-                        value={formData.paymentMethod}
-                        onChange={handleChange}
-                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs focus:outline-none focus:border-amber-500 font-medium"
-                      >
-                        <option value="FamPay UPI">⭐ Instant FamPay UPI (9372392924@fam - QR & Apps)</option>
-                        <option value="UPI">Google Pay / PhonePe / Paytm / BHIM</option>
-                        <option value="Card">Credit / Debit Card (Visa, MasterCard, Amex)</option>
-                        <option value="Net Banking">Net Banking (HDFC, ICICI, SBI, Axis)</option>
-                        <option value="Cash on Arrival">Pay at Luxury Desk Upon Arrival</option>
-                      </select>
-                      {formData.payOption === 'pay_now' && (
-                        <div className="mt-2 p-2.5 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-xs text-stone-800">
-                          <span className="flex items-center gap-1.5 font-bold text-amber-800">
-                            <QrCode className="w-3.5 h-3.5 text-amber-600" />
-                            Live FamPay QR Ready
-                          </span>
-                          <span className="font-mono text-[11px] font-black text-amber-900 bg-amber-100/80 px-2 py-0.5 rounded-md border border-amber-300">
-                            9372392924@fam
-                          </span>
-                        </div>
-                      )}
+                      <div className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs font-medium flex items-center justify-between">
+                        <span className="font-bold text-stone-900">⭐ FamPay Direct UPI (Dynamic QR)</span>
+                        <span className="font-mono text-[11px] font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
+                          9372392924@fam
+                        </span>
+                      </div>
                     </div>
                   </div>
                 </div>
@@ -743,11 +705,7 @@ export const BookNow = () => {
                   <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
                 ) : (
                   <>
-                    <span>
-                      {formData.payOption === 'pay_later'
-                        ? 'Submit VIP Request (₹0 Deposit)'
-                        : `Submit Booking Request (₹${totalPrice.toLocaleString()})`}
-                    </span>
+                    <span>Proceed to FamPay UPI Payment (₹{totalPrice.toLocaleString()})</span>
                     <ArrowRight className="w-5 h-5 stroke-[2.5]" />
                   </>
                 )}
@@ -757,11 +715,11 @@ export const BookNow = () => {
               <div className="mt-4 pt-4 border-t border-stone-100 space-y-2 text-[11px] text-stone-500">
                 <div className="flex items-center gap-2">
                   <ShieldCheck className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
-                  <span>Verified Booking Reference Issued Instantly</span>
+                  <span>Verified Booking Reference Issued Immediately</span>
                 </div>
                 <div className="flex items-center gap-2">
                   <CheckCircle className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
-                  <span>Zero upfront credit card risk • Pay at Luxury Desk upon arrival</span>
+                  <span>Real-Time UPI Settlement via 9372392924@fam (Supports ₹1/₹2 Demo)</span>
                 </div>
               </div>
 

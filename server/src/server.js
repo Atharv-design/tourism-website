@@ -10,6 +10,7 @@ import { connectDB } from './config/db.js';
 import { typeDefs } from './schema/typeDefs.js';
 import { resolvers } from './schema/resolvers.js';
 import { buildAuthContext } from './middleware/auth.js';
+import { paymentRouter } from './routes/paymentRoutes.js';
 
 dotenv.config();
 
@@ -39,6 +40,9 @@ const startServer = async () => {
   app.get('/health', (req, res) => {
     res.json({ status: 'ok', service: 'Travel100 Apollo Server' });
   });
+
+  // Dedicated UPI & FamPay Real-Time Payment Engine
+  app.use('/api/payment', paymentRouter);
 
   // Apollo GraphQL endpoint
   app.use(

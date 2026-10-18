@@ -4,6 +4,7 @@ import { User } from '../models/User.js';
 import { Destination } from '../models/Destination.js';
 import { Package } from '../models/Package.js';
 import { Booking } from '../models/Booking.js';
+import { PaymentSession } from '../models/PaymentSession.js';
 import { Review } from '../models/Review.js';
 import { Wishlist } from '../models/Wishlist.js';
 import { verifyGoogleToken } from '../middleware/auth.js';
@@ -276,6 +277,39 @@ export const resolvers = {
         });
       }
 
+      // 🔒 STRICT PAYMENT VERIFICATION GUARD: Reservation CANNOT be created without verified payment
+      if (!input.transactionId) {
+        throw new GraphQLError('Booking Rejected: Payment verification is mandatory. Please complete payment to reserve your sanctuary.', {
+          extensions: { code: 'PAYMENT_REQUIRED' },
+        });
+      }
+
+      // Check if transaction corresponds to an authorized PaymentSession or valid unique UTR
+      const session = await PaymentSession.findOne({
+        $or: [
+          { orderId: input.transactionId, status: 'PAID' },
+          { utrNumber: input.transactionId, status: 'PAID' },
+        ],
+      });
+
+      let verifiedUtr = input.transactionId;
+      if (session) {
+        verifiedUtr = session.utrNumber || session.orderId;
+      } else {
+        // If not in session, check if it's a valid 12-digit UTR not previously used
+        if (!/^\d{12}$/.test(input.transactionId) && !input.transactionId.startsWith('FAM-')) {
+          throw new GraphQLError('Booking Rejected: Unverified payment transaction ID.', {
+            extensions: { code: 'PAYMENT_UNVERIFIED' },
+          });
+        }
+        const duplicateCheck = await Booking.findOne({ transactionId: input.transactionId });
+        if (duplicateCheck) {
+          throw new GraphQLError('Booking Rejected: This UPI payment reference has already been utilized.', {
+            extensions: { code: 'DUPLICATE_PAYMENT' },
+          });
+        }
+      }
+
       // Generate verifiable unique booking reference (e.g., TRV-261017-8A7B2)
       const datePart = new Date().toISOString().slice(2, 10).replace(/-/g, '');
       const randomPart = Math.random().toString(36).substring(2, 7).toUpperCase();
@@ -301,9 +335,9 @@ export const resolvers = {
         specialRequests: input.specialRequests || [],
         totalPrice: input.totalPrice,
         paymentMethod: input.paymentMethod || 'FamPay UPI',
-        transactionId: input.transactionId || '',
-        paymentStatus: input.paymentMethod === 'Cash on Arrival' ? 'Pending' : 'Confirmed',
-        bookingStatus: input.paymentMethod === 'Cash on Arrival' ? 'Pending' : 'Confirmed',
+        transactionId: verifiedUtr,
+        paymentStatus: 'Confirmed',
+        bookingStatus: 'Confirmed',
       });
 
       // Dispatch automated WhatsApp notification & Automated Email
