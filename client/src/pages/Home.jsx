@@ -467,13 +467,13 @@ export const Home = () => {
 
           {/* =========================================================================
               ORGANIC SMOKY MIST LAYER & CURVED KINETIC TYPOGRAPHY HERO
-              Left ~28% soft atmospheric smoke shade with vertical curved name & upward scroll
+              Full-bleed seamless fade (zero hard lines) + dynamic-spaced curved typography
               ========================================================================= */}
-          {/* 1. Organic Luxury Smoky Mist Vignette on Left */}
+          {/* 1. Seamless Organic Smoky Mist Shade (Zero Lines, 100% Atmospheric Fade) */}
           <div
-            className="absolute inset-y-0 left-0 w-full sm:w-[55vw] lg:w-[38vw] pointer-events-none z-20 transition-opacity duration-700"
+            className="absolute inset-0 pointer-events-none z-20 transition-opacity duration-700"
             style={{
-              background: 'radial-gradient(ellipse at 10% 50%, rgba(8,6,4,0.97) 0%, rgba(8,6,4,0.88) 42%, rgba(8,6,4,0.45) 72%, transparent 100%), linear-gradient(to right, rgba(8,6,4,0.98) 0%, rgba(8,6,4,0.86) 38%, rgba(8,6,4,0.35) 68%, transparent 100%)',
+              background: 'linear-gradient(to right, rgba(10,7,5,0.97) 0%, rgba(10,7,5,0.88) 12%, rgba(10,7,5,0.55) 28%, rgba(10,7,5,0.18) 46%, transparent 64%)',
             }}
           />
 
@@ -518,32 +518,39 @@ export const Home = () => {
             </div>
           )}
 
-          {/* 3. Curved Kinetic Typography: Letters follow the organic curved contour */}
+          {/* 3. Curved Kinetic Typography: Guaranteed zero overlap, dynamic spacing */}
           {currentStage && (() => {
-            const letters = currentStage.name.toUpperCase().replace(/\s+/g, '•').split('');
+            const nameStr = currentStage.name.toUpperCase();
+            const letters = nameStr.split('');
             const n = letters.length;
-            const letterSpacing = Math.min(54, Math.max(34, 380 / Math.max(n, 1)));
             
-            // Dynamic upward motion on scroll:
-            // As user scrolls through stageFraction (0 -> 1), text glides smoothly UP
-            const scrollShiftY = (stageFraction - 0.5) * 160;
-            // Opacity fade out when reaching the end of the stage (> 0.78)
-            const textOpacity = stageFraction > 0.78 
-              ? Math.max(0, 1 - (stageFraction - 0.78) / 0.22) 
+            // Dynamic scaling so long destinations (Switzerland, Amalfi Coast, New York City) never collide
+            const fontPx = Math.max(24, Math.min(46, Math.floor(460 / n)));
+            const stepPx = Math.max(34, Math.min(54, Math.floor(580 / n)));
+            
+            // Smooth scroll shift Y
+            const scrollShiftY = (stageFraction - 0.5) * 140;
+            const textOpacity = stageFraction > 0.82 
+              ? Math.max(0, 1 - (stageFraction - 0.82) / 0.18) 
               : Math.min(1, stageFraction / 0.10);
+
+            const centerY = 540;
+            const startY = centerY - ((n - 1) * stepPx) / 2 - scrollShiftY;
+            const arcRadius = 380;
+            const bulge = 110;
+            const baseX = 420;
 
             return (
               <div
                 className="absolute inset-y-0 left-0 w-full pointer-events-none z-30 transition-opacity duration-300 hidden sm:block"
                 style={{ opacity: textOpacity }}
               >
-                {/* Upward Scroll Indicator Pill at top of the curve arc */}
+                {/* Upward Scroll Indicator Pill at top of the curve */}
                 {(() => {
-                  const arrowNormY = -0.68;
-                  const arrowBulge = Math.max(0, 1 - arrowNormY * arrowNormY) * 110;
-                  const arrowX = 350 + arrowBulge;
-                  const arrowY = 540 + arrowNormY * 340 - scrollShiftY;
-                  const arrowAngle = -arrowNormY * 18;
+                  const arrowY = startY - 55;
+                  const normY = (arrowY - centerY) / arcRadius;
+                  const arrowX = baseX + bulge * Math.max(0, 1 - normY * normY);
+                  const arrowAngle = -Math.max(-1, Math.min(1, normY)) * 16;
 
                   return (
                     <div
@@ -554,32 +561,33 @@ export const Home = () => {
                         transform: `translate(-50%, -50%) rotate(${arrowAngle}deg)`,
                       }}
                     >
-                      <span className="text-amber-400 text-xl font-bold leading-none animate-bounce">↑</span>
-                      <span className="text-amber-400/70 text-[9px] font-bold tracking-widest uppercase mt-0.5">SCROLL</span>
+                      <span className="text-amber-400 text-lg font-bold leading-none animate-bounce">↑</span>
+                      <span className="text-amber-400/80 text-[9px] font-bold tracking-widest uppercase mt-0.5">SCROLL</span>
                     </div>
                   );
                 })()}
 
-                {/* Curved Letters hugging the arc */}
+                {/* Curved Letters hugging the arc with guaranteed zero overlap */}
                 {letters.map((char, i) => {
-                  const letterYOffset = (i - (n - 1) / 2) * letterSpacing - scrollShiftY;
-                  const normY = letterYOffset / 340;
+                  if (char === ' ') return null; // Natural breathing space between words
+                  const letterY = startY + i * stepPx;
+                  const normY = (letterY - centerY) / arcRadius;
                   const clampedNormY = Math.max(-1.1, Math.min(1.1, normY));
-                  const arcBulge = Math.max(0, 1 - clampedNormY * clampedNormY) * 115;
-                  const letterX = 350 + arcBulge;
-                  const letterY = 540 + letterYOffset;
-                  const letterAngle = -clampedNormY * 18; // Tangent angle
+                  const letterX = baseX + bulge * Math.max(0, 1 - clampedNormY * clampedNormY);
+                  const letterAngle = -clampedNormY * 16; // Tangent angle
 
                   return (
                     <div
                       key={`${currentStage.id}_${i}`}
-                      className="absolute font-serif font-black text-3xl md:text-5xl lg:text-6xl select-none transition-transform duration-75 ease-out will-change-transform"
+                      className="absolute font-serif font-black select-none transition-transform duration-75 ease-out will-change-transform text-center"
                       style={{
                         left: `${letterX}px`,
                         top: `${letterY}px`,
                         transform: `translate(-50%, -50%) rotate(${letterAngle}deg)`,
+                        fontSize: `${fontPx}px`,
+                        lineHeight: 1,
                         color: '#FFF8E7',
-                        textShadow: '0 4px 20px rgba(0,0,0,0.95), 0 0 15px rgba(245,158,11,0.3)',
+                        textShadow: '0 4px 18px rgba(0,0,0,0.95), 0 0 12px rgba(245,158,11,0.25)',
                       }}
                     >
                       {char}
