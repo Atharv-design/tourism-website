@@ -5,7 +5,8 @@ import { LuxeSearchWidget } from '../components/LuxeSearchWidget';
 import { Footer } from '../components/Footer';
 import {
   Compass, ArrowRight, MapPin, ChevronDown, Star,
-  Globe, Sparkles, ShieldCheck, ArrowUp, Search, X, CheckCircle, BedDouble, Hotel, Palmtree
+  Globe, Sparkles, ShieldCheck, ArrowUp, Search, X, CheckCircle, BedDouble, Hotel, Palmtree,
+  Award, Lock, Crown, Clock, ArrowUpRight
 } from 'lucide-react';
 
 const scrollStages = [
@@ -635,132 +636,305 @@ export const Home = () => {
       {/* =========================================================================
           SAFAR LUXURY ODYSSEY — BRAND ARCHITECTURE & CREATOR SPOTLIGHT
           ========================================================================= */}
-      <div className="relative z-30 bg-warm-950 text-stone-100 pt-24 pb-0 border-t border-amber-500/25 overflow-hidden">
+      <div className="relative z-30 bg-warm-950 text-stone-100 pt-24 pb-0 overflow-hidden font-serif">
         
-        {/* Ambient Warm Golden Glow Orbs */}
-        <div className="absolute top-1/4 -left-48 w-96 h-96 rounded-full bg-amber-500/10 blur-[130px] pointer-events-none" />
-        <div className="absolute top-2/3 -right-48 w-96 h-96 rounded-full bg-yellow-500/10 blur-[140px] pointer-events-none" />
+        {/* Subtle Ambient Gold Hairline & Backlight Glows */}
+        <div className="absolute top-0 inset-x-0 h-px bg-gradient-to-r from-transparent via-amber-500/40 to-transparent" />
+        <div className="absolute top-1/4 -left-48 w-[500px] h-[500px] rounded-full bg-amber-500/8 blur-[160px] pointer-events-none" />
+        <div className="absolute top-2/3 -right-48 w-[500px] h-[500px] rounded-full bg-yellow-500/8 blur-[170px] pointer-events-none" />
 
         {/* 1. BRAND MANIFESTO & PHILOSOPHY */}
-        <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-24">
-          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-bold uppercase tracking-widest mb-6 backdrop-blur-md">
-            <Sparkles className="w-4 h-4 text-amber-400" />
-            <span>The SAFAR Luxury Standard</span>
+        <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-28">
+          {/* Atelier Crest Pill */}
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-warm-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-8 backdrop-blur-xl shadow-lg shadow-black/40">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
+            <span>L’Atelier Du Voyage • Est. 2026</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-black text-white tracking-tight uppercase leading-tight mb-6">
-            A New Standard In <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200">Bespoke World Travel</span>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight leading-[1.15] mb-6 font-serif">
+            The Art of <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100">Unhurried Exploration</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-amber-100/80 font-light leading-relaxed max-w-3xl mx-auto">
-            SAFAR is an ultra-exclusive travel atelier engineered for discerning travelers who seek timeless refinement, absolute privacy, and rare global destinations. We replace mass-market package tours with hand-curated private sanctuaries, rare global expeditions, and living visual journeys that ignite true wanderlust before you ever pack your bags.
+          <p className="text-sm sm:text-base lg:text-lg text-stone-300 font-light leading-relaxed max-w-3xl mx-auto font-sans">
+            SAFAR is an ultra-exclusive travel atelier engineered for discerning wanderers who seek timeless refinement, absolute sanctuary, and rare global horizons. We replace mass-market tourism with hand-curated private villas, bespoke Alpine expeditions, and living visual journeys that transport your spirit before you ever pack your bags.
           </p>
+
+          {/* 4 Golden Stat Counters */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-14 max-w-4xl mx-auto">
+            {[
+              { num: '13', label: 'Bespoke Sanctuaries', sub: 'Across 4 Continents' },
+              { num: '100%', label: 'Audited 5-Star', sub: 'Private Villas & Chalets' },
+              { num: '₹0', label: 'Platform Fees', sub: 'Direct NPCI Real-Time UPI' },
+              { num: '24 / 7', label: 'Private Concierge', sub: 'Dedicated Travel Director' },
+            ].map((stat, i) => (
+              <div
+                key={i}
+                className="p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-warm-900/70 to-warm-950/80 border border-amber-500/20 backdrop-blur-xl shadow-lg shadow-black/40 group hover:border-amber-400/50 transition-all duration-300"
+              >
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif mb-1">
+                  {stat.num}
+                </div>
+                <div className="text-xs sm:text-sm font-semibold text-white tracking-wide font-serif">
+                  {stat.label}
+                </div>
+                <div className="text-[11px] text-stone-400 font-light font-sans mt-0.5">
+                  {stat.sub}
+                </div>
+              </div>
+            ))}
+          </div>
         </section>
 
-        {/* 2. WHAT YOU DISCOVER INSIDE (4 CURATED PILLARS) */}
+        {/* 2. CURATED SANCTUARY PREVIEW (Taste of the Collection) */}
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
-          <div className="text-center mb-16">
-            <span className="text-xs font-bold text-amber-400 uppercase tracking-widest">Everything Inside SAFAR</span>
-            <h3 className="text-2xl sm:text-4xl font-extrabold text-white mt-2">What Awaits Your Arrival</h3>
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 border-b border-amber-500/15 pb-6">
+            <div>
+              <span className="text-[11px] font-bold text-amber-400 uppercase tracking-[0.25em] block mb-2 font-sans">
+                Curated Private Stays
+              </span>
+              <h3 className="text-2xl sm:text-4xl font-normal text-white font-serif tracking-tight">
+                Signature Residencies & Retreats
+              </h3>
+            </div>
+            <Link
+              to="/destinations"
+              className="inline-flex items-center gap-2 text-xs font-semibold text-amber-300 hover:text-amber-200 tracking-wider uppercase transition-colors font-sans group"
+            >
+              <span>View All 13 Sanctuaries</span>
+              <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
             {[
               {
+                slug: 'maldives',
+                title: 'Velassaru Overwater Haven',
+                location: 'South Malé Atoll, Maldives',
+                price: '₹85,000',
+                rating: '5.0',
+                image: '/frames/maldives/frame_01.jpg',
+                tag: 'Overwater Villa',
+              },
+              {
+                slug: 'switzerland',
+                title: 'Zermatt Alpine Crest Chalet',
+                location: 'Matterhorn Range, Switzerland',
+                price: '₹1,20,000',
+                rating: '5.0',
+                image: '/frames/switzerland/frame_01.jpg',
+                tag: 'Glacier Chalet',
+              },
+              {
+                slug: 'dubai',
+                title: 'Royal Palm Desert Oasis',
+                location: 'Palm Jumeirah, Dubai',
+                price: '₹95,000',
+                rating: '4.9',
+                image: '/frames/dubai/frame_01.jpg',
+                tag: 'Skyline Penthouse',
+              },
+              {
+                slug: 'amalfi',
+                title: 'Positano Cliffside Sanctuary',
+                location: 'Amalfi Coast, Italy',
+                price: '₹1,10,000',
+                rating: '5.0',
+                image: '/frames/amalfi/frame_01.jpg',
+                tag: 'Cliffside Estate',
+              },
+            ].map((item, idx) => (
+              <div
+                key={idx}
+                onClick={() => navigate(`/destinations/${item.slug}`)}
+                className="group relative rounded-2xl overflow-hidden bg-warm-900/60 border border-amber-500/20 hover:border-amber-400/60 backdrop-blur-xl cursor-pointer transition-all duration-500 hover:-translate-y-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+              >
+                {/* Image Container with Zoom */}
+                <div className="relative h-60 w-full overflow-hidden">
+                  <img
+                    src={item.image}
+                    alt={item.title}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
+                    loading="lazy"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
+                  
+                  {/* Category Tag */}
+                  <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-warm-950/80 border border-amber-500/30 text-[10px] font-semibold text-amber-300 uppercase tracking-wider backdrop-blur-md font-sans">
+                    {item.tag}
+                  </div>
+
+                  {/* Rating */}
+                  <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-warm-950/80 border border-amber-500/30 text-[11px] font-bold text-amber-300 flex items-center gap-1 backdrop-blur-md font-sans">
+                    <Star className="w-3 h-3 text-amber-400 fill-amber-400" />
+                    <span>{item.rating}</span>
+                  </div>
+                </div>
+
+                {/* Details */}
+                <div className="p-5">
+                  <div className="flex items-center gap-1.5 text-[11px] text-amber-400/90 font-light font-sans mb-1.5">
+                    <MapPin className="w-3 h-3 shrink-0" />
+                    <span>{item.location}</span>
+                  </div>
+                  <h4 className="text-base font-normal text-white group-hover:text-amber-200 transition-colors font-serif leading-snug mb-3">
+                    {item.title}
+                  </h4>
+                  <div className="pt-3 border-t border-amber-500/15 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] text-stone-400 uppercase tracking-wider block font-sans">From</span>
+                      <span className="text-sm font-semibold text-amber-300 font-serif">{item.price}</span>
+                      <span className="text-[10px] text-stone-400 font-sans"> / night</span>
+                    </div>
+                    <span className="inline-flex items-center gap-1 text-xs text-amber-400 font-semibold group-hover:translate-x-1 transition-transform font-sans">
+                      <span>Reserve</span>
+                      <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* 3. THE FOUR PILLARS OF DISTINCTION */}
+        <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
+          <div className="text-center max-w-2xl mx-auto mb-16">
+            <span className="text-[11px] font-bold text-amber-400 uppercase tracking-[0.25em] block mb-2 font-sans">
+              The Four Pillars of Distinction
+            </span>
+            <h3 className="text-2xl sm:text-4xl font-normal text-white font-serif tracking-tight">
+              Crafted For The Modern Connoisseur
+            </h3>
+            <p className="text-xs sm:text-sm text-stone-400 font-light mt-3 font-sans">
+              Every detail is held to the exacting standard of world-class private hospitality.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {[
+              {
+                num: '01',
                 icon: Hotel,
-                title: '13 Bespoke Sanctuaries',
-                subtitle: 'Verified 5-Star Luxury',
-                desc: 'From overwater bungalows in Maldives to Alpine chalets in St. Moritz and neon suites in Tokyo. Each with 10-photo 4K galleries.',
+                title: 'Private Sanctuaries & Villas',
+                subtitle: 'Audited 5-Star Accommodations',
+                desc: 'Overwater bungalows in Maldives, Alpine chalets in St. Moritz, and cliffside estates in Amalfi. Each audited for privacy and bespoke comfort.',
               },
               {
+                num: '02',
                 icon: Compass,
-                title: '5-Day VIP Itineraries',
-                subtitle: 'Day-by-Day Master Plans',
-                desc: 'Meticulously crafted private yacht excursions, Michelin chef tables, private chauffeurs, and insider local secrets.',
+                title: '5-Day VIP Master Itineraries',
+                subtitle: 'Precision Curated Schedules',
+                desc: 'Meticulously crafted private yacht charters, Michelin chef tables, private chauffeurs, and rare local cultural access with zero guesswork.',
               },
               {
+                num: '03',
                 icon: ShieldCheck,
-                title: 'Real-Time NPCI Payments',
-                subtitle: 'Automated 12-Digit UTR',
-                desc: 'Direct bank-grade UPI verification with instant reservation confirmation, zero platform fees, and ₹0 deposit arrival options.',
+                title: 'Sovereign Bank Payments',
+                subtitle: 'Instant NPCI UPI Verification',
+                desc: 'Direct bank-grade 12-digit UTR verification with immediate cryptographic reservation receipts, zero convenience fees, and deposit flexibility.',
               },
               {
+                num: '04',
                 icon: Globe,
                 title: '24/7 Dedicated Concierge',
-                subtitle: 'Personal Travel Director',
-                desc: 'Around-the-clock WhatsApp support for bespoke requests, private jet connections, custom bookings, and 24h risk-free cancellations.',
+                subtitle: 'White-Glove Travel Director',
+                desc: 'Around-the-clock WhatsApp support for bespoke requests, private jet connections, custom suite upgrades, and 24h risk-free cancellations.',
               },
             ].map((pillar, idx) => {
               const Icon = pillar.icon;
               return (
                 <div
                   key={idx}
-                  className="p-8 rounded-3xl bg-warm-900/60 border border-amber-500/25 hover:border-amber-400/60 backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group"
+                  className="p-8 rounded-3xl bg-gradient-to-b from-warm-900/60 to-warm-950/80 border border-amber-500/20 hover:border-amber-400/50 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group relative overflow-hidden"
                 >
-                  <div className="w-12 h-12 rounded-2xl bg-amber-500/15 border border-amber-500/35 flex items-center justify-center text-amber-400 mb-6 group-hover:scale-110 transition-transform">
-                    <Icon className="w-6 h-6" />
+                  <div className="flex items-center justify-between mb-6">
+                    <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
+                      <Icon className="w-5 h-5" />
+                    </div>
+                    <span className="text-xl font-normal text-amber-500/40 font-serif">
+                      {pillar.num}
+                    </span>
                   </div>
-                  <span className="text-[11px] font-bold text-amber-400/80 uppercase tracking-widest block mb-1">
+
+                  <span className="text-[10px] font-bold text-amber-400/90 uppercase tracking-[0.2em] block mb-1 font-sans">
                     {pillar.subtitle}
                   </span>
-                  <h4 className="text-lg font-bold text-white mb-3">{pillar.title}</h4>
-                  <p className="text-xs text-amber-100/70 leading-relaxed font-light">{pillar.desc}</p>
+                  <h4 className="text-lg font-normal text-white mb-3 font-serif leading-snug">
+                    {pillar.title}
+                  </h4>
+                  <p className="text-xs text-stone-300 font-light leading-relaxed font-sans">
+                    {pillar.desc}
+                  </p>
                 </div>
               );
             })}
           </div>
         </section>
 
-        {/* 3. CREATOR & ARCHITECT SHOWCASE (Crafted by Atharv .R. Gupta) */}
-        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
-          <div className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border-2 border-amber-500/30 shadow-[0_25px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
-            <div className="flex flex-col md:flex-row items-center gap-8 text-center md:text-left">
+        {/* 4. CREATOR & ARCHITECT SHOWCASE (Crafted by Atharv .R. Gupta) */}
+        <section id="about-architect" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
+          <div className="p-8 sm:p-12 lg:p-14 rounded-3xl bg-gradient-to-b from-warm-900/90 via-warm-950/95 to-warm-950 border border-amber-500/30 shadow-[0_25px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl relative overflow-hidden">
+            
+            {/* Ambient Background Gold Flare */}
+            <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
+
+            <div className="flex flex-col md:flex-row items-center gap-8 lg:gap-12 text-center md:text-left relative z-10">
               
               {/* Creator Crest / Monogram */}
               <div className="shrink-0 relative">
-                <div className="w-24 h-24 sm:w-28 sm:h-28 rounded-3xl bg-gradient-to-br from-amber-400 via-yellow-500 to-amber-700 p-0.5 shadow-2xl shadow-amber-500/30 flex items-center justify-center">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-0.5 shadow-2xl shadow-amber-500/30 flex items-center justify-center">
                   <div className="w-full h-full rounded-[22px] bg-warm-950 flex flex-col items-center justify-center">
-                    <span className="text-3xl sm:text-4xl font-black text-transparent bg-clip-text bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-200">
+                    <span className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-200 font-serif">
                       A
                     </span>
-                    <span className="text-[9px] text-amber-400/80 font-bold tracking-widest uppercase mt-0.5">
-                      CREATOR
+                    <span className="text-[9px] text-amber-400 font-bold tracking-[0.25em] uppercase mt-1 font-sans">
+                      ARCHITECT
                     </span>
                   </div>
                 </div>
-                <div className="absolute -bottom-2 -right-2 w-7 h-7 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center shadow-lg">
+                <div className="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-stone-950 flex items-center justify-center shadow-lg">
                   <Sparkles className="w-4 h-4" />
                 </div>
               </div>
 
               {/* Bio & Vision */}
               <div className="flex-1">
-                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-[11px] font-bold uppercase tracking-wider mb-2">
-                  <span>Architect & Lead Engineer</span>
+                <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-300 text-[11px] font-semibold uppercase tracking-[0.2em] mb-3 font-sans">
+                  <Award className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Platform Architect & Lead Engineer</span>
                 </div>
-                <h3 className="text-2xl sm:text-3xl font-black text-white">
-                  Crafted & Engineered by <span className="text-amber-400">Atharv .R. Gupta</span>
+
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-white font-serif leading-tight">
+                  Crafted & Engineered by <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200">Atharv .R. Gupta</span>
                 </h3>
-                <p className="text-xs sm:text-sm text-amber-100/80 font-light mt-3 leading-relaxed">
-                  SAFAR is designed as a masterclass in modern digital craftsmanship. Combining a Full-Stack MERN architecture with Apollo GraphQL, real-time banking verification, and an ultra-fluid 60fps canvas scrollytelling engine — built to deliver the absolute pinnacle of luxury web experiences.
+
+                <p className="text-xs sm:text-sm text-stone-300 font-light mt-4 leading-relaxed font-sans">
+                  "Every pixel, frame transition, and secure payment protocol within SAFAR was architected to bring the dignity of haute horlogerie into the digital travel universe. Combining full-stack MERN engineering, 60fps cinematic canvas streaming, and real-time banking verification into an experience as refined as the destinations themselves."
                 </p>
 
                 {/* Tech & Craft Badges */}
-                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-5">
+                <div className="flex flex-wrap items-center justify-center md:justify-start gap-2 mt-6 font-sans">
                   {[
                     'Full-Stack MERN Architecture',
                     'Apollo GraphQL Engine',
-                    '60fps Live Video Canvas',
-                    'Real-Time NPCI / FamPay Integration',
+                    '60fps Live Video Canvas (660 Frames)',
+                    'Real-Time NPCI UPI & FamPay Protocol',
                     'Tailwind & Editorial Glassmorphism',
+                    '256-Bit SSL Cryptographic Transport',
                   ].map((tag, i) => (
                     <span
                       key={i}
-                      className="px-3 py-1 rounded-full text-[11px] font-medium bg-warm-900 border border-amber-500/30 text-amber-200/90"
+                      className="px-3 py-1 rounded-full text-[11px] font-medium bg-warm-900/80 border border-amber-500/25 text-amber-200/90 backdrop-blur-md"
                     >
                       {tag}
                     </span>
                   ))}
+                </div>
+
+                <div className="pt-4 mt-6 border-t border-amber-500/15 flex items-center justify-center md:justify-start gap-2 text-xs text-amber-300/80 font-sans">
+                  <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
+                  <span>Verified Independent Architecture & Engineering • Production Grade</span>
                 </div>
               </div>
 
@@ -768,21 +942,23 @@ export const Home = () => {
           </div>
         </section>
 
-        {/* 4. GRAND GATEWAY TO DESTINATIONS & PACKAGES */}
-        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-24">
-          <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-r from-amber-500/10 via-amber-500/15 to-yellow-500/10 border border-amber-500/40 backdrop-blur-2xl">
-            <h3 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight mb-4">
-              Step Inside The Full Odyssey
+        {/* 5. GRAND GATEWAY TO DESTINATIONS & PACKAGES */}
+        <section className="relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center pb-28">
+          <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/35 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-amber-500/10 to-yellow-500/5 pointer-events-none" />
+            
+            <h3 className="text-2xl sm:text-4xl font-normal text-white uppercase tracking-wider mb-4 font-serif">
+              Claim Your Sanctuary
             </h3>
-            <p className="text-xs sm:text-sm text-amber-100/80 font-light max-w-xl mx-auto mb-8 leading-relaxed">
-              Ready to explore? All 13 global destinations, verified 5-star packages, detailed itineraries, and secure reservations await inside the private catalog.
+            <p className="text-xs sm:text-sm text-stone-300 font-light max-w-xl mx-auto mb-8 leading-relaxed font-sans">
+              All 13 global destinations, verified 5-star packages, detailed day-by-day itineraries, and real-time NPCI reservations await your inspection.
             </p>
 
-            <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <div className="flex flex-col sm:flex-row items-center justify-center gap-4 relative z-10 font-sans">
               <button
                 type="button"
                 onClick={() => navigate('/destinations')}
-                className="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-sm font-extrabold flex items-center justify-center gap-2.5 shadow-[0_10px_35px_rgba(245,158,11,0.45)] hover:scale-105 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-sm font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_35px_rgba(245,158,11,0.45)] hover:scale-105 transition-all cursor-pointer"
               >
                 <span>Enter Destination Catalog</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -791,9 +967,9 @@ export const Home = () => {
               <button
                 type="button"
                 onClick={() => navigate('/packages')}
-                className="w-full sm:w-auto px-9 py-4 rounded-full bg-warm-900/90 hover:bg-warm-850 text-amber-200 hover:text-white border border-amber-500/50 hover:border-amber-400 text-sm font-bold flex items-center justify-center gap-2 backdrop-blur-xl shadow-lg hover:scale-105 transition-all cursor-pointer"
+                className="w-full sm:w-auto px-9 py-4 rounded-full bg-warm-900/90 hover:bg-warm-800 text-amber-200 hover:text-white border border-amber-500/40 hover:border-amber-400 text-sm font-semibold flex items-center justify-center gap-2 backdrop-blur-xl shadow-lg hover:scale-105 transition-all cursor-pointer"
               >
-                <span>Explore Tour Packages</span>
+                <span>Browse Tour Packages</span>
               </button>
             </div>
           </div>
