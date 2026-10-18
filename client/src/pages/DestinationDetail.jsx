@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, Link } from 'react-router-dom';
+import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GET_DESTINATION } from '../apollo/queries';
 import { PackageCard } from '../components/PackageCard';
@@ -16,7 +16,9 @@ import {
 
 export const DestinationDetail = () => {
   const { slug } = useParams();
+  const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('about');
+  const [selectedSuiteIndex, setSelectedSuiteIndex] = useState(0);
 
   // Lightbox Modal state
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -38,9 +40,9 @@ export const DestinationDetail = () => {
 
   if (error || !destination) {
     return (
-      <div className="min-h-screen pt-32 text-center text-stone-600 bg-offwhite-50">
-        <h2 className="text-2xl font-bold mb-4 text-stone-900">Destination Not Found</h2>
-        <Link to="/destinations" className="text-amber-600 underline font-semibold">Return to destinations catalog</Link>
+      <div className="min-h-screen pt-32 text-center text-stone-400 bg-warm-950 font-serif">
+        <h2 className="text-2xl font-bold mb-4 text-stone-100">Destination Not Found</h2>
+        <Link to="/destinations" className="text-amber-400 underline font-semibold font-sans">Return to destinations catalog</Link>
       </div>
     );
   }
@@ -165,6 +167,62 @@ export const DestinationDetail = () => {
       }))
     : luxuryRoomTypes;
 
+  const selectedSuite = roomsToDisplay[selectedSuiteIndex] || roomsToDisplay[0];
+
+  const handleSelectSuite = (index) => {
+    setSelectedSuiteIndex(index);
+  };
+
+  const handleBookSuite = (suite) => {
+    const targetPkg = destination.packages?.[0];
+    if (targetPkg) {
+      navigate(`/book/${targetPkg.id}?roomType=${encodeURIComponent(suite.name)}`);
+    } else {
+      const packagesEl = document.getElementById('packages-section');
+      if (packagesEl) {
+        packagesEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+  };
+
+  // Enriched place intelligence metadata generator
+  const getEnrichedPlace = (placeName, index) => {
+    const attractionCategories = [
+      'Historic Citadel & Fortress',
+      'Panoramic Mountain Glacial Vista',
+      'Sacred Heritage Sanctuary',
+      'Private Yacht & Coastal Bay',
+      'Artisanal Cultural Bazaar',
+      'Scenic Alpine Valley Pass',
+      'Royal Botanical Oasis',
+      'Sunset Mirador Observatory',
+      'Emerald Lagoon Sanctuary',
+      'Highland Castle Retreat'
+    ];
+    const category = attractionCategories[index % attractionCategories.length];
+
+    const curatedHighlights = [
+      `Premier panoramic viewpoint offering rare golden-hour vistas, heritage stone architecture, and serene photo opportunities away from crowds.`,
+      `Signature natural wonder renowned for its pristine azure horizon, dramatic topography, and peaceful walking promenades.`,
+      `Centuries-old historic landmark featuring intricate craftsmanship, royal courtyards, and deep cultural reverence.`,
+      `Exclusive coastal or valley vantage spot ideal for sunset champagne toasts and private guided exploration.`,
+      `Celebrated cultural attraction showcasing centuries of regional arts, fragrant botanical aromas, and authentic native traditions.`
+    ];
+    const highlight = curatedHighlights[index % curatedHighlights.length];
+
+    const bestTimings = ['06:30 AM - Sunrise Glory', '09:00 AM - Morning Quietude', '04:00 PM - Sunset Glow', '05:30 PM - Twilight Lantern Hour'];
+    const bestTime = bestTimings[index % bestTimings.length];
+
+    return {
+      name: placeName,
+      category,
+      highlight,
+      bestTime,
+      duration: index % 2 === 0 ? '2 - 3 Hours' : 'Half Day Experience',
+      distance: `${(index * 2.8 + 1.5).toFixed(1)} km from Resort Pavilion`
+    };
+  };
+
   const openLightbox = (index) => setLightboxIndex(index);
   const closeLightbox = () => setLightboxIndex(null);
   const nextLightbox = () => setLightboxIndex((prev) => (prev + 1) % galleryImages.length);
@@ -172,16 +230,16 @@ export const DestinationDetail = () => {
 
   const tabs = [
     { id: 'about', label: 'Overview', icon: Info },
-    { id: 'weather', label: 'Live Weather (Open-Meteo)', icon: Sun },
-    { id: 'country', label: 'Country & Sovereign Info', icon: Globe2 },
-    { id: 'rooms', label: 'Suites & Room Types', icon: BedDouble },
-    { id: 'gallery', label: `Photo Gallery (${galleryImages.length})`, icon: Maximize2 },
+    { id: 'rooms', label: 'Suites & Rooms', icon: BedDouble },
+    { id: 'places', label: 'Iconic Attractions', icon: Mountain },
+    { id: 'weather', label: 'Atmospheric Weather', icon: Sun },
+    { id: 'country', label: 'Country Dossier', icon: Globe2 },
+    { id: 'gallery', label: `Gallery (${galleryImages.length})`, icon: Maximize2 },
     { id: 'itinerary', label: 'VIP Itinerary', icon: Clock },
     { id: 'calculator', label: 'Cost Estimator', icon: DollarSign },
-    { id: 'places', label: 'Attractions', icon: Mountain },
-    { id: 'food', label: 'Local Food', icon: Utensils },
-    { id: 'travel', label: 'Travel Guide', icon: Calendar },
-    { id: 'map', label: 'OpenStreetMap Cartography', icon: Navigation },
+    { id: 'food', label: 'Haute Cuisine', icon: Utensils },
+    { id: 'travel', label: 'Concierge Guide', icon: Calendar },
+    { id: 'map', label: 'Cartography Map', icon: Navigation },
   ];
 
   return (
@@ -292,7 +350,7 @@ export const DestinationDetail = () => {
           ========================================================================= */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         {/* TAB CONTROLS */}
-        <div className="flex items-center gap-2 border-b border-amber-500/20 pb-4 overflow-x-auto no-scrollbar font-sans">
+        <div className="flex items-center gap-2.5 border-b border-amber-500/20 pb-4 overflow-x-auto no-scrollbar font-sans scroll-smooth">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -300,13 +358,13 @@ export const DestinationDetail = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full text-xs font-semibold whitespace-nowrap shrink-0 transition-all cursor-pointer shadow-sm ${
                   isActive
-                    ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-stone-950 font-bold shadow-md shadow-amber-500/25'
-                    : 'bg-warm-900/80 text-stone-300 border border-amber-500/20 hover:border-amber-400/50 hover:text-white font-medium'
+                    ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-stone-950 font-bold shadow-lg shadow-amber-500/25 scale-[1.02]'
+                    : 'bg-warm-900/90 text-stone-300 border border-amber-500/20 hover:border-amber-400/60 hover:text-white hover:bg-warm-850'
                 }`}
               >
-                <Icon className="w-3.5 h-3.5" />
+                <Icon className={`w-4 h-4 shrink-0 ${isActive ? 'text-stone-950' : 'text-amber-400'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -350,8 +408,112 @@ export const DestinationDetail = () => {
                 </div>
               </div>
 
+              {/* ⭐ FEATURED LUXURY SUITES & BEDROOMS SHOWCASE (DIRECT ON OVERVIEW) */}
+              <div className="pt-8 border-t border-amber-500/20">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
+                  <div>
+                    <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">
+                      Residences & Master Bedrooms
+                    </span>
+                    <h4 className="text-2xl font-normal text-white mt-1">Featured Suites in {destination.name}</h4>
+                    <p className="text-xs text-stone-400 mt-1 font-sans font-light">
+                      View genuine five-star master bedroom suites and select your preferred accommodation.
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => setActiveTab('rooms')}
+                    className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-warm-950 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-semibold transition-all cursor-pointer font-sans self-start sm:self-auto"
+                  >
+                    <BedDouble className="w-4 h-4 text-amber-400" />
+                    <span>Explore All {roomsToDisplay.length} Suites</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
+                  {roomsToDisplay.slice(0, 2).map((room, idx) => {
+                    const isSelected = selectedSuiteIndex === idx;
+                    return (
+                      <div
+                        key={room.id}
+                        className={`group relative rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950 border transition-all duration-300 flex flex-col justify-between ${
+                          isSelected
+                            ? 'border-amber-400 ring-2 ring-amber-400/40 shadow-2xl shadow-amber-500/10'
+                            : 'border-amber-500/20 hover:border-amber-400/50'
+                        }`}
+                      >
+                        <div>
+                          {/* Bedroom Photo */}
+                          <div className="relative h-64 w-full overflow-hidden bg-warm-950">
+                            <img
+                              src={room.image}
+                              alt={room.name}
+                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                            />
+                            <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
+                            <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
+                              {room.category}
+                            </div>
+                            <div className="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
+                              {room.pricePerNight} <span className="text-[10px] text-stone-400 font-sans font-normal">/ night</span>
+                            </div>
+                            <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2 text-xs text-white">
+                              <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20 text-[11px]">
+                                {room.size}
+                              </span>
+                              <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20 text-[11px]">
+                                {room.bed}
+                              </span>
+                            </div>
+                          </div>
+
+                          <div className="p-6">
+                            <h5 className="text-xl font-normal text-white mb-2 font-serif">{room.name}</h5>
+                            <p className="text-xs text-stone-300 leading-relaxed font-light mb-4">
+                              {room.description}
+                            </p>
+                            <div className="flex flex-wrap gap-2 mb-4">
+                              {room.amenities.slice(0, 3).map((am, i) => (
+                                <span key={i} className="text-[11px] px-2.5 py-1 rounded-full bg-warm-950 border border-amber-500/20 text-stone-300 flex items-center gap-1.5 font-light">
+                                  <Check className="w-3 h-3 text-amber-400" /> {am}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-amber-500/15 mt-2">
+                          <button
+                            type="button"
+                            onClick={() => {
+                              handleSelectSuite(idx);
+                              setActiveTab('rooms');
+                            }}
+                            className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                              isSelected
+                                ? 'bg-amber-400 text-stone-950 shadow-md'
+                                : 'bg-warm-950 text-stone-300 hover:text-white border border-amber-500/30 hover:border-amber-400'
+                            }`}
+                          >
+                            {isSelected ? '✓ Selected Room' : 'Select This Room'}
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => handleBookSuite(room)}
+                            className="px-5 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
+                          >
+                            <span>Reserve Suite</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
               {/* Live Weather & Country Badges directly on overview */}
-              <div className="pt-8 border-t border-stone-100 space-y-6">
+              <div className="pt-8 border-t border-amber-500/20 space-y-6">
                 <DestinationWeather
                   latitude={destination.latitude}
                   longitude={destination.longitude}
@@ -366,9 +528,9 @@ export const DestinationDetail = () => {
           {activeTab === 'weather' && (
             <div className="space-y-6">
               <div>
-                <span className="text-amber-700 text-xs font-bold uppercase tracking-wider">Atmospheric & Climate Feed</span>
-                <h3 className="text-3xl font-black text-stone-900 mt-1">Live Meteorology & Forecast for {destination.name}</h3>
-                <p className="text-xs text-stone-500 mt-1">Real-time open data provided by Open-Meteo • Zero commercial cost</p>
+                <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">Atmospheric & Climate Feed</span>
+                <h3 className="text-3xl font-normal text-white mt-1">Live Meteorology & Forecast for {destination.name}</h3>
+                <p className="text-xs text-stone-400 mt-1 font-sans font-light">Real-time open data provided by Open-Meteo • Zero commercial cost</p>
               </div>
               <DestinationWeather
                 latitude={destination.latitude}
@@ -382,9 +544,9 @@ export const DestinationDetail = () => {
           {activeTab === 'country' && (
             <div className="space-y-6">
               <div>
-                <span className="text-amber-700 text-xs font-bold uppercase tracking-wider">Sovereign & State Intelligence</span>
-                <h3 className="text-3xl font-black text-stone-900 mt-1">National Dossier: {destination.country || destination.name}</h3>
-                <p className="text-xs text-stone-500 mt-1">Sourced via REST Countries v5 API with verified flags, currencies, and time zones</p>
+                <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">Sovereign & State Intelligence</span>
+                <h3 className="text-3xl font-normal text-white mt-1">National Dossier: {destination.country || destination.name}</h3>
+                <p className="text-xs text-stone-400 mt-1 font-sans font-light">Sourced via REST Countries v5 API with verified flags, currencies, and time zones</p>
               </div>
               <DestinationCountryInfo countryName={destination.country || destination.name} />
             </div>
@@ -395,88 +557,163 @@ export const DestinationDetail = () => {
             <div className="space-y-8">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <span className="text-amber-700 text-xs font-bold uppercase tracking-wider">Accommodations & Residences</span>
-                  <h3 className="text-3xl font-black text-stone-900 mt-1">Available Suites & Room Types</h3>
-                  <p className="text-xs text-stone-500 mt-1">Handpicked 5-star suites with verified luxury standards in {destination.name}</p>
+                  <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">Accommodations & Residences</span>
+                  <h3 className="text-3xl font-normal text-white mt-1">Suites & Master Bedrooms</h3>
+                  <p className="text-xs text-stone-400 mt-1 font-sans font-light">
+                    Handpicked 5-star suites with verified luxury standards in {destination.name}. Click to select your suite.
+                  </p>
                 </div>
-                <a
-                  href="#packages-section"
-                  className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 self-start sm:self-auto cursor-pointer shadow-md shadow-amber-500/25"
-                >
-                  Book Complete Package <ArrowRight className="w-3.5 h-3.5" />
-                </a>
+                <div className="flex items-center gap-3 self-start sm:self-auto font-sans">
+                  <button
+                    type="button"
+                    onClick={() => handleBookSuite(selectedSuite)}
+                    className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-lg shadow-amber-500/25"
+                  >
+                    <span>Reserve Selected Suite</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Active Selection Banner */}
+              <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-warm-950 to-warm-950 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
+                    <BedDouble className="w-5 h-5 text-amber-400" />
+                  </div>
+                  <div>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs text-amber-400 uppercase tracking-widest font-bold">Currently Selected:</span>
+                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30">
+                        {selectedSuite.category}
+                      </span>
+                    </div>
+                    <h4 className="text-base font-bold text-white font-serif mt-0.5">{selectedSuite.name}</h4>
+                    <span className="text-xs text-stone-400">{selectedSuite.bed} • {selectedSuite.size} • {selectedSuite.capacity}</span>
+                  </div>
+                </div>
+                <div className="flex items-center gap-4 self-end sm:self-center">
+                  <div className="text-right">
+                    <span className="text-xs text-stone-400 block">Nightly Rate</span>
+                    <span className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
+                      {selectedSuite.pricePerNight}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleBookSuite(selectedSuite)}
+                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-stone-950 text-xs font-bold shadow-md cursor-pointer transition-transform hover:scale-105"
+                  >
+                    Confirm & Reserve
+                  </button>
+                </div>
               </div>
 
               {/* Room Cards Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans">
-                {roomsToDisplay.map((room) => (
-                  <div
-                    key={room.id}
-                    className="rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/50 transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-2xl flex flex-col justify-between"
-                  >
-                    <div>
-                      {/* Room Photo */}
-                      <div className="relative h-60 w-full overflow-hidden bg-warm-950">
-                        <img
-                          src={room.image}
-                          alt={room.name}
-                          className="w-full h-full object-cover transition-transform duration-700 hover:scale-108"
-                        />
-                        <div className="absolute inset-0 bg-gradient-to-t from-warm-950/90 via-transparent to-transparent" />
-                        
-                        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
-                          {room.category}
+                {roomsToDisplay.map((room, idx) => {
+                  const isSelected = selectedSuiteIndex === idx;
+                  return (
+                    <div
+                      key={room.id}
+                      onClick={() => handleSelectSuite(idx)}
+                      className={`rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.6)] cursor-pointer flex flex-col justify-between ${
+                        isSelected
+                          ? 'border-amber-400 ring-2 ring-amber-400/50 shadow-2xl shadow-amber-500/20'
+                          : 'border-amber-500/20 hover:border-amber-400/60 hover:shadow-2xl'
+                      }`}
+                    >
+                      <div>
+                        {/* Room Photo */}
+                        <div className="relative h-64 w-full overflow-hidden bg-warm-950">
+                          <img
+                            src={room.image}
+                            alt={room.name}
+                            className="w-full h-full object-cover transition-transform duration-700 hover:scale-108"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-warm-950/90 via-transparent to-transparent" />
+                          
+                          <div className="absolute top-4 left-4 flex items-center gap-2">
+                            <span className="px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
+                              {room.category}
+                            </span>
+                            {isSelected && (
+                              <span className="px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-xs font-bold shadow-md flex items-center gap-1">
+                                <Check className="w-3.5 h-3.5" /> Selected
+                              </span>
+                            )}
+                          </div>
+
+                          <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
+                            {room.pricePerNight} <span className="text-[10px] text-stone-400 font-light font-sans">/ night</span>
+                          </div>
+
+                          <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 text-xs text-white font-medium">
+                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                              {room.size}
+                            </span>
+                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                              {room.bed}
+                            </span>
+                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                              {room.capacity}
+                            </span>
+                          </div>
                         </div>
 
-                        <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
-                          {room.pricePerNight} <span className="text-[10px] text-stone-400 font-light font-sans">/ night</span>
-                        </div>
+                        {/* Room Details */}
+                        <div className="p-6">
+                          <div className="flex items-baseline justify-between gap-2 mb-2">
+                            <h4 className="text-xl font-normal text-white font-serif">{room.name}</h4>
+                            <span className="text-xs text-amber-400 font-semibold shrink-0">Click to Select</span>
+                          </div>
+                          <p className="text-xs text-stone-300 leading-relaxed font-light mb-5">
+                            {room.description}
+                          </p>
 
-                        <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 text-xs text-white font-medium">
-                          <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
-                            {room.size}
-                          </span>
-                          <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
-                            {room.bed}
-                          </span>
-                          <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
-                            {room.capacity}
-                          </span>
+                          <div className="space-y-2 border-t border-amber-500/15 pt-4">
+                            <span className="text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">
+                              Included Suite Amenities:
+                            </span>
+                            {room.amenities.map((am, i) => (
+                              <div key={i} className="flex items-center gap-2 text-xs text-stone-300 font-light">
+                                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                                <span>{am}</span>
+                              </div>
+                            ))}
+                          </div>
                         </div>
                       </div>
 
-                      {/* Room Details */}
-                      <div className="p-6">
-                        <h4 className="text-xl font-normal text-white mb-2 font-serif">{room.name}</h4>
-                        <p className="text-xs text-stone-300 leading-relaxed font-light mb-5">
-                          {room.description}
-                        </p>
-
-                        <div className="space-y-2 border-t border-amber-500/15 pt-4">
-                          <span className="text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">
-                            Included Suite Amenities:
-                          </span>
-                          {room.amenities.map((am, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs text-stone-300 font-light">
-                              <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                              <span>{am}</span>
-                            </div>
-                          ))}
-                        </div>
+                      <div className="p-6 pt-0 border-t border-amber-500/15 mt-4 flex items-center justify-between">
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleSelectSuite(idx);
+                          }}
+                          className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
+                            isSelected
+                              ? 'bg-amber-400 text-stone-950'
+                              : 'bg-warm-950 text-stone-300 border border-amber-500/30 hover:border-amber-400'
+                          }`}
+                        >
+                          {isSelected ? '✓ Currently Chosen' : 'Select This Room'}
+                        </button>
+                        <button
+                          type="button"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            handleBookSuite(room);
+                          }}
+                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
+                        >
+                          Reserve Suite <ArrowRight className="w-3.5 h-3.5" />
+                        </button>
                       </div>
                     </div>
-
-                    <div className="p-6 pt-0 border-t border-amber-500/15 mt-4 flex items-center justify-between">
-                      <span className="text-xs text-stone-400 font-light">Instant VIP Confirmation</span>
-                      <a
-                        href="#packages-section"
-                        className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
-                      >
-                        Reserve in Package <ArrowRight className="w-3.5 h-3.5" />
-                      </a>
-                    </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
@@ -627,16 +864,87 @@ export const DestinationDetail = () => {
           {/* 6. ATTRACTIONS */}
           {activeTab === 'places' && (
             <div className="font-serif">
-              <h3 className="text-2xl font-normal text-white mb-6">Top Sights & Iconic Wonders</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-sans">
-                {destination.places?.map((place, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-warm-950/80 border border-amber-500/20 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-amber-500 text-stone-950 flex items-center justify-center font-bold text-xs flex-shrink-0">
-                      {idx + 1}
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+                <div>
+                  <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">
+                    Iconic Landmarks & Wonders
+                  </span>
+                  <h3 className="text-3xl font-normal text-white mt-1">Must-Visit Places in {destination.name}</h3>
+                  <p className="text-xs text-stone-400 mt-1 font-sans font-light">
+                    Hand-curated sanctuary sights, scenic viewpoints, and heritage destinations with VIP access guidance.
+                  </p>
+                </div>
+                <a
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(destination.name + ' attractions')}`}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-warm-950 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-semibold transition-all cursor-pointer font-sans self-start sm:self-auto"
+                >
+                  <Navigation className="w-3.5 h-3.5 text-amber-400" />
+                  <span>Explore All on Google Maps</span>
+                </a>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans">
+                {destination.places?.map((place, idx) => {
+                  const placeData = getEnrichedPlace(place, idx);
+                  return (
+                    <div
+                      key={idx}
+                      className="group p-6 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/20 hover:border-amber-400/50 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col justify-between"
+                    >
+                      <div>
+                        {/* Header: Number & Category Badge */}
+                        <div className="flex items-center justify-between gap-2 mb-4">
+                          <span className="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-bold text-xs shadow-md">
+                            0{idx + 1}
+                          </span>
+                          <span className="text-[11px] px-3 py-1 rounded-full bg-warm-950 text-amber-300 font-semibold border border-amber-500/30 truncate max-w-[200px]">
+                            {placeData.category}
+                          </span>
+                        </div>
+
+                        {/* Title */}
+                        <h4 className="text-lg font-normal text-white font-serif mb-2 group-hover:text-amber-300 transition-colors">
+                          {placeData.name}
+                        </h4>
+
+                        {/* Description */}
+                        <p className="text-xs text-stone-300 leading-relaxed font-light mb-5">
+                          {placeData.highlight}
+                        </p>
+                      </div>
+
+                      {/* Metadata Details & Direct Map Action */}
+                      <div className="pt-4 border-t border-amber-500/15 space-y-3">
+                        <div className="flex items-center justify-between text-[11px] text-stone-400">
+                          <span className="flex items-center gap-1.5">
+                            <Clock className="w-3.5 h-3.5 text-amber-400" />
+                            {placeData.bestTime}
+                          </span>
+                          <span className="font-medium text-stone-300">
+                            {placeData.duration}
+                          </span>
+                        </div>
+
+                        <div className="flex items-center justify-between pt-2">
+                          <span className="text-[10px] text-amber-400/80 font-mono">
+                            {placeData.distance}
+                          </span>
+                          <a
+                            href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place + ' ' + destination.name)}`}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-amber-200 font-bold group-hover:translate-x-1 transition-all"
+                          >
+                            <span>Directions</span>
+                            <ArrowRight className="w-3.5 h-3.5" />
+                          </a>
+                        </div>
+                      </div>
                     </div>
-                    <span className="text-xs font-medium text-stone-200">{place}</span>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
