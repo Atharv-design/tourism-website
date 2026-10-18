@@ -47,20 +47,32 @@ async function getExpressApp() {
     });
   });
 
-  // Dedicated UPI & FamPay Real-Time Payment Engine
+  // Dedicated UPI & FamPay Real-Time Payment Engine with Vercel Rewrite Support
+  app.use((req, res, next) => {
+    const matchedPath = req.headers['x-matched-path'] || req.originalUrl || req.url;
+    if (matchedPath && (matchedPath.includes('/api/payment') || matchedPath.includes('/payment'))) {
+      const idx = matchedPath.indexOf('/payment');
+      req.url = matchedPath.slice(idx + 8) || '/';
+      return paymentRouter(req, res, next);
+    }
+    next();
+  });
   app.use('/api/payment', paymentRouter);
+  app.use('/payment', paymentRouter);
 
   const apolloHandler = expressMiddleware(apolloServer, {
     context: buildAuthContext,
   });
 
-  // Handle all GraphQL endpoints whether accessed as /graphql, /api/graphql, or /api/index rewrite
-  app.use(['/graphql', '/api/graphql', '/api/index'], apolloHandler);
-  app.use('/api', (req, res, next) => {
-    if (req.path.startsWith('/payment')) return next();
+  // Handle GraphQL queries
+  app.use(['/graphql', '/api/graphql'], apolloHandler);
+  app.use((req, res, next) => {
+    // If request reached here and is POST, check if it's GraphQL or unknown
+    if (req.method === 'POST' && (req.body?.query || req.body?.operationName || req.headers['content-type']?.includes('application/json'))) {
+      return apolloHandler(req, res, next);
+    }
     return apolloHandler(req, res, next);
   });
-  app.use(apolloHandler);
 
   return app;
 }
