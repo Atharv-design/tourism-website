@@ -27,32 +27,34 @@
 html, body {
   margin: 0;
   padding: 0;
-  background-color: #FAF8F5;
-  color: #1C1917;
+  background-color: #0F0C0A;
+  color: #F5F5F4;
   font-family: 'Lora', Georgia, serif;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
 
-/* Amber Light & Off-White Ambient Background */
+/* Amber Light & Dark Obsidian Ambient Background */
 .amber-offwhite-bg {
   background: 
-    radial-gradient(circle at 15% 15%, rgba(254, 243, 199, 0.6) 0%, transparent 40%),
-    radial-gradient(circle at 85% 80%, rgba(253, 230, 138, 0.35) 0%, transparent 40%),
-    #FAF8F5;
+    radial-gradient(circle at 15% 15%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 80%, rgba(217, 119, 6, 0.06) 0%, transparent 40%),
+    #0F0C0A;
 }
 
-/* Luxury Off-White Card */
+/* Luxury Dark Obsidian Glassmorphism Card */
 .lux-card {
-  background: #FFFFFF;
-  border: 1px solid rgba(245, 158, 11, 0.2);
-  box-shadow: 0 10px 30px rgba(180, 83, 9, 0.05), 0 1px 3px rgba(0, 0, 0, 0.02);
+  background: rgba(28, 23, 19, 0.85);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
   transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .lux-card:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 18px 45px rgba(180, 83, 9, 0.12), 0 0 25px rgba(245, 158, 11, 0.15);
+  border-color: rgba(245, 158, 11, 0.5);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.8), 0 0 25px rgba(245, 158, 11, 0.15);
   transform: translateY(-4px);
 }
 
@@ -144,7 +146,7 @@ html, body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #FAF8F5;
+  background: #0F0C0A;
 }
 
 ::-webkit-scrollbar-thumb {

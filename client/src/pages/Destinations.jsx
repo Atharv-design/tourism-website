@@ -57,35 +57,39 @@ export const Destinations = () => {
   }, [data, searchTerm, selectedCategory]);
 
   return (
-    <div className="pt-28 pb-24 min-h-screen bg-offwhite-50 text-stone-900">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div className="pt-28 pb-24 min-h-screen bg-warm-950 text-stone-100 font-serif relative overflow-hidden">
+      {/* Ambient Warm Golden Backlight Glows */}
+      <div className="absolute top-20 -left-48 w-96 h-96 rounded-full bg-amber-500/8 blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 -right-48 w-96 h-96 rounded-full bg-yellow-500/8 blur-[170px] pointer-events-none" />
+
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Editorial Header */}
-        <div className="text-center max-w-3xl mx-auto mb-12">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-700 text-xs font-bold tracking-wider uppercase mb-4 shadow-sm">
-            <Sparkles className="w-4 h-4 text-amber-600" />
+        <div className="text-center max-w-3xl mx-auto mb-14">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold tracking-[0.2em] uppercase mb-4 shadow-lg shadow-black/40 font-sans">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>Curated Global Portfolio</span>
           </div>
-          <h1 className="text-4xl sm:text-6xl font-black text-stone-900 tracking-tight mb-4">
-            Explore World Sanctuaries
+          <h1 className="text-4xl sm:text-6xl font-normal text-white tracking-tight mb-4 font-serif">
+            Explore World <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100">Sanctuaries</span>
           </h1>
-          <p className="text-stone-600 text-sm sm:text-base leading-relaxed font-normal max-w-2xl mx-auto">
-            From the crystal overwater lagoons of the Maldives and the alpine grandeur of St. Moritz to the futuristic dunes of Dubai — immerse yourself in luxury.
+          <p className="text-stone-300 text-sm sm:text-base leading-relaxed font-light max-w-2xl mx-auto font-sans">
+            From crystal overwater pavilions in the Maldives and alpine chalets in St. Moritz to royal desert suites in Dubai — discover pure serenity.
           </p>
 
           {/* Search Bar */}
-          <div className="mt-8 relative max-w-xl mx-auto">
-            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-amber-600" />
+          <div className="mt-8 relative max-w-xl mx-auto font-sans">
+            <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-amber-400" />
             <input
               type="text"
               placeholder="Search by destination, country, or vibe..."
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
-              className="w-full pl-12 pr-10 py-3.5 rounded-full bg-white border border-stone-200 text-stone-900 placeholder-stone-400 focus:outline-none focus:border-amber-500 transition-colors text-sm shadow-md shadow-amber-900/5"
+              className="w-full pl-12 pr-10 py-3.5 rounded-full bg-warm-900/90 border border-amber-500/30 text-white placeholder-stone-500 focus:outline-none focus:border-amber-400 transition-colors text-sm shadow-[0_10px_30px_rgba(0,0,0,0.5)]"
             />
             {searchTerm && (
               <button
                 onClick={() => setSearchTerm('')}
-                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-stone-700 cursor-pointer"
+                className="absolute right-4 top-1/2 -translate-y-1/2 text-stone-400 hover:text-white cursor-pointer"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -93,15 +97,15 @@ export const Destinations = () => {
           </div>
 
           {/* Category Pills */}
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 font-sans">
             {CATEGORIES.map((cat) => (
               <button
                 key={cat}
                 onClick={() => setSelectedCategory(cat)}
-                className={`px-4 py-1.5 rounded-full text-xs font-semibold transition-all cursor-pointer ${
+                className={`px-4 py-1.5 rounded-full text-xs transition-all cursor-pointer ${
                   selectedCategory === cat
-                    ? 'bg-amber-500 text-white font-bold shadow-md shadow-amber-500/25'
-                    : 'bg-white text-stone-700 border border-stone-200 hover:border-amber-500/40'
+                    ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-stone-950 font-bold shadow-md shadow-amber-500/25'
+                    : 'bg-warm-900/80 text-stone-300 border border-amber-500/20 hover:border-amber-400/50 hover:text-white font-medium'
                 }`}
               >
                 {cat}
@@ -111,9 +115,9 @@ export const Destinations = () => {
         </div>
 
         {/* Results Header */}
-        <div className="flex items-center justify-between mb-8 pb-4 border-b border-stone-200 text-sm text-stone-500">
-          <span>Showing <strong className="text-amber-700">{filteredDestinations.length}</strong> Curated Escapes</span>
-          <span className="hidden sm:inline">All 15 destinations verified with 10-photo galleries</span>
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-amber-500/15 text-sm text-stone-400 font-sans font-light">
+          <span>Showing <strong className="text-amber-400 font-semibold">{filteredDestinations.length}</strong> Curated Escapes</span>
+          <span className="hidden sm:inline">All 13 destinations verified with 10-photo 4K galleries</span>
         </div>
 
         {/* Grid Content */}
@@ -124,7 +128,7 @@ export const Destinations = () => {
             ))}
           </div>
         ) : error ? (
-          <div className="text-center py-16 text-rose-700 bg-rose-50 border border-rose-200 rounded-3xl p-8 max-w-lg mx-auto">
+          <div className="text-center py-16 text-rose-300 bg-rose-950/40 border border-rose-500/30 rounded-3xl p-8 max-w-lg mx-auto font-sans">
             Failed to load destinations: {error.message}
           </div>
         ) : (
@@ -133,10 +137,10 @@ export const Destinations = () => {
               <DestinationCard key={dest.id} destination={dest} />
             ))}
             {filteredDestinations?.length === 0 && (
-              <div className="col-span-full text-center py-20 bg-white rounded-3xl border border-amber-500/20 p-8 shadow-sm">
+              <div className="col-span-full text-center py-20 bg-warm-900/80 rounded-3xl border border-amber-500/20 p-8 shadow-xl font-sans">
                 <Compass className="w-12 h-12 text-amber-500/50 mx-auto mb-4" />
-                <h3 className="text-lg font-bold text-stone-900 mb-2">No sanctuaries found</h3>
-                <p className="text-sm text-stone-500 mb-4">
+                <h3 className="text-lg font-normal text-white mb-2 font-serif">No sanctuaries found</h3>
+                <p className="text-sm text-stone-400 mb-4 font-light">
                   We couldn't find any destination matching "{searchTerm}".
                 </p>
                 <button
@@ -144,7 +148,7 @@ export const Destinations = () => {
                     setSearchTerm('');
                     setSelectedCategory('All');
                   }}
-                  className="px-6 py-2 rounded-full bg-amber-500 text-white text-xs font-bold shadow-md shadow-amber-500/25 cursor-pointer"
+                  className="px-6 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 text-xs font-bold shadow-md shadow-amber-500/25 cursor-pointer"
                 >
                   Reset Filters
                 </button>

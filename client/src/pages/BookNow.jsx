@@ -170,26 +170,26 @@ export const BookNow = () => {
 
   if (pkgLoading) {
     return (
-      <div className="min-h-screen bg-warm-950 flex items-center justify-center text-amber-400">
+      <div className="min-h-screen bg-warm-950 flex items-center justify-center text-amber-400 font-serif">
         <div className="w-12 h-12 border-4 border-amber-500 border-t-transparent rounded-full animate-spin"></div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-offwhite-50 text-stone-900 pt-24 pb-20">
+    <div className="min-h-screen bg-warm-950 text-stone-100 pt-28 pb-20 font-serif">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Top Breadcrumb & Trust Badge */}
         <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
           <Link
             to={`/packages/${packageId}`}
-            className="inline-flex items-center gap-1.5 text-sm text-amber-700 hover:text-amber-800 font-semibold transition-colors"
+            className="inline-flex items-center gap-1.5 text-sm text-amber-400 hover:text-amber-300 font-semibold transition-colors font-sans"
           >
             <ArrowLeft className="w-4 h-4" /> Back to Package Details
           </Link>
-          <div className="flex items-center gap-2 text-xs bg-[#E7B15B]/15 text-[#C58A35] border border-[#E7B15B]/35 px-3.5 py-1.5 rounded-full font-bold uppercase tracking-wider">
-            <Sparkles className="w-3.5 h-3.5 text-[#C58A35]" /> SAFAR Luxe Certified • 100% Verified Stay
+          <div className="flex items-center gap-2 text-xs bg-amber-500/10 text-amber-300 border border-amber-500/30 px-3.5 py-1.5 rounded-full font-bold uppercase tracking-wider font-sans">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> SAFAR Luxe Certified • 100% Verified Stay
           </div>
         </div>
 
@@ -199,98 +199,98 @@ export const BookNow = () => {
           <div className="lg:col-span-8 space-y-6">
             
             {/* Property & Stay Header Banner */}
-            <div className="p-6 rounded-3xl bg-white border border-amber-500/25 shadow-md shadow-amber-900/5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-stone-100">
+            <div className="p-6 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-amber-500/15">
                 <div>
-                  <span className="text-[11px] font-bold text-amber-700 uppercase tracking-widest">
+                  <span className="text-[11px] font-semibold text-amber-400 uppercase tracking-widest font-sans">
                     Selected Luxury Experience
                   </span>
-                  <h1 className="text-xl sm:text-2xl font-black text-stone-900 mt-1">
+                  <h1 className="text-xl sm:text-2xl font-bold text-stone-100 mt-1">
                     {pkg?.packageName || '5-Star Luxury Escape'}
                   </h1>
-                  <p className="text-xs text-stone-500 mt-0.5">
+                  <p className="text-xs text-stone-400 mt-0.5 font-sans">
                     {roomTypeParam} • {formData.rooms} Room • {formData.guests} Guests
                   </p>
                 </div>
-                <div className="text-right sm:border-l sm:border-stone-100 sm:pl-6">
-                  <div className="text-xs text-stone-500">Rating & Reviews</div>
-                  <div className="text-lg font-black text-amber-600 font-mono">4.9 / 5.0</div>
-                  <span className="text-[10px] text-emerald-700 font-bold uppercase">Superb (1,240+ reviews)</span>
+                <div className="text-right sm:border-l sm:border-amber-500/15 sm:pl-6">
+                  <div className="text-xs text-stone-400 font-sans">Rating & Reviews</div>
+                  <div className="text-lg font-bold text-amber-300 font-serif">4.9 / 5.0</div>
+                  <span className="text-[10px] text-amber-400/90 font-bold uppercase font-sans">Superb (1,240+ reviews)</span>
                 </div>
               </div>
 
               {/* Free Cancellation Banner */}
-              <div className="mt-4 flex items-center gap-2.5 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-semibold">
-                <CheckCircle className="w-4 h-4 text-emerald-600 flex-shrink-0" />
+              <div className="mt-4 flex items-center gap-2.5 p-3 rounded-xl bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-semibold font-sans">
+                <CheckCircle className="w-4 h-4 text-emerald-400 flex-shrink-0" />
                 <span>FREE CANCELLATION until 24 hours before check-in. Instant 100% refund guaranteed.</span>
               </div>
             </div>
 
             {/* Step 1: Select Meal Plan */}
-            <div className="p-6 rounded-3xl bg-white border border-amber-500/25 shadow-md shadow-amber-900/5">
-              <h2 className="text-lg font-extrabold text-stone-900 mb-3 flex items-center gap-2">
-                <Coffee className="w-5 h-5 text-amber-600" />
+            <div className="p-6 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
+              <h2 className="text-lg font-bold text-stone-100 mb-3 flex items-center gap-2">
+                <Coffee className="w-5 h-5 text-amber-400" />
                 Step 1: Choose Your Dining & Meal Plan
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 font-sans">
                 {Object.entries(mealPlanAddons).map(([key, item]) => (
                   <div
                     key={key}
                     onClick={() => setMealPlan(key)}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer relative ${
                       mealPlan === key
-                        ? 'bg-amber-50/80 border-amber-500 text-stone-900 shadow-sm ring-1 ring-amber-500'
-                        : 'bg-offwhite-100 border-stone-200 text-stone-700 hover:border-amber-300'
+                        ? 'bg-amber-500/15 border-amber-400 text-stone-100 shadow-md ring-1 ring-amber-400/60'
+                        : 'bg-warm-950/70 border-amber-500/20 text-stone-300 hover:border-amber-400/50 hover:bg-warm-900/60'
                     }`}
                   >
                     <div className="flex items-center justify-between mb-2">
                       <span className="text-xs font-bold uppercase tracking-wider">{item.name}</span>
                       {mealPlan === key && (
-                        <div className="w-4 h-4 rounded-full bg-amber-500 text-white flex items-center justify-center text-[10px] font-black">
+                        <div className="w-4 h-4 rounded-full bg-amber-500 text-stone-950 flex items-center justify-center text-[10px] font-black">
                           ✓
                         </div>
                       )}
                     </div>
-                    <div className="text-sm font-black text-amber-700 font-mono mb-1">
+                    <div className="text-sm font-bold text-amber-300 font-serif mb-1">
                       {item.price === 0 ? 'Included' : `+ ₹${item.price.toLocaleString()} / room`}
                     </div>
-                    <p className="text-[11px] text-stone-600 leading-relaxed">{item.desc}</p>
+                    <p className="text-[11px] text-stone-400 leading-relaxed">{item.desc}</p>
                   </div>
                 ))}
               </div>
             </div>
 
             {/* Step 2: Traveler Information Form */}
-            <div className="p-6 sm:p-8 rounded-3xl bg-white border border-amber-500/25 shadow-md shadow-amber-900/5">
-              <div className="flex items-center justify-between pb-4 mb-6 border-b border-stone-100">
-                <h2 className="text-lg font-extrabold text-stone-900 flex items-center gap-2">
-                  <Users className="w-5 h-5 text-amber-600" />
+            <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
+              <div className="flex items-center justify-between pb-4 mb-6 border-b border-amber-500/15">
+                <h2 className="text-lg font-bold text-stone-100 flex items-center gap-2">
+                  <Users className="w-5 h-5 text-amber-400" />
                   Step 2: Primary Guest & Traveler Details
                 </h2>
-                <span className="text-xs text-stone-500 font-mono">Fields with * are mandatory</span>
+                <span className="text-xs text-stone-400 font-sans">Fields with * are mandatory</span>
               </div>
 
               {formError && (
-                <div className="p-4 mb-6 rounded-2xl bg-rose-50 border border-rose-200 text-rose-700 text-sm flex items-center gap-3">
-                  <AlertCircle className="w-5 h-5 text-rose-600 flex-shrink-0" />
+                <div className="p-4 mb-6 rounded-2xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-sm flex items-center gap-3 font-sans">
+                  <AlertCircle className="w-5 h-5 text-rose-400 flex-shrink-0" />
                   <span>{formError}</span>
                 </div>
               )}
 
-              <form id="booking-form" onSubmit={handleSubmit} className="space-y-6">
+              <form id="booking-form" onSubmit={handleSubmit} className="space-y-6 font-sans">
                 
                 {/* Name & Contact Grid */}
                 <div className="grid grid-cols-1 sm:grid-cols-12 gap-4">
                   {/* Title */}
                   <div className="sm:col-span-2">
-                    <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                       Title
                     </label>
                     <select
                       name="title"
                       value={formData.title}
                       onChange={handleChange}
-                      className="w-full px-3 py-3 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500"
+                      className="w-full px-3 py-3 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
                     >
                       <option value="Mr">Mr.</option>
                       <option value="Mrs">Mrs.</option>
@@ -301,39 +301,39 @@ export const BookNow = () => {
 
                   {/* Full Name */}
                   <div className="sm:col-span-5">
-                    <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                       Full Name *
                     </label>
                     <input
                       type="text"
                       name="guestName"
                       required
-                      placeholder="e.g. Atharva Sharma"
+                      placeholder="e.g. Atharv Sharma"
                       value={formData.guestName}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500 placeholder-stone-400"
+                      className="w-full px-4 py-3 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 placeholder-stone-500"
                     />
                   </div>
 
                   {/* Email */}
                   <div className="sm:col-span-5">
-                    <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                       Email Address *
                     </label>
                     <input
                       type="email"
                       name="guestEmail"
                       required
-                      placeholder="e.g. atharva@example.com"
+                      placeholder="e.g. atharv@example.com"
                       value={formData.guestEmail}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500 placeholder-stone-400"
+                      className="w-full px-4 py-3 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 placeholder-stone-500"
                     />
                   </div>
 
                   {/* Phone */}
                   <div className="sm:col-span-6">
-                    <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                       Mobile Phone (for Instant Booking SMS & WhatsApp) *
                     </label>
                     <input
@@ -343,13 +343,13 @@ export const BookNow = () => {
                       placeholder="+91 98765 43210"
                       value={formData.guestPhone}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500 font-mono placeholder-stone-400"
+                      className="w-full px-4 py-3 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 font-mono placeholder-stone-500"
                     />
                   </div>
 
                   {/* City */}
                   <div className="sm:col-span-3">
-                    <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                       City
                     </label>
                     <input
@@ -357,13 +357,13 @@ export const BookNow = () => {
                       name="city"
                       value={formData.city}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500"
+                      className="w-full px-4 py-3 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400"
                     />
                   </div>
 
                   {/* Country */}
                   <div className="sm:col-span-3">
-                    <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                    <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                       Country
                     </label>
                     <input
@@ -371,16 +371,16 @@ export const BookNow = () => {
                       name="country"
                       value={formData.country}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500"
+                      className="w-full px-4 py-3 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400"
                     />
                   </div>
                 </div>
 
                 {/* Travel Schedule & Rooms Grid */}
-                <div className="pt-4 border-t border-stone-100">
+                <div className="pt-4 border-t border-amber-500/15">
                   <div className="grid grid-cols-1 sm:grid-cols-4 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                         Check-In Date *
                       </label>
                       <input
@@ -389,11 +389,11 @@ export const BookNow = () => {
                         required
                         value={formData.checkIn}
                         onChange={handleChange}
-                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500 [color-scheme:light]"
+                        className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                         Check-Out Date *
                       </label>
                       <input
@@ -402,18 +402,18 @@ export const BookNow = () => {
                         required
                         value={formData.checkOut}
                         onChange={handleChange}
-                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500 [color-scheme:light]"
+                        className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
                       />
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                         Guests
                       </label>
                       <select
                         name="guests"
                         value={formData.guests}
                         onChange={handleChange}
-                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500"
+                        className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
                       >
                         {[1, 2, 3, 4, 5, 6, 8].map((n) => (
                           <option key={n} value={n}>{n} {n === 1 ? 'Guest' : 'Guests'}</option>
@@ -421,14 +421,14 @@ export const BookNow = () => {
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                         Rooms / Suites
                       </label>
                       <select
                         name="rooms"
                         value={formData.rooms}
                         onChange={handleChange}
-                        className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-sm focus:outline-none focus:border-amber-500"
+                        className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
                       >
                         {[1, 2, 3, 4, 5].map((n) => (
                           <option key={n} value={n}>{n} {n === 1 ? 'Room' : 'Rooms'}</option>
@@ -439,8 +439,8 @@ export const BookNow = () => {
                 </div>
 
                 {/* Special Requests Checkboxes */}
-                <div className="pt-4 border-t border-stone-100">
-                  <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-2">
+                <div className="pt-4 border-t border-amber-500/15">
+                  <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">
                     Special Requests (Complimentary on TRAVEL100 Luxe)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
@@ -460,12 +460,12 @@ export const BookNow = () => {
                           onClick={() => toggleSpecialRequest(req)}
                           className={`flex items-center gap-2.5 px-3 py-2 rounded-xl text-xs font-medium text-left transition-all ${
                             checked
-                              ? 'bg-amber-50 text-amber-900 border border-amber-400'
-                              : 'bg-offwhite-100 text-stone-600 border border-stone-200 hover:border-amber-300'
+                              ? 'bg-amber-500/15 text-amber-200 border border-amber-400'
+                              : 'bg-warm-950/80 text-stone-400 border border-amber-500/20 hover:border-amber-400/40'
                           }`}
                         >
                           <div className={`w-4 h-4 rounded flex items-center justify-center text-[10px] font-bold ${
-                            checked ? 'bg-amber-500 text-white' : 'border border-stone-400'
+                            checked ? 'bg-amber-500 text-stone-950' : 'border border-stone-500'
                           }`}>
                             {checked ? '✓' : ''}
                           </div>
@@ -477,63 +477,63 @@ export const BookNow = () => {
                 </div>
 
                 {/* Travel Protection Addon */}
-                <div className="pt-4 border-t border-stone-100">
+                <div className="pt-4 border-t border-amber-500/15">
                   <div
                     onClick={() => setInsuranceSelected(!insuranceSelected)}
                     className={`p-4 rounded-2xl border transition-all cursor-pointer flex items-center justify-between ${
                       insuranceSelected
-                        ? 'bg-emerald-50 border-emerald-400 text-emerald-900'
-                        : 'bg-offwhite-100 border-stone-200 text-stone-600'
+                        ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
+                        : 'bg-warm-950/80 border-amber-500/20 text-stone-400 hover:border-amber-400/30'
                     }`}
                   >
                     <div className="flex items-center gap-3">
                       <div className={`w-5 h-5 rounded flex items-center justify-center font-bold text-xs ${
-                        insuranceSelected ? 'bg-emerald-600 text-white' : 'border border-stone-400'
+                        insuranceSelected ? 'bg-emerald-500 text-stone-950' : 'border border-stone-500'
                       }`}>
                         {insuranceSelected ? '✓' : ''}
                       </div>
                       <div>
-                        <div className="text-sm font-bold text-stone-900 flex items-center gap-2">
-                          <Luggage className="w-4 h-4 text-emerald-600" />
+                        <div className="text-sm font-bold text-stone-100 flex items-center gap-2">
+                          <Luggage className="w-4 h-4 text-emerald-400" />
                           <span>SAFAR Comprehensive Trip Protection & Medical Coverage</span>
-                          <span className="text-[10px] bg-emerald-100 px-2 py-0.5 rounded-full text-emerald-800 border border-emerald-200 font-semibold">
+                          <span className="text-[10px] bg-emerald-500/20 px-2 py-0.5 rounded-full text-emerald-300 border border-emerald-500/30 font-semibold">
                             Recommended
                           </span>
                         </div>
-                        <p className="text-xs text-stone-600 mt-0.5">
+                        <p className="text-xs text-stone-400 mt-0.5">
                           Covers flight delays, medical emergencies up to ₹5,00,000, and lost luggage.
                         </p>
                       </div>
                     </div>
                     <div className="text-right">
-                      <div className="text-xs font-bold text-amber-700 font-mono">+ ₹{499 * formData.guests}</div>
-                      <span className="text-[10px] text-stone-500">₹499 / traveler</span>
+                      <div className="text-xs font-bold text-amber-300 font-serif">+ ₹{499 * formData.guests}</div>
+                      <span className="text-[10px] text-stone-400">₹499 / traveler</span>
                     </div>
                   </div>
                 </div>
 
                 {/* Payment Options */}
-                <div className="pt-4 border-t border-stone-100">
-                  <h3 className="text-xs font-bold text-stone-700 uppercase tracking-wider mb-3">
+                <div className="pt-4 border-t border-amber-500/15">
+                  <h3 className="text-xs font-semibold text-amber-400 uppercase tracking-wider mb-3">
                     Payment Method & Security
                   </h3>
                   
                   {/* Verified FamPay Banner */}
-                  <div className="p-4 rounded-2xl border bg-gradient-to-r from-amber-50 to-orange-50 border-amber-400 text-stone-900 ring-1 ring-amber-400 mb-4 shadow-sm">
+                  <div className="p-4 rounded-2xl border bg-gradient-to-r from-warm-900 to-warm-950 border-amber-500/30 text-stone-200 ring-1 ring-amber-500/20 mb-4 shadow-sm">
                     <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                       <div className="flex items-center gap-2">
-                        <span className="px-2 py-0.5 rounded-full bg-amber-600 text-white font-extrabold text-[10px] uppercase tracking-wider">
+                        <span className="px-2 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-[10px] uppercase tracking-wider">
                           Official UPI
                         </span>
-                        <span className="text-sm font-black text-stone-900">
+                        <span className="text-sm font-bold text-stone-100">
                           Instant FamPay UPI Settlement (9372392924@fam)
                         </span>
                       </div>
-                      <span className="text-xs font-mono font-bold text-emerald-700 bg-emerald-100 px-2.5 py-0.5 rounded-full border border-emerald-300 flex items-center gap-1">
-                        <ShieldCheck className="w-3.5 h-3.5" /> 100% Real-Time Verified
+                      <span className="text-xs font-mono font-bold text-emerald-300 bg-emerald-950/50 px-2.5 py-0.5 rounded-full border border-emerald-500/30 flex items-center gap-1">
+                        <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" /> 100% Real-Time Verified
                       </span>
                     </div>
-                    <p className="text-xs text-stone-600">
+                    <p className="text-xs text-stone-300">
                       Payment is mandatory before confirmation. Real-time radar automatically detects your bank deposit in 2 seconds. Also supports <b>College Presentation / Live Testing Mode (₹1, ₹2, ₹5, ₹10)</b>.
                     </p>
                   </div>
@@ -541,7 +541,7 @@ export const BookNow = () => {
                   {/* Payment Instrument Dropdown */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                         Govt ID Verification
                       </label>
                       <div className="grid grid-cols-2 gap-2">
@@ -549,7 +549,7 @@ export const BookNow = () => {
                           name="idType"
                           value={formData.idType}
                           onChange={handleChange}
-                          className="px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs focus:outline-none focus:border-amber-500"
+                          className="px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-xs focus:outline-none focus:border-amber-400 [color-scheme:dark]"
                         >
                           <option value="Aadhar Card">Aadhar Card</option>
                           <option value="Passport">Passport</option>
@@ -561,18 +561,18 @@ export const BookNow = () => {
                           value={formData.idNumber}
                           onChange={handleChange}
                           placeholder="ID Number"
-                          className="px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs focus:outline-none focus:border-amber-500"
+                          className="px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-xs focus:outline-none focus:border-amber-400"
                         />
                       </div>
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-stone-700 uppercase tracking-wider mb-1.5">
+                      <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-1.5">
                         Selected Payment Channel
                       </label>
-                      <div className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs font-medium flex items-center justify-between">
-                        <span className="font-bold text-stone-900">⭐ FamPay Direct UPI (Dynamic QR)</span>
-                        <span className="font-mono text-[11px] font-black text-amber-900 bg-amber-100 px-2 py-0.5 rounded-md border border-amber-300">
+                      <div className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-xs font-medium flex items-center justify-between">
+                        <span className="font-bold text-stone-200">⭐ FamPay Direct UPI (Dynamic QR)</span>
+                        <span className="font-mono text-[11px] font-bold text-amber-300 bg-amber-500/10 px-2 py-0.5 rounded-md border border-amber-500/30">
                           9372392924@fam
                         </span>
                       </div>
@@ -588,9 +588,9 @@ export const BookNow = () => {
           <div className="lg:col-span-4 space-y-6">
             
             {/* Promo Codes Box */}
-            <div className="p-6 rounded-3xl bg-white border border-amber-500/25 shadow-md shadow-amber-900/5">
-              <h3 className="text-sm font-extrabold uppercase tracking-wider text-amber-700 mb-3 flex items-center gap-2">
-                <Tag className="w-4 h-4 text-amber-600" /> Apply Promo Code / Bank Offer
+            <div className="p-6 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
+              <h3 className="text-sm font-bold uppercase tracking-wider text-amber-400 mb-3 flex items-center gap-2">
+                <Tag className="w-4 h-4 text-amber-400" /> Apply Promo Code / Bank Offer
               </h3>
               
               <form onSubmit={handleApplyPromo} className="flex gap-2 mb-3">
@@ -599,96 +599,96 @@ export const BookNow = () => {
                   value={promoCodeInput}
                   onChange={(e) => setPromoCodeInput(e.target.value)}
                   placeholder="Enter Coupon Code"
-                  className="w-full px-3 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs font-mono font-bold uppercase focus:outline-none focus:border-amber-500 placeholder-stone-400"
+                  className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-xs font-mono font-bold uppercase focus:outline-none focus:border-amber-400 placeholder-stone-500"
                 />
                 <button
                   type="submit"
-                  className="px-4 py-2.5 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer shadow-sm"
+                  className="px-4 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 text-xs font-bold uppercase tracking-wider transition-all cursor-pointer shadow-sm"
                 >
                   Apply
                 </button>
               </form>
 
               {promoMessage && (
-                <div className="p-2.5 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-800 text-xs flex items-center gap-2 font-medium">
-                  <Check className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                <div className="p-2.5 rounded-xl bg-emerald-950/40 border border-emerald-500/40 text-emerald-300 text-xs flex items-center gap-2 font-sans font-medium">
+                  <Check className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                   <span>{promoMessage}</span>
                 </div>
               )}
 
               {promoError && (
-                <div className="p-2.5 rounded-xl bg-rose-50 border border-rose-300 text-rose-700 text-xs font-medium">
+                <div className="p-2.5 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs font-sans font-medium">
                   {promoError}
                 </div>
               )}
 
-              <div className="mt-3 pt-3 border-t border-stone-100 space-y-1.5 text-[11px] text-stone-600">
-                <div className="flex justify-between items-center cursor-pointer hover:text-amber-700"
+              <div className="mt-3 pt-3 border-t border-amber-500/15 space-y-1.5 text-[11px] text-stone-300 font-sans">
+                <div className="flex justify-between items-center cursor-pointer hover:text-amber-300 transition-colors"
                      onClick={() => { setPromoCodeInput('SAFAR100'); handleApplyPromo(); }}>
-                  <span>Code: <b className="text-amber-700 font-mono">SAFAR100</b> (₹3,500 Off)</span>
-                  <span className="text-amber-600 font-bold underline">Tap to Apply</span>
+                  <span>Code: <b className="text-amber-300 font-mono">SAFAR100</b> (₹3,500 Off)</span>
+                  <span className="text-amber-400 font-bold underline">Tap to Apply</span>
                 </div>
-                <div className="flex justify-between items-center cursor-pointer hover:text-amber-700"
+                <div className="flex justify-between items-center cursor-pointer hover:text-amber-300 transition-colors"
                      onClick={() => { setPromoCodeInput('HDFCLUXURY'); handleApplyPromo(); }}>
-                  <span>Code: <b className="text-amber-700 font-mono">HDFCLUXURY</b> (₹5,000 Off)</span>
-                  <span className="text-amber-600 font-bold underline">Tap to Apply</span>
+                  <span>Code: <b className="text-amber-300 font-mono">HDFCLUXURY</b> (₹5,000 Off)</span>
+                  <span className="text-amber-400 font-bold underline">Tap to Apply</span>
                 </div>
               </div>
             </div>
 
             {/* Sticky Fare Breakdown Card */}
-            <div className="p-6 rounded-3xl bg-white border border-amber-500/30 shadow-xl shadow-amber-900/10 sticky top-28">
-              <h3 className="text-base font-extrabold text-stone-900 mb-4 pb-3 border-b border-stone-100 flex items-center justify-between">
+            <div className="p-6 rounded-3xl bg-gradient-to-b from-warm-900/95 to-warm-950/98 border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl sticky top-28">
+              <h3 className="text-base font-bold text-stone-100 mb-4 pb-3 border-b border-amber-500/15 flex items-center justify-between">
                 <span>Fare Breakdown</span>
-                <span className="text-xs text-stone-500 font-normal">{formData.rooms} Room • {formData.guests} Guests</span>
+                <span className="text-xs text-stone-400 font-sans font-normal">{formData.rooms} Room • {formData.guests} Guests</span>
               </h3>
 
-              <div className="space-y-3 pb-4 mb-4 border-b border-stone-100 text-xs">
-                <div className="flex justify-between text-stone-600">
+              <div className="space-y-3 pb-4 mb-4 border-b border-amber-500/15 text-xs font-sans">
+                <div className="flex justify-between text-stone-300">
                   <span>Base Package Rate ({formData.rooms} {formData.rooms === 1 ? 'room' : 'rooms'})</span>
-                  <span className="font-semibold text-stone-900">₹{(basePrice * formData.rooms).toLocaleString()}</span>
+                  <span className="font-semibold text-stone-100 font-mono">₹{(basePrice * formData.rooms).toLocaleString()}</span>
                 </div>
 
-                <div className="flex justify-between text-stone-600">
+                <div className="flex justify-between text-stone-300">
                   <span>Room Type</span>
-                  <span className="font-semibold text-amber-800 truncate max-w-[170px] text-right">{roomTypeParam}</span>
+                  <span className="font-semibold text-amber-300 truncate max-w-[170px] text-right">{roomTypeParam}</span>
                 </div>
 
-                <div className="flex justify-between text-stone-600">
+                <div className="flex justify-between text-stone-300">
                   <span>Dining Plan</span>
-                  <span className="font-semibold text-stone-900">
+                  <span className="font-semibold text-stone-100 font-mono">
                     {mealFee === 0 ? 'Included' : `+ ₹${mealFee.toLocaleString()}`}
                   </span>
                 </div>
 
                 {insuranceSelected && (
-                  <div className="flex justify-between text-stone-600">
+                  <div className="flex justify-between text-stone-300">
                     <span>Trip Medical Protection</span>
-                    <span className="font-semibold text-stone-900">+ ₹{insuranceFee.toLocaleString()}</span>
+                    <span className="font-semibold text-stone-100 font-mono">+ ₹{insuranceFee.toLocaleString()}</span>
                   </div>
                 )}
 
                 {discount > 0 && (
-                  <div className="flex justify-between text-emerald-700 font-bold">
+                  <div className="flex justify-between text-emerald-400 font-bold">
                     <span>Promo Coupon Discount ({appliedPromo})</span>
-                    <span>- ₹{discount.toLocaleString()}</span>
+                    <span className="font-mono">- ₹{discount.toLocaleString()}</span>
                   </div>
                 )}
 
-                <div className="flex justify-between text-stone-500">
+                <div className="flex justify-between text-stone-400">
                   <span>Taxes & GST (18%)</span>
-                  <span className="font-semibold text-stone-700">₹{taxesGst.toLocaleString()}</span>
+                  <span className="font-semibold text-stone-300 font-mono">₹{taxesGst.toLocaleString()}</span>
                 </div>
               </div>
 
               {/* Total Payable */}
-              <div className="flex justify-between items-baseline mb-6">
+              <div className="flex justify-between items-baseline mb-6 font-sans">
                 <div>
-                  <span className="text-xs font-bold text-amber-700 uppercase tracking-wider block">Total Payable</span>
-                  <span className="text-[10px] text-stone-500">All inclusive of taxes & fees</span>
+                  <span className="text-xs font-semibold text-amber-400 uppercase tracking-wider block">Total Payable</span>
+                  <span className="text-[10px] text-stone-400">All inclusive of taxes & fees</span>
                 </div>
                 <div className="text-right">
-                  <span className="text-3xl font-black text-amber-600 font-mono">
+                  <span className="text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
                     ₹{totalPrice.toLocaleString()}
                   </span>
                 </div>
@@ -699,10 +699,10 @@ export const BookNow = () => {
                 type="submit"
                 form="booking-form"
                 disabled={bookingLoading}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-amber-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-xl shadow-amber-500/25 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer font-sans"
               >
                 {bookingLoading ? (
-                  <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                  <div className="w-5 h-5 border-2 border-stone-950 border-t-transparent rounded-full animate-spin"></div>
                 ) : (
                   <>
                     <span>Proceed to FamPay UPI Payment (₹{totalPrice.toLocaleString()})</span>
@@ -712,13 +712,13 @@ export const BookNow = () => {
               </button>
 
               {/* Trust badges */}
-              <div className="mt-4 pt-4 border-t border-stone-100 space-y-2 text-[11px] text-stone-500">
+              <div className="mt-4 pt-4 border-t border-amber-500/15 space-y-2 text-[11px] text-stone-400 font-sans">
                 <div className="flex items-center gap-2">
-                  <ShieldCheck className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+                  <ShieldCheck className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
                   <span>Verified Booking Reference Issued Immediately</span>
                 </div>
                 <div className="flex items-center gap-2">
-                  <CheckCircle className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+                  <CheckCircle className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
                   <span>Real-Time UPI Settlement via 9372392924@fam (Supports ₹1/₹2 Demo)</span>
                 </div>
               </div>

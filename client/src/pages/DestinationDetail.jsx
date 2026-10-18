@@ -185,7 +185,11 @@ export const DestinationDetail = () => {
   ];
 
   return (
-    <div className="min-h-screen pb-24 bg-offwhite-50 text-stone-900">
+    <div className="min-h-screen pb-24 bg-warm-950 text-stone-100 font-serif relative overflow-hidden">
+      {/* Ambient Warm Golden Backlight Glows */}
+      <div className="absolute top-20 -left-48 w-96 h-96 rounded-full bg-amber-500/8 blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 -right-48 w-96 h-96 rounded-full bg-yellow-500/8 blur-[170px] pointer-events-none" />
+
       {/* =========================================================================
           LIGHTBOX FULLSCREEN MODAL
           ========================================================================= */}
@@ -193,14 +197,14 @@ export const DestinationDetail = () => {
         <div className="fixed inset-0 z-50 bg-black/95 backdrop-blur-xl flex items-center justify-center p-4">
           <button
             onClick={closeLightbox}
-            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 text-white hover:bg-amber-500 hover:text-white transition-colors z-50 cursor-pointer"
+            className="absolute top-6 right-6 p-3 rounded-full bg-white/10 text-white hover:bg-amber-500 hover:text-stone-950 transition-colors z-50 cursor-pointer"
           >
             <X className="w-6 h-6" />
           </button>
 
           <button
             onClick={prevLightbox}
-            className="absolute left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-amber-500 hover:text-white transition-colors z-50 cursor-pointer"
+            className="absolute left-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-amber-500 hover:text-stone-950 transition-colors z-50 cursor-pointer"
           >
             <ChevronLeft className="w-7 h-7" />
           </button>
@@ -215,13 +219,13 @@ export const DestinationDetail = () => {
               <span className="text-sm font-semibold text-amber-400">
                 Photo {lightboxIndex + 1} of {galleryImages.length}
               </span>
-              <p className="text-xs text-stone-400 mt-1">{destination.name} Luxury Showcase</p>
+              <p className="text-xs text-stone-400 mt-1 font-sans">{destination.name} Luxury Showcase</p>
             </div>
           </div>
 
           <button
             onClick={nextLightbox}
-            className="absolute right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-amber-500 hover:text-white transition-colors z-50 cursor-pointer"
+            className="absolute right-6 top-1/2 -translate-y-1/2 p-3 rounded-full bg-white/10 text-white hover:bg-amber-500 hover:text-stone-950 transition-colors z-50 cursor-pointer"
           >
             <ChevronRight className="w-7 h-7" />
           </button>
@@ -231,31 +235,31 @@ export const DestinationDetail = () => {
       {/* =========================================================================
           HERO BANNER
           ========================================================================= */}
-      <div className="relative h-[65vh] w-full overflow-hidden bg-warm-100">
+      <div className="relative h-[65vh] w-full overflow-hidden bg-warm-950">
         <img
           src={destination.heroImage}
           alt={destination.name}
           className="w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-stone-950 via-stone-950/60 to-stone-950/30" />
+        <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/60 to-warm-950/30" />
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_50%_40%,rgba(245,158,11,0.18)_0%,transparent_60%)]" />
 
         <div className="absolute bottom-10 left-0 right-0 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold tracking-wider uppercase mb-2">
+          <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold tracking-wider uppercase mb-2 font-sans">
             <MapPin className="w-4 h-4" />
             <span>{destination.location || destination.name}</span>
           </div>
 
-          <h1 className="text-4xl sm:text-6xl font-black text-white mb-4 tracking-tight drop-shadow-md">
+          <h1 className="text-4xl sm:text-6xl font-normal text-white mb-4 tracking-tight drop-shadow-md font-serif">
             {destination.title || destination.name}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-4">
+          <div className="flex flex-wrap items-center gap-4 font-sans">
             <a
               href={`https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destination.name)}`}
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white text-xs font-bold shadow-lg cursor-pointer"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 text-xs font-bold shadow-lg cursor-pointer"
             >
               <Navigation className="w-4 h-4" /> Directions & Route
             </a>
@@ -265,9 +269,9 @@ export const DestinationDetail = () => {
                 setActiveTab('rooms');
                 window.scrollTo({ top: 550, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-white/20 hover:bg-white/30 text-white border border-white/30 text-xs font-bold backdrop-blur-md cursor-pointer transition-colors"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-warm-900/80 hover:bg-warm-850 text-white border border-amber-500/30 text-xs font-semibold backdrop-blur-md cursor-pointer transition-colors"
             >
-              <BedDouble className="w-4 h-4 text-amber-300" /> View Luxury Room Types
+              <BedDouble className="w-4 h-4 text-amber-400" /> View Luxury Room Types
             </button>
 
             <button
@@ -275,9 +279,9 @@ export const DestinationDetail = () => {
                 setActiveTab('gallery');
                 window.scrollTo({ top: 550, behavior: 'smooth' });
               }}
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/20 text-xs font-semibold backdrop-blur-md cursor-pointer"
+              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-warm-900/60 hover:bg-warm-900 text-stone-300 hover:text-white border border-amber-500/20 text-xs font-medium backdrop-blur-md cursor-pointer"
             >
-              <Maximize2 className="w-4 h-4" /> View All {galleryImages.length} Photos
+              <Maximize2 className="w-4 h-4 text-amber-400" /> View All {galleryImages.length} Photos
             </button>
           </div>
         </div>
@@ -288,7 +292,7 @@ export const DestinationDetail = () => {
           ========================================================================= */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
         {/* TAB CONTROLS */}
-        <div className="flex items-center gap-2 border-b border-stone-200 pb-4 overflow-x-auto no-scrollbar">
+        <div className="flex items-center gap-2 border-b border-amber-500/20 pb-4 overflow-x-auto no-scrollbar font-sans">
           {tabs.map((tab) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
@@ -296,10 +300,10 @@ export const DestinationDetail = () => {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id)}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
+                className={`flex items-center gap-2 px-4 py-2 rounded-full text-xs transition-all cursor-pointer ${
                   isActive
-                    ? 'bg-amber-500 text-white font-bold shadow-md shadow-amber-500/25'
-                    : 'bg-white text-stone-700 border border-stone-200 hover:border-amber-500/40'
+                    ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-stone-950 font-bold shadow-md shadow-amber-500/25'
+                    : 'bg-warm-900/80 text-stone-300 border border-amber-500/20 hover:border-amber-400/50 hover:text-white font-medium'
                 }`}
               >
                 <Icon className="w-3.5 h-3.5" />
@@ -310,39 +314,39 @@ export const DestinationDetail = () => {
         </div>
 
         {/* TAB PANELS */}
-        <div className="mt-8 p-6 sm:p-10 rounded-3xl bg-white border border-amber-500/25 shadow-md shadow-amber-900/5">
+        <div className="mt-8 p-6 sm:p-10 rounded-3xl bg-warm-900/80 border border-amber-500/25 shadow-[0_15px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl text-stone-200">
           {/* 1. OVERVIEW */}
           {activeTab === 'about' && (
-            <div className="space-y-8">
+            <div className="space-y-8 font-serif">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-amber-700 text-xs font-bold uppercase tracking-wider">Sanctuary Dossier</span>
-                  <h3 className="text-3xl font-black text-stone-900 mt-1">About {destination.name}</h3>
+                  <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">Sanctuary Dossier</span>
+                  <h3 className="text-3xl font-normal text-white mt-1">About {destination.name}</h3>
                 </div>
-                <span className="text-xs text-amber-700 font-bold uppercase tracking-wider bg-amber-50 px-3.5 py-1.5 rounded-full border border-amber-300">
+                <span className="text-xs text-amber-300 font-semibold uppercase tracking-wider bg-warm-950 px-3.5 py-1.5 rounded-full border border-amber-500/30 font-sans">
                   Global Luxury Destination
                 </span>
               </div>
-              <p className="text-stone-700 leading-relaxed font-normal text-base sm:text-lg">
+              <p className="text-stone-300 leading-relaxed font-light text-base sm:text-lg font-sans">
                 {destination.about}
               </p>
 
               {/* Quick Highlights Grid */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-stone-100">
-                <div className="p-5 rounded-2xl bg-offwhite-100 border border-amber-200/80">
-                  <Sun className="w-6 h-6 text-amber-600 mb-2" />
-                  <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">Best Climate Period</h4>
-                  <p className="text-xs text-stone-600 mt-1">{destination.travelInfo?.[1] || 'November to April'}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-6 border-t border-amber-500/15 font-sans">
+                <div className="p-5 rounded-2xl bg-warm-950/70 border border-amber-500/20">
+                  <Sun className="w-6 h-6 text-amber-400 mb-2" />
+                  <h4 className="text-xs font-bold text-white uppercase tracking-wider">Best Climate Period</h4>
+                  <p className="text-xs text-stone-400 mt-1 font-light">{destination.travelInfo?.[1] || 'November to April'}</p>
                 </div>
-                <div className="p-5 rounded-2xl bg-offwhite-100 border border-amber-200/80">
-                  <Mountain className="w-6 h-6 text-amber-600 mb-2" />
-                  <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">Key Landmarks</h4>
-                  <p className="text-xs text-stone-600 mt-1">{destination.places?.length || 10} Curated spots</p>
+                <div className="p-5 rounded-2xl bg-warm-950/70 border border-amber-500/20">
+                  <Mountain className="w-6 h-6 text-amber-400 mb-2" />
+                  <h4 className="text-xs font-bold text-white uppercase tracking-wider">Key Landmarks</h4>
+                  <p className="text-xs text-stone-400 mt-1 font-light">{destination.places?.length || 10} Curated spots</p>
                 </div>
-                <div className="p-5 rounded-2xl bg-offwhite-100 border border-amber-200/80">
-                  <ShieldCheck className="w-6 h-6 text-amber-600 mb-2" />
-                  <h4 className="text-xs font-bold text-stone-900 uppercase tracking-wider">Safety & Concierge</h4>
-                  <p className="text-xs text-stone-600 mt-1">24/7 Dedicated Assistance</p>
+                <div className="p-5 rounded-2xl bg-warm-950/70 border border-amber-500/20">
+                  <ShieldCheck className="w-6 h-6 text-amber-400 mb-2" />
+                  <h4 className="text-xs font-bold text-white uppercase tracking-wider">Safety & Concierge</h4>
+                  <p className="text-xs text-stone-400 mt-1 font-light">24/7 Dedicated Assistance</p>
                 </div>
               </div>
 
@@ -404,38 +408,38 @@ export const DestinationDetail = () => {
               </div>
 
               {/* Room Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans">
                 {roomsToDisplay.map((room) => (
                   <div
                     key={room.id}
-                    className="rounded-3xl overflow-hidden bg-white border border-amber-500/25 hover:border-amber-500 transition-all duration-300 shadow-md shadow-amber-900/5 hover:shadow-xl flex flex-col justify-between"
+                    className="rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/50 transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-2xl flex flex-col justify-between"
                   >
                     <div>
                       {/* Room Photo */}
-                      <div className="relative h-60 w-full overflow-hidden bg-warm-100">
+                      <div className="relative h-60 w-full overflow-hidden bg-warm-950">
                         <img
                           src={room.image}
                           alt={room.name}
                           className="w-full h-full object-cover transition-transform duration-700 hover:scale-108"
                         />
-                        <div className="absolute inset-0 bg-gradient-to-t from-stone-950/80 via-transparent to-transparent" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-warm-950/90 via-transparent to-transparent" />
                         
-                        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/95 text-amber-900 text-xs font-black border border-amber-300 shadow-md">
+                        <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
                           {room.category}
                         </div>
 
-                        <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-stone-900/90 text-white text-xs font-bold border border-white/20 shadow-md">
-                          {room.pricePerNight} <span className="text-[10px] text-stone-300 font-normal">/ night</span>
+                        <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
+                          {room.pricePerNight} <span className="text-[10px] text-stone-400 font-light font-sans">/ night</span>
                         </div>
 
                         <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 text-xs text-white font-medium">
-                          <span className="px-2.5 py-1 rounded-md bg-stone-900/70 backdrop-blur-sm border border-white/10">
+                          <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
                             {room.size}
                           </span>
-                          <span className="px-2.5 py-1 rounded-md bg-stone-900/70 backdrop-blur-sm border border-white/10">
+                          <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
                             {room.bed}
                           </span>
-                          <span className="px-2.5 py-1 rounded-md bg-stone-900/70 backdrop-blur-sm border border-white/10">
+                          <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
                             {room.capacity}
                           </span>
                         </div>
@@ -443,18 +447,18 @@ export const DestinationDetail = () => {
 
                       {/* Room Details */}
                       <div className="p-6">
-                        <h4 className="text-xl font-bold text-stone-900 mb-2">{room.name}</h4>
-                        <p className="text-xs text-stone-600 leading-relaxed font-normal mb-5">
+                        <h4 className="text-xl font-normal text-white mb-2 font-serif">{room.name}</h4>
+                        <p className="text-xs text-stone-300 leading-relaxed font-light mb-5">
                           {room.description}
                         </p>
 
-                        <div className="space-y-2 border-t border-stone-100 pt-4">
-                          <span className="text-[11px] text-amber-700 uppercase tracking-wider font-bold block mb-2">
+                        <div className="space-y-2 border-t border-amber-500/15 pt-4">
+                          <span className="text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">
                             Included Suite Amenities:
                           </span>
                           {room.amenities.map((am, i) => (
-                            <div key={i} className="flex items-center gap-2 text-xs text-stone-700">
-                              <Check className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+                            <div key={i} className="flex items-center gap-2 text-xs text-stone-300 font-light">
+                              <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
                               <span>{am}</span>
                             </div>
                           ))}
@@ -462,11 +466,11 @@ export const DestinationDetail = () => {
                       </div>
                     </div>
 
-                    <div className="p-6 pt-0 border-t border-stone-100 mt-4 flex items-center justify-between">
-                      <span className="text-xs text-stone-500 font-medium">Instant VIP Confirmation</span>
+                    <div className="p-6 pt-0 border-t border-amber-500/15 mt-4 flex items-center justify-between">
+                      <span className="text-xs text-stone-400 font-light">Instant VIP Confirmation</span>
                       <a
                         href="#packages-section"
-                        className="px-5 py-2.5 rounded-full bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold flex items-center gap-1.5 shadow-sm"
+                        className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20"
                       >
                         Reserve in Package <ArrowRight className="w-3.5 h-3.5" />
                       </a>
@@ -479,13 +483,13 @@ export const DestinationDetail = () => {
 
           {/* 3. PHOTO GALLERY */}
           {activeTab === 'gallery' && (
-            <div>
+            <div className="font-serif">
               <div className="flex items-center justify-between mb-6">
                 <div>
-                  <h3 className="text-2xl font-bold text-stone-900">High-Resolution Photo Gallery</h3>
-                  <p className="text-xs text-stone-500 mt-1">Click any image to enter full-screen viewer</p>
+                  <h3 className="text-2xl font-normal text-white">High-Resolution Photo Gallery</h3>
+                  <p className="text-xs text-stone-400 mt-1 font-sans font-light">Click any image to enter full-screen viewer</p>
                 </div>
-                <span className="text-xs text-amber-700 font-bold">
+                <span className="text-xs text-amber-400 font-semibold font-sans">
                   {galleryImages.length} High-Res Photos
                 </span>
               </div>
@@ -495,15 +499,15 @@ export const DestinationDetail = () => {
                   <div
                     key={i}
                     onClick={() => openLightbox(i)}
-                    className="group relative h-48 sm:h-56 rounded-2xl overflow-hidden cursor-pointer border border-amber-200/80 shadow-md hover:border-amber-500 transition-all"
+                    className="group relative h-48 sm:h-56 rounded-2xl overflow-hidden cursor-pointer border border-amber-500/20 shadow-md hover:border-amber-400/60 transition-all bg-warm-950"
                   >
                     <img
                       src={img}
                       alt={`${destination.name} ${i + 1}`}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
-                    <div className="absolute inset-0 bg-stone-900/30 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                      <span className="p-2 rounded-full bg-amber-500 text-white shadow-lg">
+                    <div className="absolute inset-0 bg-warm-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                      <span className="p-2 rounded-full bg-amber-500 text-stone-950 shadow-lg">
                         <Maximize2 className="w-4 h-4" />
                       </span>
                     </div>
@@ -515,22 +519,22 @@ export const DestinationDetail = () => {
 
           {/* 4. VIP ITINERARY */}
           {activeTab === 'itinerary' && (
-            <div>
-              <h3 className="text-2xl font-bold text-stone-900 mb-2">Curated 5-Day VIP Experience</h3>
-              <p className="text-xs text-stone-500 mb-8">Personalized schedule crafted by TRAVEL100 concierges</p>
+            <div className="font-serif">
+              <h3 className="text-2xl font-normal text-white mb-2">Curated 5-Day VIP Experience</h3>
+              <p className="text-xs text-stone-400 mb-8 font-sans font-light">Personalized schedule crafted by SAFAR concierge atelier</p>
 
-              <div className="space-y-6 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-amber-300">
+              <div className="space-y-6 relative before:absolute before:inset-0 before:left-5 before:w-0.5 before:bg-amber-500/30 font-sans">
                 {itinerary.map((item, idx) => (
                   <div key={idx} className="relative flex items-start gap-6 pl-2">
-                    <div className="w-10 h-10 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0 z-10 shadow-md shadow-amber-500/25">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 flex items-center justify-center font-bold text-xs flex-shrink-0 z-10 shadow-md shadow-amber-500/25">
                       {idx + 1}
                     </div>
-                    <div className="p-5 rounded-2xl bg-offwhite-100 border border-amber-200/80 flex-grow">
+                    <div className="p-6 rounded-2xl bg-warm-950/80 border border-amber-500/20 flex-grow">
                       <div className="flex items-center justify-between mb-1">
-                        <span className="text-amber-700 text-xs font-bold uppercase">{item.day}</span>
+                        <span className="text-amber-400 text-xs font-semibold uppercase tracking-widest">{item.day}</span>
                       </div>
-                      <h4 className="text-base font-bold text-stone-900 mb-2">{item.title}</h4>
-                      <p className="text-xs sm:text-sm text-stone-600 leading-relaxed font-normal">{item.desc}</p>
+                      <h4 className="text-base font-normal text-white mb-2 font-serif">{item.title}</h4>
+                      <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-light">{item.desc}</p>
                     </div>
                   </div>
                 ))}
@@ -540,17 +544,17 @@ export const DestinationDetail = () => {
 
           {/* 5. VACATION COST ESTIMATOR */}
           {activeTab === 'calculator' && (
-            <div>
-              <h3 className="text-2xl font-bold text-stone-900 mb-2">Estimated Holiday Calculator</h3>
-              <p className="text-xs text-stone-500 mb-8">Compute instant budget benchmarks for {destination.name}</p>
+            <div className="font-serif">
+              <h3 className="text-2xl font-normal text-white mb-2">Estimated Holiday Calculator</h3>
+              <p className="text-xs text-stone-400 mb-8 font-sans font-light">Compute instant budget benchmarks for {destination.name}</p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 items-center font-sans">
                 <div className="space-y-6">
                   {/* Travelers Slider */}
                   <div>
-                    <div className="flex justify-between text-xs text-stone-700 font-semibold mb-2">
+                    <div className="flex justify-between text-xs text-stone-300 font-semibold mb-2">
                       <span>Travelers:</span>
-                      <span className="text-amber-700 font-bold text-sm">{calcTravelers} Persons</span>
+                      <span className="text-amber-400 font-bold text-sm font-serif">{calcTravelers} Persons</span>
                     </div>
                     <input
                       type="range"
@@ -564,9 +568,9 @@ export const DestinationDetail = () => {
 
                   {/* Duration Slider */}
                   <div>
-                    <div className="flex justify-between text-xs text-stone-700 font-semibold mb-2">
+                    <div className="flex justify-between text-xs text-stone-300 font-semibold mb-2">
                       <span>Trip Duration:</span>
-                      <span className="text-amber-700 font-bold text-sm">{calcDays} Days</span>
+                      <span className="text-amber-400 font-bold text-sm font-serif">{calcDays} Days</span>
                     </div>
                     <input
                       type="range"
@@ -580,7 +584,7 @@ export const DestinationDetail = () => {
 
                   {/* Hotel Tier */}
                   <div>
-                    <span className="block text-xs text-stone-700 font-semibold mb-2">Accommodation Level:</span>
+                    <span className="block text-xs text-stone-300 font-semibold mb-2">Accommodation Level:</span>
                     <div className="grid grid-cols-3 gap-2">
                       {['4-Star', '5-Star', 'Palace'].map((tier) => (
                         <button
@@ -589,8 +593,8 @@ export const DestinationDetail = () => {
                           onClick={() => setCalcTier(tier)}
                           className={`py-2 px-3 rounded-xl text-xs font-bold transition-all cursor-pointer ${
                             calcTier === tier
-                              ? 'bg-amber-500 text-white shadow-md shadow-amber-500/25'
-                              : 'bg-offwhite-100 text-stone-700 border border-stone-200 hover:border-amber-500/40'
+                              ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-md shadow-amber-500/25'
+                              : 'bg-warm-950 text-stone-300 border border-amber-500/20 hover:border-amber-400/50'
                           }`}
                         >
                           {tier}
@@ -601,17 +605,17 @@ export const DestinationDetail = () => {
                 </div>
 
                 {/* Calculation Output Card */}
-                <div className="p-8 rounded-3xl bg-offwhite-100 border border-amber-300 text-center shadow-md">
-                  <span className="text-xs text-stone-500 uppercase tracking-wider block mb-1">Estimated VIP Budget</span>
-                  <div className="text-4xl sm:text-5xl font-black text-amber-600 my-3 font-mono">
+                <div className="p-8 rounded-3xl bg-warm-950/90 border border-amber-500/30 text-center shadow-2xl">
+                  <span className="text-xs text-stone-400 uppercase tracking-widest block mb-1">Estimated VIP Budget</span>
+                  <div className="text-4xl sm:text-5xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 my-3 font-serif">
                     ₹{estimatedCost.toLocaleString()}
                   </div>
-                  <p className="text-xs text-stone-600 leading-relaxed max-w-xs mx-auto mb-6 font-normal">
+                  <p className="text-xs text-stone-300 leading-relaxed max-w-xs mx-auto mb-6 font-light">
                     Includes {calcTier} luxury stay, private daily chauffeur, breakfast buffet, and sightseeing passes for {calcTravelers} travelers.
                   </p>
                   <a
                     href="#packages-section"
-                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-white text-xs font-bold shadow-md shadow-amber-500/25 cursor-pointer"
+                    className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold shadow-md shadow-amber-500/25 cursor-pointer"
                   >
                     View Actual Packages Below <ArrowRight className="w-4 h-4" />
                   </a>
@@ -622,15 +626,15 @@ export const DestinationDetail = () => {
 
           {/* 6. ATTRACTIONS */}
           {activeTab === 'places' && (
-            <div>
-              <h3 className="text-2xl font-bold text-stone-900 mb-6">Top Sights & Iconic Wonders</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="font-serif">
+              <h3 className="text-2xl font-normal text-white mb-6">Top Sights & Iconic Wonders</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-sans">
                 {destination.places?.map((place, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-offwhite-100 border border-amber-200/80 flex items-center gap-3">
-                    <div className="w-8 h-8 rounded-lg bg-amber-500 text-white flex items-center justify-center font-bold text-xs flex-shrink-0">
+                  <div key={idx} className="p-4 rounded-2xl bg-warm-950/80 border border-amber-500/20 flex items-center gap-3">
+                    <div className="w-8 h-8 rounded-lg bg-amber-500 text-stone-950 flex items-center justify-center font-bold text-xs flex-shrink-0">
                       {idx + 1}
                     </div>
-                    <span className="text-xs font-semibold text-stone-800">{place}</span>
+                    <span className="text-xs font-medium text-stone-200">{place}</span>
                   </div>
                 ))}
               </div>
@@ -639,15 +643,15 @@ export const DestinationDetail = () => {
 
           {/* 7. FOOD */}
           {activeTab === 'food' && (
-            <div>
-              <h3 className="text-2xl font-bold text-stone-900 mb-6">Signature Cuisine & Gastronomy</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
+            <div className="font-serif">
+              <h3 className="text-2xl font-normal text-white mb-6">Signature Cuisine & Gastronomy</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 font-sans">
                 {destination.food?.map((item, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-offwhite-100 border border-amber-200/80 flex items-center gap-3">
-                    <Utensils className="w-4 h-4 text-amber-600 flex-shrink-0" />
+                  <div key={idx} className="p-4 rounded-2xl bg-warm-950/80 border border-amber-500/20 flex items-center gap-3">
+                    <Utensils className="w-4 h-4 text-amber-400 flex-shrink-0" />
                     <div>
-                      <span className="text-xs font-bold text-stone-900 block">{item}</span>
-                      <span className="text-[10px] text-stone-500 uppercase tracking-widest font-medium">Local Specialty</span>
+                      <span className="text-xs font-medium text-white block">{item}</span>
+                      <span className="text-[10px] text-amber-400/80 uppercase tracking-widest font-semibold">Local Specialty</span>
                     </div>
                   </div>
                 ))}
@@ -657,13 +661,13 @@ export const DestinationDetail = () => {
 
           {/* 8. TRAVEL GUIDE */}
           {activeTab === 'travel' && (
-            <div>
-              <h3 className="text-2xl font-bold text-stone-900 mb-6">Practical Traveler Guidelines</h3>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="font-serif">
+              <h3 className="text-2xl font-normal text-white mb-6">Practical Traveler Guidelines</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 font-sans">
                 {destination.travelInfo?.map((info, idx) => (
-                  <div key={idx} className="p-4 rounded-2xl bg-offwhite-100 border border-amber-200/80 flex items-start gap-3">
-                    <Sparkles className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
-                    <span className="text-xs text-stone-700 leading-relaxed font-normal">{info}</span>
+                  <div key={idx} className="p-4 rounded-2xl bg-warm-950/80 border border-amber-500/20 flex items-start gap-3">
+                    <Sparkles className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
+                    <span className="text-xs text-stone-300 leading-relaxed font-light">{info}</span>
                   </div>
                 ))}
               </div>
@@ -672,11 +676,11 @@ export const DestinationDetail = () => {
 
           {/* 9. OPENSTREETMAP CARTOGRAPHY */}
           {activeTab === 'map' && (
-            <div>
+            <div className="font-serif">
               <div className="mb-6">
-                <span className="text-amber-700 text-xs font-bold uppercase tracking-wider">Cartography & Spatial Navigation</span>
-                <h3 className="text-2xl font-bold text-stone-900 mt-1">OpenStreetMap High-Precision Cartography</h3>
-                <p className="text-xs text-stone-500 mt-1">
+                <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">Cartography & Spatial Navigation</span>
+                <h3 className="text-2xl font-normal text-white mt-1">OpenStreetMap High-Precision Cartography</h3>
+                <p className="text-xs text-stone-400 mt-1 font-sans font-light">
                   100% Free Open Spatial Data • Live destination pins, coordinates, and interactive zoom
                 </p>
               </div>
@@ -694,8 +698,8 @@ export const DestinationDetail = () => {
         <div id="packages-section" className="mt-20">
           <div className="flex items-center justify-between mb-8">
             <div>
-              <span className="text-amber-700 text-xs font-bold tracking-wider uppercase">Handcrafted Itineraries</span>
-              <h2 className="text-3xl font-black text-stone-900 mt-1">
+              <span className="text-amber-400 text-xs font-semibold tracking-[0.2em] uppercase font-sans">Handcrafted Itineraries</span>
+              <h2 className="text-3xl sm:text-4xl font-normal text-white mt-1 font-serif">
                 Packages in {destination.name}
               </h2>
             </div>
@@ -706,7 +710,7 @@ export const DestinationDetail = () => {
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
             {destination.packages?.length === 0 && (
-              <div className="col-span-full text-center py-12 text-stone-500">
+              <div className="col-span-full text-center py-12 text-stone-400 font-sans font-light">
                 No active packages available for {destination.name} right now.
               </div>
             )}

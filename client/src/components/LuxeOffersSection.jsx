@@ -54,63 +54,63 @@ export const LuxeOffersSection = () => {
   };
 
   return (
-    <section className="py-12 bg-offwhite-200/50 border-y border-amber-500/15 relative">
+    <section className="py-14 bg-warm-950/80 border-y border-amber-500/20 relative font-serif">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col md:flex-row md:items-end justify-between mb-8">
+        <div className="flex flex-col md:flex-row md:items-end justify-between mb-10">
           <div>
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#E7B15B]/15 text-[#C58A35] border border-[#E7B15B]/40 text-xs font-bold uppercase tracking-wider mb-2">
-              <Gift className="w-3.5 h-3.5 text-[#C58A35]" /> SAFAR Luxe Member Privileges
+            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-500/10 text-amber-300 border border-amber-500/30 text-xs font-semibold uppercase tracking-[0.2em] mb-3 font-sans">
+              <Gift className="w-3.5 h-3.5 text-amber-400" /> SAFAR Luxe Member Privileges
             </div>
-            <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight">
-              Exclusive Luxury Discounts & Bank Perks
+            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-white tracking-tight font-serif">
+              Exclusive Luxury Discounts & Sovereign Perks
             </h2>
           </div>
-          <p className="text-xs sm:text-sm text-stone-600 mt-2 md:mt-0">
-            Apply codes directly at checkout for instant savings & VIP transfers
+          <p className="text-xs sm:text-sm text-stone-300 mt-2 md:mt-0 font-sans font-light">
+            Apply codes directly at checkout for instant deduction & VIP private transfers
           </p>
         </div>
 
         {/* Offers Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-5 font-sans">
           {offers.map((offer) => {
             const isCopied = copiedCode === offer.code;
             return (
               <div
                 key={offer.id}
-                className={`p-5 rounded-2xl bg-gradient-to-br ${offer.color} border bg-white shadow-sm flex flex-col justify-between hover:scale-[1.02] hover:shadow-md transition-all`}
+                className="p-6 rounded-2xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/60 shadow-[0_10px_30px_rgba(0,0,0,0.6)] backdrop-blur-xl flex flex-col justify-between hover:-translate-y-1 transition-all duration-300"
               >
                 <div>
-                  <div className="flex items-center justify-between mb-2">
-                    <span className="text-[10px] font-bold uppercase tracking-wider text-amber-800">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-amber-400">
                       {offer.category}
                     </span>
-                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-white text-stone-700 border border-stone-200 font-semibold shadow-xs">
+                    <span className="text-[10px] px-2 py-0.5 rounded-full bg-warm-950 text-amber-300 border border-amber-500/30 font-medium">
                       {offer.badge}
                     </span>
                   </div>
 
-                  <h3 className="text-base font-bold text-stone-900 mb-2 leading-snug">
+                  <h3 className="text-base font-normal text-white mb-2 leading-snug font-serif">
                     {offer.title}
                   </h3>
-                  <p className="text-xs text-stone-600 leading-relaxed mb-4">
+                  <p className="text-xs text-stone-300 leading-relaxed mb-5 font-light">
                     {offer.description}
                   </p>
                 </div>
 
-                <div className="pt-3 border-t border-stone-200 flex items-center justify-between">
-                  <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-amber-800 bg-amber-50 px-2.5 py-1 rounded-lg border border-amber-300">
-                    <Tag className="w-3 h-3 text-amber-600" />
+                <div className="pt-3 border-t border-amber-500/15 flex items-center justify-between">
+                  <div className="flex items-center gap-1.5 font-mono text-xs font-bold text-amber-300 bg-warm-950 px-2.5 py-1 rounded-lg border border-amber-500/30">
+                    <Tag className="w-3 h-3 text-amber-400" />
                     <span>{offer.code}</span>
                   </div>
 
                   <button
                     onClick={() => handleCopy(offer.code)}
-                    className="text-xs font-bold text-amber-700 hover:text-amber-800 flex items-center gap-1 cursor-pointer transition-colors"
+                    className="text-xs font-semibold text-amber-400 hover:text-amber-300 flex items-center gap-1 cursor-pointer transition-colors"
                   >
                     {isCopied ? (
                       <>
-                        <Check className="w-3.5 h-3.5 text-emerald-600" />
-                        <span className="text-emerald-700">Copied!</span>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-400">Copied!</span>
                       </>
                     ) : (
                       <>

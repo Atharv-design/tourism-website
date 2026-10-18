@@ -44,34 +44,34 @@ export const Login = () => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-16 flex items-center justify-center px-4 bg-[#F8F4EC] text-[#30261F] font-serif">
-      <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl bg-white border border-[#E7B15B]/30 shadow-xl shadow-[#C58A35]/5 relative">
+    <div className="min-h-screen pt-28 pb-16 flex items-center justify-center px-4 bg-warm-950 text-stone-100 font-serif">
+      <div className="w-full max-w-md p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-2xl backdrop-blur-xl relative">
         <Link
           to="/"
-          className="inline-flex items-center gap-1.5 text-xs text-[#C58A35] hover:text-[#E7B15B] font-sans font-semibold mb-6 transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-amber-400 hover:text-amber-300 font-sans font-semibold mb-6 transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" /> Back to Home
         </Link>
 
         <div className="text-center mb-8 flex flex-col items-center">
           <div className="mb-4">
-            <SafarLogo variant="default" animated={true} showSubtitle={false} />
+            <SafarLogo variant="light" animated={true} showSubtitle={false} />
           </div>
-          <p className="text-[#30261F]/70 text-xs mt-1 max-w-xs mx-auto leading-relaxed font-sans">
+          <p className="text-stone-300 text-xs mt-1 max-w-xs mx-auto leading-relaxed font-sans">
             Sign in with Google to manage your SAFAR bookings, vouchers, and luxury travel requests.
           </p>
         </div>
 
         {alertMessage && (
-          <div className="p-3.5 mb-6 rounded-xl bg-amber-500/10 border border-amber-500/30 text-amber-900 text-xs flex items-center gap-2.5 font-sans">
-            <AlertCircle className="w-4 h-4 text-amber-600 flex-shrink-0" />
+          <div className="p-3.5 mb-6 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-300 text-xs flex items-center gap-2.5 font-sans">
+            <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0" />
             <span>{alertMessage}</span>
           </div>
         )}
 
         {errorMsg && (
-          <div className="p-3.5 mb-6 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center gap-2.5 font-sans">
-            <AlertCircle className="w-4 h-4 text-rose-600 flex-shrink-0" />
+          <div className="p-3.5 mb-6 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2.5 font-sans">
+            <AlertCircle className="w-4 h-4 text-rose-400 flex-shrink-0" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -82,10 +82,10 @@ export const Login = () => {
             type="button"
             disabled={loading}
             onClick={handleFirebaseGoogleLogin}
-            className="w-full py-3.5 px-5 rounded-2xl bg-stone-900 hover:bg-black text-white text-sm font-semibold flex items-center justify-center gap-3 transition-all duration-200 shadow-md hover:scale-[1.01] active:scale-[0.99] cursor-pointer font-sans"
+            className="w-full py-3.5 px-5 rounded-2xl bg-warm-900 hover:bg-warm-850 border border-amber-500/30 text-stone-100 text-sm font-semibold flex items-center justify-center gap-3 transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.99] cursor-pointer font-sans"
           >
             {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-5 h-5 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
             ) : (
               <>
                 <svg className="w-5 h-5" viewBox="0 0 24 24">
@@ -103,7 +103,7 @@ export const Login = () => {
             <GoogleLogin
               onSuccess={onGoogleSuccess}
               onError={() => setErrorMsg('Google sign-in was cancelled or failed.')}
-              theme="outline"
+              theme="filled_black"
               shape="pill"
               text="signin_with"
               size="large"
@@ -113,13 +113,13 @@ export const Login = () => {
         </div>
 
         {/* Security & Setup Guidelines */}
-        <div className="pt-6 border-t border-stone-100 space-y-2 text-[11px] text-stone-500 font-sans">
+        <div className="pt-6 border-t border-amber-500/15 space-y-2 text-[11px] text-stone-400 font-sans">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
             <span>Secure Firebase & Google OAuth 2.0 Identity Flow</span>
           </div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
             <span>Fast one-click authorization without passwords</span>
           </div>
         </div>

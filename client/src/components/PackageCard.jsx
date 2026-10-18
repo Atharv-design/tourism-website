@@ -7,10 +7,10 @@ export const PackageCard = ({ pkg }) => {
   const strikePrice = Math.round((pkg.price || 30000) * 1.25);
 
   return (
-    <div className="group rounded-3xl overflow-hidden bg-white border border-amber-500/25 hover:border-amber-500 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 shadow-[0_10px_30px_rgba(217,119,6,0.08)] hover:shadow-[0_20px_45px_rgba(217,119,6,0.18)]">
+    <div className="group rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/60 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_rgba(245,158,11,0.15)] backdrop-blur-xl font-serif">
       <div>
         {/* Media Header */}
-        <div className="relative h-64 w-full overflow-hidden bg-warm-100">
+        <div className="relative h-64 w-full overflow-hidden bg-warm-950">
           <img
             src={pkg.images?.[0] || '/images/hero/hero1.jpg'}
             alt={pkg.packageName}
@@ -20,27 +20,27 @@ export const PackageCard = ({ pkg }) => {
             }}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-stone-900/70 via-stone-900/20 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/40 to-transparent" />
           
           {/* VIP Luxe Tag */}
-          <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-white/95 backdrop-blur-md border border-[#E7B15B]/50 text-[#C58A35] text-[10px] font-black uppercase tracking-wider flex items-center gap-1 shadow-md">
-            <Sparkles className="w-3 h-3 text-[#C58A35]" />
+          <div className="absolute top-3 left-3 px-3 py-1 rounded-full bg-warm-950/85 backdrop-blur-md border border-amber-500/40 text-amber-300 text-[10px] font-bold uppercase tracking-wider flex items-center gap-1 shadow-md font-sans">
+            <Sparkles className="w-3 h-3 text-amber-400" />
             <span>SAFAR Luxe</span>
           </div>
 
           {/* Rating Badge */}
-          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-white/95 backdrop-blur-md border border-amber-300 text-stone-900 text-xs font-bold flex items-center gap-1 shadow-md">
-            <Star className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
+          <div className="absolute top-3 right-3 px-2.5 py-1 rounded-full bg-warm-950/85 backdrop-blur-md border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1 shadow-md font-sans">
+            <Star className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
             <span>{pkg.rating || 4.9}</span>
           </div>
 
           {/* Bottom Duration & Free Cancellation Bar */}
-          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs">
-            <span className="flex items-center gap-1.5 bg-stone-900/85 backdrop-blur-md px-3 py-1 rounded-xl border border-white/20 text-white font-semibold text-xs">
+          <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between text-xs font-sans">
+            <span className="flex items-center gap-1.5 bg-warm-950/90 backdrop-blur-md px-3 py-1 rounded-xl border border-amber-500/30 text-stone-200 font-medium text-xs">
               <Calendar className="w-3.5 h-3.5 text-amber-400" />
               {pkg.days}D / {pkg.nights}N
             </span>
-            <span className="flex items-center gap-1 bg-emerald-950/85 backdrop-blur-md px-2.5 py-1 rounded-xl border border-emerald-400/40 text-emerald-300 font-semibold text-[10px]">
+            <span className="flex items-center gap-1 bg-emerald-950/90 backdrop-blur-md px-2.5 py-1 rounded-xl border border-emerald-500/40 text-emerald-300 font-medium text-[10px]">
               <ShieldCheck className="w-3 h-3 text-emerald-400" /> Free Cancellation
             </span>
           </div>
@@ -48,29 +48,29 @@ export const PackageCard = ({ pkg }) => {
 
         {/* Content Body */}
         <div className="p-5 sm:p-6">
-          <div className="flex items-center gap-1.5 text-amber-700 text-xs uppercase tracking-wider font-bold mb-1.5">
-            <Building className="w-3.5 h-3.5 shrink-0 text-amber-600" />
+          <div className="flex items-center gap-1.5 text-amber-400 text-xs uppercase tracking-wider font-semibold mb-1.5 font-sans">
+            <Building className="w-3.5 h-3.5 shrink-0 text-amber-400" />
             <span className="truncate">{pkg.hotel || '5-Star Luxury Resort'}</span>
           </div>
 
-          <h3 className="text-xl font-bold text-stone-900 group-hover:text-amber-700 transition-colors mb-2 tracking-tight leading-snug">
+          <h3 className="text-xl font-normal text-white group-hover:text-amber-200 transition-colors mb-2 tracking-tight leading-snug font-serif">
             {pkg.packageName}
           </h3>
 
-          <p className="text-xs text-stone-600 line-clamp-2 mb-4 leading-relaxed font-normal">
+          <p className="text-xs text-stone-300 line-clamp-2 mb-4 leading-relaxed font-light font-sans">
             {pkg.description}
           </p>
 
           {/* Room Category & Meal Inclusions */}
-          <div className="space-y-1.5 mb-4 p-3 rounded-2xl bg-offwhite-100 border border-amber-200/60 text-xs">
-            <div className="flex items-center gap-2 text-stone-900">
-              <BedDouble className="w-3.5 h-3.5 text-amber-600 flex-shrink-0" />
-              <span className="font-bold text-amber-800">Included:</span>
-              <span className="text-stone-700 truncate font-medium">Presidential / Ocean Suite</span>
+          <div className="space-y-1.5 mb-4 p-3 rounded-2xl bg-warm-950/70 border border-amber-500/20 text-xs font-sans">
+            <div className="flex items-center gap-2 text-stone-200">
+              <BedDouble className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
+              <span className="font-semibold text-amber-300">Included:</span>
+              <span className="text-stone-300 truncate font-light">Presidential / Ocean Suite</span>
             </div>
             {pkg.inclusions && pkg.inclusions.length > 0 && (
-              <div className="flex items-center gap-2 text-stone-600 font-normal">
-                <CheckCircle className="w-3.5 h-3.5 text-emerald-600 flex-shrink-0" />
+              <div className="flex items-center gap-2 text-stone-400 font-light">
+                <CheckCircle className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
                 <span className="truncate">{pkg.inclusions[0]}</span>
               </div>
             )}
@@ -79,22 +79,22 @@ export const PackageCard = ({ pkg }) => {
       </div>
 
       {/* Action Footer */}
-      <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-amber-100 flex items-end justify-between">
+      <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-amber-500/15 flex items-end justify-between font-sans">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-stone-400 line-through">₹{strikePrice.toLocaleString()}</span>
-            <span className="text-[10px] font-black uppercase text-emerald-700 bg-emerald-50 px-1.5 py-0.2 rounded border border-emerald-200">25% OFF</span>
+            <span className="text-[11px] text-stone-500 line-through font-serif">₹{strikePrice.toLocaleString()}</span>
+            <span className="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-500/30">25% OFF</span>
           </div>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black text-amber-600 font-mono">₹{pkg.price?.toLocaleString()}</span>
-            <span className="text-[10px] text-stone-500 font-medium">/ person</span>
+            <span className="text-2xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">₹{pkg.price?.toLocaleString()}</span>
+            <span className="text-[10px] text-stone-400 font-light">/ person</span>
           </div>
-          <span className="text-[10px] text-stone-500 block font-mono">or ₹{emiPerMonth.toLocaleString()}/mo EMI</span>
+          <span className="text-[10px] text-stone-400 block font-light">or ₹{emiPerMonth.toLocaleString()}/mo EMI</span>
         </div>
 
         <Link
           to={`/packages/${pkg.id}`}
-          className="px-5 py-2.5 rounded-xl text-xs font-black uppercase tracking-wider bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-600 hover:to-amber-700 text-white flex items-center gap-1.5 shadow-md shadow-amber-500/25 hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 flex items-center gap-1.5 shadow-[0_4px_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
         >
           <span>Book Now</span>
           <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />

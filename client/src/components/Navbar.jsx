@@ -26,36 +26,30 @@ export const Navbar = () => {
   const isHome = location.pathname === '/';
 
   return (
-    <nav
-      className={`fixed top-0 left-0 w-full z-40 transition-all duration-300 ${
-        isHome
-          ? 'bg-black/40 backdrop-blur-2xl border-b border-white/10 shadow-lg shadow-black/25 text-white'
-          : 'bg-[#F8F4EC]/90 backdrop-blur-xl border-b border-[#E7B15B]/25 text-stone-900 shadow-xs'
-      }`}
-    >
+    <nav className="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-warm-950/85 backdrop-blur-2xl border-b border-amber-500/20 text-stone-100 shadow-[0_10px_30px_rgba(0,0,0,0.6)] font-serif">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
           {/* Persistent SAFAR Navbar Logo with 10s Recurring Flight Animation */}
-          <SafarNavbarLogo isDark={isHome} />
+          <SafarNavbarLogo isDark={true} />
 
           {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-8">
+          <div className="hidden md:flex items-center gap-8 font-sans">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm font-semibold transition-all relative py-1 ${
+                  className={`text-sm tracking-wide transition-all relative py-1 ${
                     isActive
-                      ? isHome ? 'text-amber-400 font-bold' : 'text-amber-700 font-bold'
-                      : isHome ? 'text-stone-200 hover:text-amber-300' : 'text-stone-600 hover:text-amber-600'
+                      ? 'text-amber-400 font-bold'
+                      : 'text-stone-300 hover:text-amber-300 font-medium'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-amber-400 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
+                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
                   )}
                 </Link>
               );
@@ -63,50 +57,46 @@ export const Navbar = () => {
           </div>
 
           {/* Right Action: User Auth or Google Login */}
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-3 font-sans">
             {isAuthenticated ? (
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className={`flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border transition-all cursor-pointer ${
-                    isHome
-                      ? 'bg-white/10 hover:bg-white/20 border-white/20 text-stone-100 backdrop-blur-md shadow-xs'
-                      : 'bg-amber-50/80 hover:bg-amber-100/80 border-amber-300 hover:border-amber-500 text-stone-800 shadow-xs'
-                  }`}
+                  className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-warm-900/90 hover:bg-warm-850 text-stone-100 backdrop-blur-md shadow-xs transition-all cursor-pointer"
                 >
                   {user?.avatar ? (
                     <img src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full object-cover border border-amber-400" />
                   ) : (
-                    <div className="w-7 h-7 rounded-full bg-amber-500 text-white flex items-center justify-center font-bold text-xs">
+                    <div className="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-stone-950 flex items-center justify-center font-bold text-xs font-serif">
                       {user?.name?.[0]?.toUpperCase() || 'U'}
                     </div>
                   )}
-                  <span className={`text-sm font-semibold hidden sm:inline ${isHome ? 'text-stone-100' : 'text-stone-800'}`}>{user?.name}</span>
+                  <span className="text-sm font-semibold hidden sm:inline text-stone-100">{user?.name}</span>
                 </button>
 
                 {/* Dropdown Menu */}
                 {dropdownOpen && (
-                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-white border border-amber-500/30 shadow-2xl py-2 z-50 divide-y divide-stone-100">
+                  <div className="absolute right-0 mt-2 w-56 rounded-2xl bg-warm-900/98 backdrop-blur-2xl border border-amber-500/30 shadow-2xl py-2 z-50 divide-y divide-warm-800 text-stone-200">
                     <div className="px-4 py-2.5">
-                      <p className="text-[11px] text-stone-500 uppercase tracking-wider">Signed in as</p>
-                      <p className="text-sm font-bold text-amber-700 truncate">{user?.email}</p>
+                      <p className="text-[10px] text-amber-400/80 uppercase tracking-widest font-semibold">Signed in as</p>
+                      <p className="text-sm font-bold text-white truncate font-serif mt-0.5">{user?.email}</p>
                     </div>
                     <div className="py-1">
                       <Link
                         to="/my-bookings"
                         onClick={() => setDropdownOpen(false)}
-                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-stone-700 hover:bg-amber-50 hover:text-amber-800 transition-colors font-medium"
+                        className="flex items-center gap-2.5 px-4 py-2 text-sm text-stone-300 hover:bg-warm-800 hover:text-amber-300 transition-colors font-medium"
                       >
-                        <CalendarCheck className="w-4 h-4 text-amber-600" />
+                        <CalendarCheck className="w-4 h-4 text-amber-400" />
                         My Bookings & Invoices
                       </Link>
                     </div>
                     <div className="py-1">
                       <button
                         onClick={handleLogout}
-                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-red-600 hover:bg-red-50 transition-colors font-medium text-left cursor-pointer"
+                        className="w-full flex items-center gap-2.5 px-4 py-2 text-sm text-rose-400 hover:bg-rose-950/40 hover:text-rose-300 transition-colors font-medium text-left cursor-pointer"
                       >
-                        <LogOut className="w-4 h-4 text-red-500" />
+                        <LogOut className="w-4 h-4 text-rose-400" />
                         Sign Out
                       </button>
                     </div>
@@ -116,11 +106,7 @@ export const Navbar = () => {
             ) : (
               <button
                 onClick={() => openAuthModal()}
-                className={`flex items-center gap-2 px-4 py-2 rounded-full border text-xs sm:text-sm font-bold transition-all cursor-pointer shadow-xs ${
-                  isHome
-                    ? 'bg-white/10 hover:bg-white/20 border-amber-400/50 text-white backdrop-blur-md shadow-amber-900/10'
-                    : 'bg-white hover:bg-amber-50/50 border-amber-400/60 hover:border-amber-500 text-stone-800'
-                }`}
+                className="flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/40 bg-warm-900/90 hover:bg-warm-800 text-stone-100 hover:text-amber-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-xs backdrop-blur-md"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />
@@ -135,7 +121,7 @@ export const Navbar = () => {
             {/* Mobile Hamburger Toggle */}
             <button
               onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className="md:hidden p-2 rounded-xl text-stone-700 hover:text-stone-900 hover:bg-amber-50 transition-colors"
+              className="md:hidden p-2 rounded-xl text-stone-300 hover:text-white hover:bg-warm-900 transition-colors"
             >
               {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
             </button>
@@ -145,16 +131,16 @@ export const Navbar = () => {
 
         {/* Mobile Slide-Out Menu */}
         {mobileMenuOpen && (
-          <div className="md:hidden py-4 border-t border-amber-200/60 space-y-2 bg-white rounded-b-2xl px-2 shadow-lg">
+          <div className="md:hidden py-4 border-t border-amber-500/20 space-y-2 bg-warm-950/98 rounded-b-2xl px-2 shadow-2xl font-sans">
             {navLinks.map((link) => (
               <Link
                 key={link.path}
                 to={link.path}
                 onClick={() => setMobileMenuOpen(false)}
-                className={`block px-4 py-2.5 rounded-xl text-sm font-semibold ${
+                className={`block px-4 py-2.5 rounded-xl text-sm font-semibold transition-colors ${
                   location.pathname === link.path
-                    ? 'bg-amber-100 text-amber-900 font-bold'
-                    : 'text-stone-700 hover:bg-amber-50 hover:text-stone-900'
+                    ? 'bg-amber-500/15 text-amber-300 border border-amber-500/30 font-bold'
+                    : 'text-stone-300 hover:bg-warm-900 hover:text-white'
                 }`}
               >
                 {link.label}
@@ -164,7 +150,7 @@ export const Navbar = () => {
               <Link
                 to="/my-bookings"
                 onClick={() => setMobileMenuOpen(false)}
-                className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-700 hover:bg-amber-50"
+                className="block px-4 py-2.5 rounded-xl text-sm font-semibold text-stone-300 hover:bg-warm-900 hover:text-white"
               >
                 My Bookings & Invoices
               </Link>

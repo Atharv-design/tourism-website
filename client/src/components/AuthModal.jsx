@@ -51,12 +51,12 @@ export const AuthModal = () => {
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#17130F]/65 backdrop-blur-md animate-fadeIn font-serif">
-      <div className="relative w-full max-w-md p-8 sm:p-10 rounded-3xl bg-[#F8F4EC] border border-[#E7B15B]/30 shadow-2xl text-[#30261F] animate-scaleUp">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/85 backdrop-blur-md animate-fadeIn font-serif">
+      <div className="relative w-full max-w-md p-8 sm:p-10 rounded-3xl bg-warm-950 border border-amber-500/30 shadow-[0_25px_60px_rgba(0,0,0,0.9)] text-stone-100 animate-scaleUp backdrop-blur-2xl">
         {/* Close Button */}
         <button
           onClick={closeAuthModal}
-          className="absolute top-6 right-6 p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-200/50 transition-colors cursor-pointer"
+          className="absolute top-6 right-6 p-2 rounded-full text-stone-400 hover:text-stone-100 hover:bg-warm-900 transition-colors cursor-pointer"
         >
           <X className="w-5 h-5" />
         </button>
@@ -64,16 +64,16 @@ export const AuthModal = () => {
         {/* Modal Header */}
         <div className="text-center mb-6 flex flex-col items-center">
           <div className="mb-4">
-            <SafarLogo variant="default" animated={true} showSubtitle={false} />
+            <SafarLogo variant="light" animated={true} showSubtitle={false} />
           </div>
-          <p className="text-[#30261F]/70 text-xs mt-1 max-w-xs mx-auto leading-relaxed font-sans">
+          <p className="text-stone-300 text-xs mt-1 max-w-xs mx-auto leading-relaxed font-sans">
             Sign in with Google to explore handcrafted destinations, unlock VIP suites, and reserve luxury itineraries with SAFAR.
           </p>
         </div>
 
         {errorMsg && (
-          <div className="p-3 mb-5 rounded-xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-start gap-2 font-sans leading-relaxed">
-            <AlertCircle className="w-4 h-4 text-rose-600 shrink-0 mt-0.5" />
+          <div className="p-3 mb-5 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs flex items-start gap-2 font-sans leading-relaxed">
+            <AlertCircle className="w-4 h-4 text-rose-400 shrink-0 mt-0.5" />
             <span>{errorMsg}</span>
           </div>
         )}
@@ -84,10 +84,10 @@ export const AuthModal = () => {
             type="button"
             disabled={loading}
             onClick={handleFirebaseGoogleLogin}
-            className="w-full py-3.5 px-5 rounded-2xl bg-[#17130F] hover:bg-black text-white text-sm font-semibold flex items-center justify-center gap-3 transition-all duration-200 shadow-lg hover:shadow-xl hover:scale-[1.01] active:scale-[0.99] cursor-pointer font-sans"
+            className="w-full py-3.5 px-5 rounded-2xl bg-warm-900 hover:bg-warm-850 border border-amber-500/30 text-stone-100 text-sm font-semibold flex items-center justify-center gap-3 transition-all duration-200 shadow-xl hover:shadow-2xl hover:scale-[1.01] active:scale-[0.99] cursor-pointer font-sans"
           >
             {loading ? (
-              <div className="w-5 h-5 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-5 h-5 border-2 border-amber-400 border-t-transparent rounded-full animate-spin"></div>
             ) : (
               <>
                 <svg className="w-5 h-5 shrink-0" viewBox="0 0 24 24">
@@ -106,7 +106,7 @@ export const AuthModal = () => {
             <button
               type="button"
               onClick={() => setShowManualGoogle(!showManualGoogle)}
-              className="text-xs text-[#C58A35] hover:text-[#9A6518] font-medium inline-flex items-center gap-1 transition-colors cursor-pointer"
+              className="text-xs text-amber-400 hover:text-amber-300 font-medium inline-flex items-center gap-1 transition-colors cursor-pointer"
             >
               <span>{showManualGoogle ? 'Hide Google Account form' : 'Or enter your real Google account manually'}</span>
               <ChevronDown className={`w-3.5 h-3.5 transition-transform duration-200 ${showManualGoogle ? 'rotate-180' : ''}`} />
@@ -114,18 +114,18 @@ export const AuthModal = () => {
           </div>
 
           {showManualGoogle && (
-            <form onSubmit={handleManualGoogleSubmit} className="mt-3 p-4 rounded-2xl bg-stone-100/80 border border-stone-200 font-sans space-y-3 animate-fadeIn">
-              <p className="text-[11px] text-stone-600 font-medium">
+            <form onSubmit={handleManualGoogleSubmit} className="mt-3 p-4 rounded-2xl bg-warm-900/80 border border-amber-500/20 font-sans space-y-3 animate-fadeIn">
+              <p className="text-[11px] text-stone-300 font-medium">
                 Sign in directly using your personal Google Account:
               </p>
               <div className="relative">
                 <User className="w-4 h-4 text-stone-400 absolute left-3 top-3" />
                 <input
                   type="text"
-                  placeholder="Your Name (e.g. Atharva)"
+                  placeholder="Your Name (e.g. Atharv)"
                   value={realName}
                   onChange={(e) => setRealName(e.target.value)}
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-white border border-stone-300 text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#E7B15B]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-warm-950 border border-amber-500/30 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
               <div className="relative">
@@ -136,13 +136,13 @@ export const AuthModal = () => {
                   value={realEmail}
                   onChange={(e) => setRealEmail(e.target.value)}
                   required
-                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-white border border-stone-300 text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#E7B15B]"
+                  className="w-full pl-9 pr-3 py-2 text-xs rounded-xl bg-warm-950 border border-amber-500/30 text-stone-100 placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-amber-400 focus:border-amber-400"
                 />
               </div>
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full py-2.5 px-4 rounded-xl bg-[#C58A35] hover:bg-[#A86F24] text-white text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-md"
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer shadow-xl shadow-amber-500/20"
               >
                 <span>Sign In as {realName || 'Google User'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -152,13 +152,13 @@ export const AuthModal = () => {
         </div>
 
         {/* Trust Badges */}
-        <div className="pt-5 border-t border-stone-200/60 space-y-2 text-[11px] text-stone-500 font-sans">
+        <div className="pt-5 border-t border-amber-500/15 space-y-2 text-[11px] text-stone-400 font-sans">
           <div className="flex items-center gap-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-emerald-600 shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
             <span>Official Google OAuth 2.0 & Firebase Protocol</span>
           </div>
           <div className="flex items-center gap-2">
-            <Sparkles className="w-3.5 h-3.5 text-amber-600 shrink-0" />
+            <Sparkles className="w-3.5 h-3.5 text-amber-400 shrink-0" />
             <span>Authorized Domain: localhost:3000 (SAFAR VIP)</span>
           </div>
         </div>

@@ -31,7 +31,7 @@ export function App() {
   const isLandingPage = location.pathname === '/';
 
   return (
-    <div className="flex flex-col min-h-screen bg-[#F8F4EC] text-[#30261F]">
+    <div className="flex flex-col min-h-screen bg-warm-950 text-stone-100 font-serif selection:bg-amber-500 selection:text-stone-950">
       <TopLoadingBar />
       <SafarLoadingIntro />
       <ScrollToTop />

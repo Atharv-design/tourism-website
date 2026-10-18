@@ -242,19 +242,19 @@ export const FamPayModal = ({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stone-950/80 backdrop-blur-md animate-in fade-in duration-300 overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-stone-950/85 backdrop-blur-md animate-in fade-in duration-300 overflow-y-auto font-serif">
       
       {/* Container Card */}
-      <div className="relative w-full max-w-lg bg-white rounded-3xl shadow-2xl border border-amber-500/30 overflow-hidden transform transition-all my-auto">
+      <div className="relative w-full max-w-lg bg-warm-950 text-stone-100 rounded-3xl shadow-[0_25px_60px_rgba(0,0,0,0.9)] border border-amber-500/30 overflow-hidden transform transition-all my-auto backdrop-blur-2xl">
         
         {/* Top Accent Ribbon */}
-        <div className="h-2 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600" />
+        <div className="h-1.5 bg-gradient-to-r from-amber-400 via-amber-500 to-amber-600" />
 
         {/* Modal Close Button (hidden during success celebration) */}
         {!isSuccess && (
           <button
             onClick={onClose}
-            className="absolute top-4 right-4 p-2 rounded-full text-stone-400 hover:text-stone-700 hover:bg-stone-100 transition-colors cursor-pointer"
+            className="absolute top-4 right-4 p-2 rounded-full text-stone-400 hover:text-stone-100 hover:bg-warm-900 transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
           </button>
@@ -268,14 +268,14 @@ export const FamPayModal = ({
             
             {/* Animated Radiating Pulse Rings */}
             <div className="relative flex items-center justify-center mb-6">
-              <div className="absolute w-36 h-36 rounded-full bg-emerald-500/15 animate-ping" />
-              <div className="absolute w-28 h-28 rounded-full bg-amber-500/20 animate-pulse" />
+              <div className="absolute w-36 h-36 rounded-full bg-emerald-500/10 animate-ping" />
+              <div className="absolute w-28 h-28 rounded-full bg-amber-500/15 animate-pulse" />
               
               {/* Luxury Circular SVG Animation */}
-              <div className="relative w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-600 to-amber-500 p-1 shadow-xl shadow-emerald-600/30">
-                <div className="w-full h-full bg-white rounded-full flex items-center justify-center">
+              <div className="relative w-24 h-24 rounded-full bg-gradient-to-tr from-emerald-500 to-amber-500 p-1 shadow-2xl shadow-emerald-500/20">
+                <div className="w-full h-full bg-warm-950 rounded-full flex items-center justify-center">
                   <svg
-                    className="w-14 h-14 text-emerald-600"
+                    className="w-14 h-14 text-emerald-400"
                     viewBox="0 0 52 52"
                     fill="none"
                     xmlns="http://www.w3.org/2000/svg"
@@ -285,7 +285,7 @@ export const FamPayModal = ({
                       cx="26"
                       cy="26"
                       r="24"
-                      stroke="#059669"
+                      stroke="#34d399"
                       strokeWidth="3.5"
                       strokeLinecap="round"
                       strokeDasharray="166"
@@ -295,7 +295,7 @@ export const FamPayModal = ({
                     {/* Checkmark Draw Animation */}
                     <path
                       d="M14 27 L22 35 L38 18"
-                      stroke="#059669"
+                      stroke="#34d399"
                       strokeWidth="4"
                       strokeLinecap="round"
                       strokeLinejoin="round"
@@ -309,45 +309,45 @@ export const FamPayModal = ({
             </div>
 
             {/* Glowing Status Message */}
-            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-300">
-              <Sparkles className="w-3.5 h-3.5 text-amber-500 animate-spin" />
+            <div className="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-emerald-950/60 text-emerald-300 text-xs font-bold uppercase tracking-wider mb-3 border border-emerald-500/40 font-sans">
+              <Sparkles className="w-3.5 h-3.5 text-amber-400 animate-spin" />
               Payment Automatically Verified & Received!
             </div>
 
-            <h2 className="text-2xl sm:text-3xl font-black text-stone-900 tracking-tight mb-2">
+            <h2 className="text-2xl sm:text-3xl font-bold text-stone-100 tracking-tight mb-2">
               Payment Confirmed!
             </h2>
 
-            <p className="text-stone-600 text-sm max-w-sm mb-4">
-              Thank you, <span className="font-bold text-stone-900">{guestName}</span>. Your real UPI payment of{' '}
-              <span className="font-black text-emerald-700 font-mono text-base">₹{selectedAmount}</span> has been verified and deposited into FamPay account.
+            <p className="text-stone-300 text-sm max-w-sm mb-4 font-sans">
+              Thank you, <span className="font-bold text-stone-100 font-serif">{guestName}</span>. Your real UPI payment of{' '}
+              <span className="font-bold text-emerald-400 font-serif text-base">₹{selectedAmount}</span> has been verified and deposited into FamPay account.
             </p>
 
             {/* Account & Security Summary */}
-            <div className="w-full bg-stone-50 border border-stone-200/80 rounded-2xl p-4 text-xs text-left mb-6 space-y-1.5">
+            <div className="w-full bg-warm-900/80 border border-amber-500/20 rounded-2xl p-4 text-xs text-left mb-6 space-y-1.5 font-sans">
               <div className="flex justify-between">
-                <span className="text-stone-500">Credited To:</span>
-                <span className="font-mono font-bold text-stone-800">{FAMPAY_UPI_ID}</span>
+                <span className="text-stone-400">Credited To:</span>
+                <span className="font-mono font-bold text-stone-200">{FAMPAY_UPI_ID}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Package:</span>
-                <span className="font-medium text-stone-800 truncate max-w-[200px]">{packageName}</span>
+                <span className="text-stone-400">Package:</span>
+                <span className="font-medium text-stone-200 truncate max-w-[200px]">{packageName}</span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Bank UTR Ref:</span>
-                <span className="font-mono font-bold text-emerald-700">
+                <span className="text-stone-400">Bank UTR Ref:</span>
+                <span className="font-mono font-bold text-emerald-400">
                   {verifiedUtr}
                 </span>
               </div>
               <div className="flex justify-between">
-                <span className="text-stone-500">Order ID:</span>
-                <span className="font-mono text-stone-600">{orderId}</span>
+                <span className="text-stone-400">Order ID:</span>
+                <span className="font-mono text-stone-300">{orderId}</span>
               </div>
             </div>
 
             {/* Progress Spinner for Auto-Redirect */}
-            <div className="flex items-center gap-2 text-xs font-semibold text-stone-500">
-              <div className="w-4 h-4 border-2 border-amber-600 border-t-transparent rounded-full animate-spin" />
+            <div className="flex items-center gap-2 text-xs font-semibold text-stone-400 font-sans">
+              <div className="w-4 h-4 border-2 border-amber-400 border-t-transparent rounded-full animate-spin" />
               Auto-redirecting to official confirmed reservation...
             </div>
           </div>
@@ -360,50 +360,50 @@ export const FamPayModal = ({
             {/* Header with FamPay & Security Badges */}
             <div className="flex items-center justify-between mb-3">
               <div>
-                <div className="flex items-center gap-2">
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-stone-950 font-black text-[11px] tracking-wider uppercase">
+                <div className="flex items-center gap-2 font-sans">
+                  <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-[11px] tracking-wider uppercase">
                     FamPay UPI
                   </span>
-                  <span className="inline-flex items-center gap-1 text-[11px] text-emerald-700 font-bold">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
                     <ShieldCheck className="w-3.5 h-3.5" /> 100% Secured
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-stone-900 mt-1">Scan & Pay via FamPay</h3>
+                <h3 className="text-lg font-bold text-stone-100 mt-1">Scan & Pay via FamPay</h3>
               </div>
               
               <div className="text-right">
-                <span className="text-[10px] text-stone-500 uppercase tracking-wider block">Payable Amount</span>
-                <span className="text-2xl font-black text-amber-600 font-mono">
+                <span className="text-[10px] text-stone-400 uppercase tracking-wider block font-sans">Payable Amount</span>
+                <span className="text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
                   ₹{selectedAmount.toLocaleString()}
                 </span>
               </div>
             </div>
 
             {/* 🎓 COLLEGE EVALUATION & LIVE TEST MODE AMOUNT SELECTOR */}
-            <div className="mb-4 p-3 rounded-2xl bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-xs font-extrabold text-amber-900 flex items-center gap-1.5">
-                  <GraduationCap className="w-4 h-4 text-amber-600" />
+            <div className="mb-4 p-3 rounded-2xl bg-warm-900/80 border border-amber-500/25">
+              <div className="flex items-center justify-between mb-2 font-sans">
+                <span className="text-xs font-bold text-amber-300 flex items-center gap-1.5">
+                  <GraduationCap className="w-4 h-4 text-amber-400" />
                   College Evaluation & Live Test Amounts:
                 </span>
-                <span className="text-[10px] font-semibold text-amber-700 bg-amber-100/80 px-2 py-0.5 rounded-full border border-amber-300">
+                <span className="text-[10px] font-semibold text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30">
                   Real UPI Payment
                 </span>
               </div>
-              <p className="text-[11px] text-stone-600 mb-2.5">
+              <p className="text-[11px] text-stone-300 mb-2.5 font-sans">
                 Pay a small real amount to test live QR detection in front of college evaluators without paying the ₹{totalPrice.toLocaleString()} full package.
               </p>
               
-              <div className="grid grid-cols-5 gap-1.5">
+              <div className="grid grid-cols-5 gap-1.5 font-sans">
                 {[1, 2, 5, 10].map((amt) => (
                   <button
                     key={amt}
                     type="button"
                     onClick={() => setSelectedAmount(amt)}
-                    className={`py-1.5 px-2 rounded-xl text-xs font-black font-mono transition-all cursor-pointer ${
+                    className={`py-1.5 px-2 rounded-xl text-xs font-bold font-mono transition-all cursor-pointer ${
                       selectedAmount === amt
-                        ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-400 scale-105'
-                        : 'bg-white text-stone-800 border border-amber-200 hover:bg-amber-100/50'
+                        ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-md ring-2 ring-amber-400/80 scale-105'
+                        : 'bg-warm-950 text-stone-300 border border-amber-500/20 hover:bg-warm-900'
                     }`}
                   >
                     ₹{amt}
@@ -415,8 +415,8 @@ export const FamPayModal = ({
                   onClick={() => setSelectedAmount(totalPrice)}
                   className={`py-1.5 px-2 rounded-xl text-[10px] font-bold font-mono transition-all cursor-pointer truncate ${
                     selectedAmount === totalPrice
-                      ? 'bg-amber-600 text-white shadow-md shadow-amber-600/30 ring-2 ring-amber-400 scale-105'
-                      : 'bg-white text-stone-800 border border-amber-200 hover:bg-amber-100/50'
+                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow-md ring-2 ring-amber-400/80 scale-105'
+                      : 'bg-warm-950 text-stone-300 border border-amber-500/20 hover:bg-warm-900'
                   }`}
                   title={`Full: ₹${totalPrice.toLocaleString()}`}
                 >
@@ -426,54 +426,54 @@ export const FamPayModal = ({
             </div>
 
             {/* QR Code Container */}
-            <div className="bg-stone-50 border-2 border-dashed border-amber-400/60 rounded-3xl p-4 flex flex-col items-center justify-center mb-4 text-center shadow-inner">
-              <div className="relative p-2 bg-white rounded-2xl shadow-md border border-stone-200">
+            <div className="bg-warm-900/60 border-2 border-dashed border-amber-500/30 rounded-3xl p-4 flex flex-col items-center justify-center mb-4 text-center">
+              <div className="relative p-2 bg-white rounded-2xl shadow-xl border border-stone-300">
                 <canvas ref={canvasRef} className="rounded-xl" />
                 {/* FamPay Center Logo Emblem */}
                 <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="bg-white/95 px-2 py-1 rounded-md shadow border border-amber-500 text-[10px] font-black text-amber-700">
+                  <div className="bg-stone-950/95 px-2 py-1 rounded-md shadow border border-amber-400 text-[10px] font-bold text-amber-300">
                     FAM
                   </div>
                 </div>
               </div>
 
               {/* 📡 Live Radar Listening Pulse */}
-              <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 border border-emerald-300/80 text-emerald-800 text-xs font-semibold">
+              <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-semibold font-sans">
                 <span className="relative flex h-2.5 w-2.5">
                   <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-600"></span>
+                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
                 </span>
                 <span>Listening for incoming deposit to <b>9372392924@fam</b>...</span>
               </div>
 
-              <p className="text-[11px] text-stone-500 mt-1">
+              <p className="text-[11px] text-stone-400 mt-1 font-sans">
                 Scan with GPay, PhonePe, Paytm, or FamPay app
               </p>
             </div>
 
             {/* Direct UPI ID Row with Copy Feature */}
-            <div className="bg-stone-100/80 border border-stone-200 rounded-2xl p-2.5 flex items-center justify-between mb-3 text-xs">
+            <div className="bg-warm-900/80 border border-amber-500/20 rounded-2xl p-2.5 flex items-center justify-between mb-3 text-xs font-sans">
               <div>
-                <span className="text-[10px] text-stone-500 uppercase tracking-wider block font-bold">
+                <span className="text-[10px] text-stone-400 uppercase tracking-wider block font-semibold">
                   FamPay UPI ID
                 </span>
-                <span className="font-mono text-xs font-black text-stone-900 select-all">
+                <span className="font-mono text-xs font-bold text-amber-300 select-all">
                   {FAMPAY_UPI_ID}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={handleCopy}
-                className="px-2.5 py-1 rounded-xl bg-white hover:bg-stone-50 border border-stone-200 text-xs font-bold text-stone-700 flex items-center gap-1 shadow-sm transition-all cursor-pointer"
+                className="px-2.5 py-1 rounded-xl bg-warm-950 hover:bg-warm-900 border border-amber-500/30 text-xs font-semibold text-stone-200 flex items-center gap-1 shadow-sm transition-all cursor-pointer"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-600" />
-                    <span className="text-emerald-700">Copied!</span>
+                    <Check className="w-3.5 h-3.5 text-emerald-400" />
+                    <span className="text-emerald-300">Copied!</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-stone-500" />
+                    <Copy className="w-3.5 h-3.5 text-stone-400" />
                     <span>Copy</span>
                   </>
                 )}
@@ -481,29 +481,29 @@ export const FamPayModal = ({
             </div>
 
             {/* Mobile Direct Intent Deep-link Button */}
-            <div className="sm:hidden mb-3">
+            <div className="sm:hidden mb-3 font-sans">
               <a
                 href={upiUrl}
-                className="w-full py-2.5 px-4 rounded-xl bg-stone-900 text-white text-xs font-bold flex items-center justify-center gap-2 shadow hover:bg-stone-800 transition-colors"
+                className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 text-xs font-bold flex items-center justify-center gap-2 shadow hover:from-amber-400 hover:to-amber-500 transition-colors"
               >
-                <Smartphone className="w-4 h-4 text-amber-400" />
+                <Smartphone className="w-4 h-4 text-stone-950" />
                 Tap to Pay ₹{selectedAmount} Directly in UPI App
-                <ExternalLink className="w-3.5 h-3.5 text-stone-400" />
+                <ExternalLink className="w-3.5 h-3.5 text-stone-950" />
               </a>
             </div>
 
             {/* 🔒 12-Digit NPCI Bank UTR Real-Time Verification Form */}
-            <form onSubmit={handleVerifyUtr} className="mb-4 p-3.5 rounded-2xl bg-amber-500/5 border border-amber-500/25">
-              <label className="block text-xs font-extrabold text-stone-800 mb-1 flex items-center justify-between">
+            <form onSubmit={handleVerifyUtr} className="mb-4 p-3.5 rounded-2xl bg-warm-900/80 border border-amber-500/25 font-sans">
+              <label className="block text-xs font-bold text-stone-200 mb-1 flex items-center justify-between">
                 <span className="flex items-center gap-1.5">
-                  <Zap className="w-3.5 h-3.5 text-amber-600" />
+                  <Zap className="w-3.5 h-3.5 text-amber-400" />
                   Instant Verification via Bank UTR
                 </span>
-                <span className="text-[10px] text-amber-800 font-bold bg-amber-100 px-2 py-0.5 rounded-full">
+                <span className="text-[10px] text-amber-300 font-bold bg-amber-500/15 border border-amber-500/30 px-2 py-0.5 rounded-full">
                   12 Digits
                 </span>
               </label>
-              <p className="text-[11px] text-stone-600 mb-2">
+              <p className="text-[11px] text-stone-400 mb-2">
                 After paying in your UPI app, enter the 12-digit UPI Reference Number / UTR from the receipt:
               </p>
               
@@ -514,16 +514,16 @@ export const FamPayModal = ({
                   value={utrNumber}
                   onChange={(e) => setUtrNumber(e.target.value.replace(/\D/g, ''))}
                   placeholder="e.g. 428912345678"
-                  className="w-full px-3 py-2 rounded-xl bg-white border border-stone-300 text-stone-900 text-xs font-mono font-bold tracking-widest focus:outline-none focus:border-amber-500 focus:ring-1 focus:ring-amber-500 placeholder-stone-400"
+                  className="w-full px-3 py-2 rounded-xl bg-warm-950 border border-amber-500/30 text-stone-100 text-xs font-mono font-bold tracking-widest focus:outline-none focus:border-amber-400 placeholder-stone-500"
                 />
                 <button
                   type="submit"
                   disabled={isVerifyingUtr || utrNumber.length !== 12}
-                  className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 disabled:opacity-40 text-white text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer flex-shrink-0 shadow-sm"
+                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 disabled:opacity-40 text-stone-950 text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer flex-shrink-0 shadow-sm"
                 >
                   {isVerifyingUtr ? (
                     <>
-                      <div className="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin" />
+                      <div className="w-3.5 h-3.5 border-2 border-stone-950 border-t-transparent rounded-full animate-spin" />
                       <span>Verifying...</span>
                     </>
                   ) : (
@@ -536,23 +536,23 @@ export const FamPayModal = ({
               </div>
 
               {errorMsg && (
-                <div className="mt-2 p-2 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs flex items-center gap-1.5">
-                  <AlertCircle className="w-3.5 h-3.5 flex-shrink-0" />
+                <div className="mt-2 p-2 rounded-xl bg-rose-950/40 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-1.5">
+                  <AlertCircle className="w-3.5 h-3.5 flex-shrink-0 text-rose-400" />
                   <span>{errorMsg}</span>
                 </div>
               )}
             </form>
 
             {/* Admin College Live Presentation Bridge */}
-            <div className="mb-3 p-2.5 rounded-xl bg-stone-50 border border-stone-200 text-[11px] text-stone-600 flex items-center justify-between">
+            <div className="mb-3 p-2.5 rounded-xl bg-warm-900/60 border border-amber-500/20 text-[11px] text-stone-400 flex items-center justify-between font-sans">
               <span className="flex items-center gap-1.5 font-medium">
-                <Radio className="w-3.5 h-3.5 text-amber-600 animate-pulse" />
+                <Radio className="w-3.5 h-3.5 text-amber-400 animate-pulse" />
                 Live College Auto-Detect Mode:
               </span>
               <button
                 type="button"
                 onClick={handleAdminQuickConfirm}
-                className="text-[10px] font-bold text-amber-700 hover:text-amber-900 underline cursor-pointer"
+                className="text-[10px] font-bold text-amber-400 hover:text-amber-300 underline cursor-pointer"
                 title="Use if payment arrived on phone but network lag delays polling"
               >
                 Sync with FamPay Phone Now
@@ -563,13 +563,13 @@ export const FamPayModal = ({
             <button
               type="button"
               onClick={onClose}
-              className="w-full py-2 rounded-xl text-stone-400 hover:text-stone-700 text-xs font-semibold transition-colors cursor-pointer"
+              className="w-full py-2 rounded-xl text-stone-400 hover:text-stone-200 text-xs font-semibold transition-colors cursor-pointer font-sans"
             >
               Cancel Reservation Request
             </button>
 
             {/* SSL Footer Notice */}
-            <p className="text-[10px] text-stone-400 text-center mt-3 flex items-center justify-center gap-1">
+            <p className="text-[10px] text-stone-400 text-center mt-3 flex items-center justify-center gap-1 font-sans">
               <Lock className="w-3 h-3 text-stone-400" />
               Direct NPCI UPI Protocol • Real-time instant deposit to {FAMPAY_UPI_ID}
             </p>

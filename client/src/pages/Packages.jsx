@@ -55,17 +55,23 @@ export const Packages = () => {
   });
 
   return (
-    <div className="pt-24 pb-20 min-h-screen bg-offwhite-50 text-stone-900">
-      
+    <div className="pt-28 pb-24 min-h-screen bg-warm-950 text-stone-100 font-serif relative overflow-hidden">
+      {/* Ambient Warm Golden Backlight Glows */}
+      <div className="absolute top-20 -left-48 w-96 h-96 rounded-full bg-amber-500/8 blur-[160px] pointer-events-none" />
+      <div className="absolute top-1/2 -right-48 w-96 h-96 rounded-full bg-yellow-500/8 blur-[170px] pointer-events-none" />
+
       {/* Top Search Widget Banner */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-10">
-        <div className="text-center max-w-2xl mx-auto mb-6">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#E7B15B]/15 border border-[#E7B15B]/35 text-[#C58A35] text-xs font-bold uppercase tracking-wider mb-2">
-            <Sparkles className="w-3.5 h-3.5 text-[#C58A35]" /> SAFAR Luxe Vacation Portal
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-4 shadow-lg shadow-black/40 font-sans">
+            <Sparkles className="w-3.5 h-3.5 text-amber-400" /> SAFAR Luxe Vacation Portal
           </div>
-          <h1 className="text-3xl sm:text-4xl font-black text-stone-900 tracking-tight">
-            Explore Handcrafted Luxury Packages
+          <h1 className="text-3xl sm:text-5xl font-normal text-white tracking-tight font-serif">
+            Explore Handcrafted <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100">Luxury Packages</span>
           </h1>
+          <p className="text-xs sm:text-sm text-stone-300 font-light mt-3 max-w-lg mx-auto font-sans">
+            Calibrated 5-day master itineraries, private suites, and seamless VIP logistics across our 13 global sanctuaries.
+          </p>
         </div>
 
         {/* Embedded Luxe Search Console */}
@@ -80,29 +86,29 @@ export const Packages = () => {
       <LuxeOffersSection />
 
       {/* Filter and Package Catalog Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-12">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-14">
         
         {/* Search, Filter Pills & Sort Bar */}
-        <div className="p-4 sm:p-6 rounded-3xl bg-white border border-amber-500/25 mb-8 shadow-md shadow-amber-900/5 space-y-4">
+        <div className="p-5 sm:p-7 rounded-3xl bg-warm-900/80 border border-amber-500/25 mb-10 shadow-[0_15px_40px_rgba(0,0,0,0.6)] backdrop-blur-xl space-y-5 font-sans">
           
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             
             {/* Search Input */}
             <div className="relative flex-1 max-w-md">
-              <Search className="w-4 h-4 text-amber-600 absolute left-3.5 top-1/2 -translate-y-1/2" />
+              <Search className="w-4 h-4 text-amber-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
                 placeholder="Search packages, luxury hotels, resorts..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-offwhite-100 border border-stone-200 text-stone-900 text-xs focus:outline-none focus:border-amber-500 placeholder-stone-400"
+                className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-warm-950/80 border border-amber-500/20 text-white text-xs focus:outline-none focus:border-amber-400 placeholder-stone-500 transition-colors"
               />
             </div>
 
             {/* Price Filter Chips */}
             <div className="flex flex-wrap items-center gap-2 text-xs">
-              <span className="text-stone-500 font-semibold flex items-center gap-1">
-                <SlidersHorizontal className="w-3.5 h-3.5 text-amber-600" /> Price:
+              <span className="text-stone-400 font-medium flex items-center gap-1">
+                <SlidersHorizontal className="w-3.5 h-3.5 text-amber-400" /> Price:
               </span>
               {[
                 { id: 'ALL', label: 'All Budgets' },
@@ -113,10 +119,10 @@ export const Packages = () => {
                 <button
                   key={p.id}
                   onClick={() => setPriceFilter(p.id)}
-                  className={`px-3 py-1.5 rounded-xl font-semibold transition-all cursor-pointer ${
+                  className={`px-3 py-1.5 rounded-xl transition-all cursor-pointer ${
                     priceFilter === p.id
-                      ? 'bg-amber-500 text-white font-bold shadow-md shadow-amber-500/25'
-                      : 'bg-offwhite-100 text-stone-700 border border-stone-200 hover:border-amber-500/40'
+                      ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-stone-950 font-bold shadow-md shadow-amber-500/25'
+                      : 'bg-warm-950/80 text-stone-300 border border-amber-500/20 hover:border-amber-400/50 hover:text-white font-medium'
                   }`}
                 >
                   {p.label}
@@ -126,11 +132,11 @@ export const Packages = () => {
 
             {/* Sort Selector */}
             <div className="flex items-center gap-2 text-xs">
-              <span className="text-stone-500 font-semibold">Sort By:</span>
+              <span className="text-stone-400 font-medium">Sort By:</span>
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="px-3 py-2 rounded-xl bg-offwhite-100 border border-stone-200 text-amber-700 font-semibold focus:outline-none focus:border-amber-500 cursor-pointer"
+                className="px-3 py-2 rounded-xl bg-warm-950 border border-amber-500/30 text-amber-300 font-medium focus:outline-none focus:border-amber-400 cursor-pointer [color-scheme:dark]"
               >
                 <option value="RECOMMENDED">SAFAR Curated Best</option>
                 <option value="PRICE_LOW">Price: Low to High</option>
@@ -141,13 +147,13 @@ export const Packages = () => {
           </div>
 
           {/* Destination Horizontal Pills */}
-          <div className="flex items-center gap-2 overflow-x-auto pt-3 border-t border-stone-100 no-scrollbar">
+          <div className="flex items-center gap-2 overflow-x-auto pt-3 border-t border-amber-500/15 no-scrollbar">
             <button
               onClick={() => setSelectedDestination('ALL')}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                 selectedDestination === 'ALL'
-                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/20'
-                  : 'bg-offwhite-100 text-stone-700 border border-stone-200 hover:border-amber-500/40'
+                  ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/20'
+                  : 'bg-warm-950/80 text-stone-300 border border-amber-500/20 hover:border-amber-400/50'
               }`}
             >
               All Destinations
@@ -156,10 +162,10 @@ export const Packages = () => {
               <button
                 key={dest.id}
                 onClick={() => setSelectedDestination(dest.slug)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-bold whitespace-nowrap transition-all cursor-pointer ${
+                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition-all cursor-pointer ${
                   selectedDestination.toLowerCase() === dest.slug.toLowerCase()
-                    ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-white shadow-md shadow-amber-500/20'
-                    : 'bg-offwhite-100 text-stone-700 border border-stone-200 hover:border-amber-500/40'
+                    ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold shadow-md shadow-amber-500/20'
+                    : 'bg-warm-950/80 text-stone-300 border border-amber-500/20 hover:border-amber-400/50'
                 }`}
               >
                 {dest.name}
@@ -170,14 +176,14 @@ export const Packages = () => {
         </div>
 
         {/* Results Count & Badges */}
-        <div className="flex items-center justify-between mb-6 text-xs text-stone-500">
+        <div className="flex items-center justify-between mb-8 text-xs text-stone-400 font-sans font-light">
           <div>
-            Showing <b className="text-amber-700">{filteredPackages?.length || 0}</b> luxury vacation packages
-            {selectedDestination !== 'ALL' && <span> in <b className="text-stone-900 capitalize">{selectedDestination}</b></span>}
+            Showing <b className="text-amber-400 font-semibold">{filteredPackages?.length || 0}</b> luxury vacation packages
+            {selectedDestination !== 'ALL' && <span> in <b className="text-white capitalize">{selectedDestination}</b></span>}
           </div>
           <div className="flex items-center gap-3">
-            <span className="flex items-center gap-1 text-emerald-700 font-semibold">
-              <ShieldCheck className="w-4 h-4 text-emerald-600" /> 100% Price Match Guarantee
+            <span className="flex items-center gap-1 text-emerald-400 font-medium">
+              <ShieldCheck className="w-4 h-4 text-emerald-400" /> 100% Price Match Guarantee
             </span>
           </div>
         </div>
@@ -195,13 +201,13 @@ export const Packages = () => {
               <PackageCard key={pkg.id} pkg={pkg} />
             ))}
             {filteredPackages?.length === 0 && (
-              <div className="col-span-full text-center py-16 bg-white border border-amber-500/20 rounded-3xl p-8 shadow-sm">
+              <div className="col-span-full text-center py-16 bg-warm-900/80 border border-amber-500/20 rounded-3xl p-8 shadow-xl font-sans">
                 <Compass className="w-12 h-12 text-amber-500/50 mx-auto mb-3" />
-                <h3 className="text-lg font-bold text-stone-900 mb-1">No packages matched your filter</h3>
-                <p className="text-xs text-stone-500 mb-4">Try clearing the search or choosing "All Destinations".</p>
+                <h3 className="text-lg font-normal text-white mb-1 font-serif">No packages matched your filter</h3>
+                <p className="text-xs text-stone-400 mb-4 font-light">Try clearing the search or choosing "All Destinations".</p>
                 <button
                   onClick={() => { setSelectedDestination('ALL'); setSearchTerm(''); setPriceFilter('ALL'); }}
-                  className="px-4 py-2 rounded-xl bg-amber-500 text-white font-bold text-xs uppercase shadow-md shadow-amber-500/25"
+                  className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-xs uppercase shadow-md shadow-amber-500/25 cursor-pointer"
                 >
                   Reset All Filters
                 </button>
