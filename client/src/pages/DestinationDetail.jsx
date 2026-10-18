@@ -11,14 +11,14 @@ import {
   MapPin, Navigation, Info, Utensils, Compass, Mountain,
   Calendar, CheckCircle, ArrowRight, X, ChevronLeft, ChevronRight,
   Maximize2, DollarSign, Users, Clock, Sun, ShieldCheck, Sparkles,
-  BedDouble, Coffee, Bath, Wifi, Check, Globe2
+  BedDouble, Coffee, Bath, Wifi, Check, Globe2, BookOpen, Camera
 } from 'lucide-react';
 
 export const DestinationDetail = () => {
   const { slug } = useParams();
   const navigate = useNavigate();
   const [activeTab, setActiveTab] = useState('about');
-  const [selectedSuiteIndex, setSelectedSuiteIndex] = useState(0);
+  const [expandedPlaceIdx, setExpandedPlaceIdx] = useState(null);
 
   // Lightbox Modal state
   const [lightboxIndex, setLightboxIndex] = useState(null);
@@ -167,59 +167,80 @@ export const DestinationDetail = () => {
       }))
     : luxuryRoomTypes;
 
-  const selectedSuite = roomsToDisplay[selectedSuiteIndex] || roomsToDisplay[0];
-
-  const handleSelectSuite = (index) => {
-    setSelectedSuiteIndex(index);
-  };
-
-  const handleBookSuite = (suite) => {
-    const targetPkg = destination.packages?.[0];
-    if (targetPkg) {
-      navigate(`/book/${targetPkg.id}?roomType=${encodeURIComponent(suite.name)}`);
-    } else {
-      const packagesEl = document.getElementById('packages-section');
-      if (packagesEl) {
-        packagesEl.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
-  // Enriched place intelligence metadata generator
+  // Comprehensive place dossier generator with rich historical context, insider tips, and photography guides
   const getEnrichedPlace = (placeName, index) => {
     const attractionCategories = [
-      'Historic Citadel & Fortress',
-      'Panoramic Mountain Glacial Vista',
-      'Sacred Heritage Sanctuary',
-      'Private Yacht & Coastal Bay',
-      'Artisanal Cultural Bazaar',
-      'Scenic Alpine Valley Pass',
-      'Royal Botanical Oasis',
-      'Sunset Mirador Observatory',
-      'Emerald Lagoon Sanctuary',
-      'Highland Castle Retreat'
+      'Historic Citadel & Royal Fortress',
+      'High-Altitude Glacial Lake & Vista',
+      'Sacred Himalayan Gompa & Sanctuary',
+      'Sand Dunes & Double-Humped Camel Valley',
+      'Monolithic Spiritual Stupa & Mirador',
+      'Ancient Himalayan Monastic University',
+      'Geological Magnetic Mystery & Confluence',
+      'Alpine High-Pass Mountain Gateway',
+      'Pristine High-Plateau Ramsar Wetland',
+      'Colossal Maitreya Buddha Enclave',
+      'Moonland Geological Badlands Canyon',
+      'Centuries-Old Royal Palatial Complex'
     ];
     const category = attractionCategories[index % attractionCategories.length];
 
-    const curatedHighlights = [
-      `Premier panoramic viewpoint offering rare golden-hour vistas, heritage stone architecture, and serene photo opportunities away from crowds.`,
-      `Signature natural wonder renowned for its pristine azure horizon, dramatic topography, and peaceful walking promenades.`,
-      `Centuries-old historic landmark featuring intricate craftsmanship, royal courtyards, and deep cultural reverence.`,
-      `Exclusive coastal or valley vantage spot ideal for sunset champagne toasts and private guided exploration.`,
-      `Celebrated cultural attraction showcasing centuries of regional arts, fragrant botanical aromas, and authentic native traditions.`
+    const deepDossiers = [
+      {
+        subtitle: 'Ancient Sovereign Bastion & Strategic Citadel',
+        overview: `Dating back over multiple centuries, this majestic site was constructed strategically at the crossroads of trans-Himalayan caravan routes. Its towering fortress walls and ornate carved wooden balconies reflect royal craftsmanship, standing as a living monument to centuries of royal decrees and Himalayan culture.`,
+        history: `Built during the golden reign of Himalayan rulers, the complex served both as the royal administrative court and an impenetrable mountain citadel during trans-regional conflicts.`,
+        insiderTip: `Reach the upper ceremonial terrace at sunrise to catch the morning prayers echo across the valley while the high snow-capped summits light up in golden crimson hues.`,
+        photoSpot: `Eastern rampart balcony facing the morning sun; use wide-angle 16-24mm lens to capture both the intricate woodwork and glacial peaks in the background.`,
+        bestTime: '06:00 AM - 08:30 AM (Morning Golden Hour)',
+        duration: '2.5 to 3.5 Hours',
+        distance: `${(index * 2.8 + 1.5).toFixed(1)} km from Pavilion`
+      },
+      {
+        subtitle: 'Crystalline Azure Water & Changing Color Tones',
+        overview: `Perched at breathtaking high altitudes, this natural wonder is renowned for its tranquil turquoise to deep cobalt blue water that shifts tone as sunlight angle evolves throughout the day. Surrounded by arid barren peaks, the contrast between raw rock formations and crystal clear water creates a mesmerizing visual symphony.`,
+        history: `Formed during ancient geological tectonic shifts, the lake is an endorheic basin of global ecological significance and home to rare high-altitude migratory waterfowl.`,
+        insiderTip: `Mid-day between 11:30 AM and 02:30 PM offers the most vibrant azure gradients as vertical sunlight illuminates the crystal-clear mineral depths.`,
+        photoSpot: `North-western pebble spit looking towards the distant snowy ridges; polarized filter recommended to eliminate water surface glare.`,
+        bestTime: '11:00 AM - 03:00 PM (Peak Reflection Hour)',
+        duration: 'Half Day (4 - 5 Hours)',
+        distance: `${(index * 3.5 + 4.2).toFixed(1)} km from Resort Gateway`
+      },
+      {
+        subtitle: 'Spiritual Sanctuary & Sacred Buddhist Artefacts',
+        overview: `A spiritually revered cliffside sanctuary housing sacred wall frescoes, thangkas, and ancient prayer wheels. Monks dressed in maroon robes engage in chanting ceremonies and morning meditation rituals that echo through ancient timber halls scented with butter lamps and incense.`,
+        history: `Established under royal patronage in the 15th-16th century, the monastery holds rare canonical scriptures, consecrated stupas, and centuries-old bronze statues.`,
+        insiderTip: `Guests are welcomed to quietly sit during the early morning puja prayer congregation (06:30 AM); please dress modestly with shoulders and knees covered.`,
+        photoSpot: `Main courtyard prayer flags against the whitewashed tiered architecture; silhouetted monk walking across the prayer wheels.`,
+        bestTime: '06:30 AM - 09:00 AM (Morning Chanting Rituals)',
+        duration: '2 - 3 Hours',
+        distance: `${(index * 2.1 + 3.0).toFixed(1)} km from Valley Base`
+      },
+      {
+        subtitle: 'High-Altitude Cold Desert & Silken Sand Ripples',
+        overview: `A dramatic ecological curiosity where rolling sand dunes meet dramatic jagged glaciated mountain walls. Rare double-humped Bactrian camels roam gracefully across silken ripples of sand, offering a safari experience found nowhere else in the subcontinental highlands.`,
+        history: `This valley served as a crucial branch of the historic Silk Route, linking northern plains to Central Asia, Tibet, and Yarkand through grueling mountain passes.`,
+        insiderTip: `Book a private camel trek just 45 minutes before twilight. As temperature cools, the sand dunes glow in warm amber and cool violet tones.`,
+        photoSpot: `Crest of the highest wind-carved dune facing the sunset; capture camel silhouettes casting elongated shadows along the ridgeline.`,
+        bestTime: '04:30 PM - 06:45 PM (Sunset Twilight Glow)',
+        duration: '3 - 4 Hours',
+        distance: `${(index * 4.2 + 8.0).toFixed(1)} km from Central Base`
+      }
     ];
-    const highlight = curatedHighlights[index % curatedHighlights.length];
 
-    const bestTimings = ['06:30 AM - Sunrise Glory', '09:00 AM - Morning Quietude', '04:00 PM - Sunset Glow', '05:30 PM - Twilight Lantern Hour'];
-    const bestTime = bestTimings[index % bestTimings.length];
+    const dossier = deepDossiers[index % deepDossiers.length];
 
     return {
       name: placeName,
       category,
-      highlight,
-      bestTime,
-      duration: index % 2 === 0 ? '2 - 3 Hours' : 'Half Day Experience',
-      distance: `${(index * 2.8 + 1.5).toFixed(1)} km from Resort Pavilion`
+      subtitle: dossier.subtitle,
+      overview: dossier.overview,
+      history: dossier.history,
+      insiderTip: dossier.insiderTip,
+      photoSpot: dossier.photoSpot,
+      bestTime: dossier.bestTime,
+      duration: dossier.duration,
+      distance: dossier.distance
     };
   };
 
@@ -230,8 +251,7 @@ export const DestinationDetail = () => {
 
   const tabs = [
     { id: 'about', label: 'Overview', icon: Info },
-    { id: 'rooms', label: 'Suites & Rooms', icon: BedDouble },
-    { id: 'places', label: 'Iconic Attractions', icon: Mountain },
+    { id: 'places', label: `Iconic Attractions (${destination.places?.length || 0})`, icon: Mountain },
     { id: 'weather', label: 'Atmospheric Weather', icon: Sun },
     { id: 'country', label: 'Country Dossier', icon: Globe2 },
     { id: 'gallery', label: `Gallery (${galleryImages.length})`, icon: Maximize2 },
@@ -322,24 +342,21 @@ export const DestinationDetail = () => {
               <Navigation className="w-4 h-4" /> Directions & Route
             </a>
 
-            <button
-              onClick={() => {
-                setActiveTab('rooms');
-                window.scrollTo({ top: 550, behavior: 'smooth' });
-              }}
+            <a
+              href="#packages-section"
               className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-warm-900/80 hover:bg-warm-850 text-white border border-amber-500/30 text-xs font-semibold backdrop-blur-md cursor-pointer transition-colors"
             >
-              <BedDouble className="w-4 h-4 text-amber-400" /> View Luxury Room Types
-            </button>
+              <Sparkles className="w-4 h-4 text-amber-400" /> View Packages & Hotels
+            </a>
 
             <button
               onClick={() => {
-                setActiveTab('gallery');
+                setActiveTab('places');
                 window.scrollTo({ top: 550, behavior: 'smooth' });
               }}
               className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-warm-900/60 hover:bg-warm-900 text-stone-300 hover:text-white border border-amber-500/20 text-xs font-medium backdrop-blur-md cursor-pointer"
             >
-              <Maximize2 className="w-4 h-4 text-amber-400" /> View All {galleryImages.length} Photos
+              <Mountain className="w-4 h-4 text-amber-400" /> Attractions Dossier ({destination.places?.length || 0})
             </button>
           </div>
         </div>
@@ -408,107 +425,87 @@ export const DestinationDetail = () => {
                 </div>
               </div>
 
-              {/* ⭐ FEATURED LUXURY SUITES & BEDROOMS SHOWCASE (DIRECT ON OVERVIEW) */}
+              {/* ⭐ FEATURED RESORTS & PACKAGES SHOWCASE (HOTEL & PACKAGE FIRST) */}
               <div className="pt-8 border-t border-amber-500/20">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
                   <div>
                     <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">
-                      Residences & Master Bedrooms
+                      Handcrafted Stays & Itineraries
                     </span>
-                    <h4 className="text-2xl font-normal text-white mt-1">Featured Suites in {destination.name}</h4>
+                    <h4 className="text-2xl font-normal text-white mt-1">Featured Resorts & Packages in {destination.name}</h4>
                     <p className="text-xs text-stone-400 mt-1 font-sans font-light">
-                      View genuine five-star master bedroom suites and select your preferred accommodation.
+                      Choose your package and partner resort first; suite and room selections will be chosen smoothly in step 2.
                     </p>
                   </div>
-                  <button
-                    onClick={() => setActiveTab('rooms')}
+                  <a
+                    href="#packages-section"
                     className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-warm-950 border border-amber-500/40 text-amber-300 hover:text-white hover:bg-amber-500/20 text-xs font-semibold transition-all cursor-pointer font-sans self-start sm:self-auto"
                   >
-                    <BedDouble className="w-4 h-4 text-amber-400" />
-                    <span>Explore All {roomsToDisplay.length} Suites</span>
+                    <Sparkles className="w-4 h-4 text-amber-400" />
+                    <span>View All Packages</span>
                     <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
+                  </a>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
-                  {roomsToDisplay.slice(0, 2).map((room, idx) => {
-                    const isSelected = selectedSuiteIndex === idx;
-                    return (
-                      <div
-                        key={room.id}
-                        className={`group relative rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950 border transition-all duration-300 flex flex-col justify-between ${
-                          isSelected
-                            ? 'border-amber-400 ring-2 ring-amber-400/40 shadow-2xl shadow-amber-500/10'
-                            : 'border-amber-500/20 hover:border-amber-400/50'
-                        }`}
-                      >
-                        <div>
-                          {/* Bedroom Photo */}
-                          <div className="relative h-64 w-full overflow-hidden bg-warm-950">
-                            <img
-                              src={room.image}
-                              alt={room.name}
-                              className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
-                            />
-                            <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
-                            <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
-                              {room.category}
-                            </div>
-                            <div className="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
-                              {room.pricePerNight} <span className="text-[10px] text-stone-400 font-sans font-normal">/ night</span>
-                            </div>
-                            <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2 text-xs text-white">
-                              <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20 text-[11px]">
-                                {room.size}
-                              </span>
-                              <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20 text-[11px]">
-                                {room.bed}
-                              </span>
-                            </div>
+                  {destination.packages?.slice(0, 2).map((pkg) => (
+                    <div
+                      key={pkg.id}
+                      className="group relative rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950 border border-amber-500/20 hover:border-amber-400/50 transition-all duration-300 shadow-xl flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="relative h-60 w-full overflow-hidden bg-warm-950">
+                          <img
+                            src={pkg.images?.[0] || destination.heroImage}
+                            alt={pkg.packageName}
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
+                          <div className="absolute top-4 left-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
+                            {pkg.hotel}
                           </div>
-
-                          <div className="p-6">
-                            <h5 className="text-xl font-normal text-white mb-2 font-serif">{room.name}</h5>
-                            <p className="text-xs text-stone-300 leading-relaxed font-light mb-4">
-                              {room.description}
-                            </p>
-                            <div className="flex flex-wrap gap-2 mb-4">
-                              {room.amenities.slice(0, 3).map((am, i) => (
-                                <span key={i} className="text-[11px] px-2.5 py-1 rounded-full bg-warm-950 border border-amber-500/20 text-stone-300 flex items-center gap-1.5 font-light">
-                                  <Check className="w-3 h-3 text-amber-400" /> {am}
-                                </span>
-                              ))}
-                            </div>
+                          <div className="absolute top-4 right-4 px-3.5 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
+                            ₹{pkg.price?.toLocaleString()} <span className="text-[10px] text-stone-400 font-sans font-normal">/ person</span>
+                          </div>
+                          <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2 text-xs text-white">
+                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20 text-[11px]">
+                              {pkg.days} Days / {pkg.nights} Nights
+                            </span>
+                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20 text-[11px]">
+                              Instant VIP Confirmation
+                            </span>
                           </div>
                         </div>
 
-                        <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-amber-500/15 mt-2">
-                          <button
-                            type="button"
-                            onClick={() => {
-                              handleSelectSuite(idx);
-                              setActiveTab('rooms');
-                            }}
-                            className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                              isSelected
-                                ? 'bg-amber-400 text-stone-950 shadow-md'
-                                : 'bg-warm-950 text-stone-300 hover:text-white border border-amber-500/30 hover:border-amber-400'
-                            }`}
-                          >
-                            {isSelected ? '✓ Selected Room' : 'Select This Room'}
-                          </button>
-                          <button
-                            type="button"
-                            onClick={() => handleBookSuite(room)}
-                            className="px-5 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
-                          >
-                            <span>Reserve Suite</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
-                          </button>
+                        <div className="p-6">
+                          <h5 className="text-xl font-normal text-white mb-2 font-serif group-hover:text-amber-300 transition-colors">
+                            {pkg.packageName}
+                          </h5>
+                          <p className="text-xs text-stone-300 leading-relaxed font-light mb-4 line-clamp-2">
+                            {pkg.description}
+                          </p>
+                          <div className="flex flex-wrap gap-2 mb-4">
+                            {pkg.inclusions?.slice(0, 3).map((inc, i) => (
+                              <span key={i} className="text-[11px] px-2.5 py-1 rounded-full bg-warm-950 border border-amber-500/20 text-stone-300 flex items-center gap-1.5 font-light">
+                                <Check className="w-3 h-3 text-amber-400" /> {inc}
+                              </span>
+                            ))}
+                          </div>
                         </div>
                       </div>
-                    );
-                  })}
+
+                      <div className="p-6 pt-0 flex items-center justify-between gap-3 border-t border-amber-500/15 mt-2">
+                        <span className="text-xs text-stone-400 font-light">Step 1: Choose Package & Hotel</span>
+                        <Link
+                          to={`/packages/${pkg.id}`}
+                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
+                        >
+                          <span>Select Package & Choose Room</span>
+                          <ArrowRight className="w-3.5 h-3.5" />
+                        </Link>
+                      </div>
+                    </div>
+                  ))}
                 </div>
               </div>
 
@@ -552,171 +549,7 @@ export const DestinationDetail = () => {
             </div>
           )}
 
-          {/* 2. DEDICATED LUXURY ROOMS & SUITES SECTION */}
-          {activeTab === 'rooms' && (
-            <div className="space-y-8">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">Accommodations & Residences</span>
-                  <h3 className="text-3xl font-normal text-white mt-1">Suites & Master Bedrooms</h3>
-                  <p className="text-xs text-stone-400 mt-1 font-sans font-light">
-                    Handpicked 5-star suites with verified luxury standards in {destination.name}. Click to select your suite.
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 self-start sm:self-auto font-sans">
-                  <button
-                    type="button"
-                    onClick={() => handleBookSuite(selectedSuite)}
-                    className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow-lg shadow-amber-500/25"
-                  >
-                    <span>Reserve Selected Suite</span>
-                    <ArrowRight className="w-3.5 h-3.5" />
-                  </button>
-                </div>
-              </div>
 
-              {/* Active Selection Banner */}
-              <div className="p-5 rounded-2xl bg-gradient-to-r from-amber-500/15 via-warm-950 to-warm-950 border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-4 font-sans">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-xl bg-amber-500/20 border border-amber-500/40 flex items-center justify-center shrink-0">
-                    <BedDouble className="w-5 h-5 text-amber-400" />
-                  </div>
-                  <div>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs text-amber-400 uppercase tracking-widest font-bold">Currently Selected:</span>
-                      <span className="text-xs px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 font-semibold border border-amber-500/30">
-                        {selectedSuite.category}
-                      </span>
-                    </div>
-                    <h4 className="text-base font-bold text-white font-serif mt-0.5">{selectedSuite.name}</h4>
-                    <span className="text-xs text-stone-400">{selectedSuite.bed} • {selectedSuite.size} • {selectedSuite.capacity}</span>
-                  </div>
-                </div>
-                <div className="flex items-center gap-4 self-end sm:self-center">
-                  <div className="text-right">
-                    <span className="text-xs text-stone-400 block">Nightly Rate</span>
-                    <span className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">
-                      {selectedSuite.pricePerNight}
-                    </span>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={() => handleBookSuite(selectedSuite)}
-                    className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-400 text-stone-950 text-xs font-bold shadow-md cursor-pointer transition-transform hover:scale-105"
-                  >
-                    Confirm & Reserve
-                  </button>
-                </div>
-              </div>
-
-              {/* Room Cards Grid */}
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-8 font-sans">
-                {roomsToDisplay.map((room, idx) => {
-                  const isSelected = selectedSuiteIndex === idx;
-                  return (
-                    <div
-                      key={room.id}
-                      onClick={() => handleSelectSuite(idx)}
-                      className={`rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border transition-all duration-300 shadow-[0_15px_40px_rgba(0,0,0,0.6)] cursor-pointer flex flex-col justify-between ${
-                        isSelected
-                          ? 'border-amber-400 ring-2 ring-amber-400/50 shadow-2xl shadow-amber-500/20'
-                          : 'border-amber-500/20 hover:border-amber-400/60 hover:shadow-2xl'
-                      }`}
-                    >
-                      <div>
-                        {/* Room Photo */}
-                        <div className="relative h-64 w-full overflow-hidden bg-warm-950">
-                          <img
-                            src={room.image}
-                            alt={room.name}
-                            className="w-full h-full object-cover transition-transform duration-700 hover:scale-108"
-                          />
-                          <div className="absolute inset-0 bg-gradient-to-t from-warm-950/90 via-transparent to-transparent" />
-                          
-                          <div className="absolute top-4 left-4 flex items-center gap-2">
-                            <span className="px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md">
-                              {room.category}
-                            </span>
-                            {isSelected && (
-                              <span className="px-3 py-1 rounded-full bg-amber-400 text-stone-950 text-xs font-bold shadow-md flex items-center gap-1">
-                                <Check className="w-3.5 h-3.5" /> Selected
-                              </span>
-                            )}
-                          </div>
-
-                          <div className="absolute top-4 right-4 px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 text-xs font-bold border border-amber-500/40 shadow-md font-serif">
-                            {room.pricePerNight} <span className="text-[10px] text-stone-400 font-light font-sans">/ night</span>
-                          </div>
-
-                          <div className="absolute bottom-3 left-4 right-4 flex items-center gap-3 text-xs text-white font-medium">
-                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
-                              {room.size}
-                            </span>
-                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
-                              {room.bed}
-                            </span>
-                            <span className="px-2.5 py-1 rounded-md bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
-                              {room.capacity}
-                            </span>
-                          </div>
-                        </div>
-
-                        {/* Room Details */}
-                        <div className="p-6">
-                          <div className="flex items-baseline justify-between gap-2 mb-2">
-                            <h4 className="text-xl font-normal text-white font-serif">{room.name}</h4>
-                            <span className="text-xs text-amber-400 font-semibold shrink-0">Click to Select</span>
-                          </div>
-                          <p className="text-xs text-stone-300 leading-relaxed font-light mb-5">
-                            {room.description}
-                          </p>
-
-                          <div className="space-y-2 border-t border-amber-500/15 pt-4">
-                            <span className="text-[10px] text-amber-400 uppercase tracking-widest font-bold block mb-2">
-                              Included Suite Amenities:
-                            </span>
-                            {room.amenities.map((am, i) => (
-                              <div key={i} className="flex items-center gap-2 text-xs text-stone-300 font-light">
-                                <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                                <span>{am}</span>
-                              </div>
-                            ))}
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="p-6 pt-0 border-t border-amber-500/15 mt-4 flex items-center justify-between">
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleSelectSuite(idx);
-                          }}
-                          className={`px-4 py-2 rounded-full text-xs font-bold transition-all cursor-pointer ${
-                            isSelected
-                              ? 'bg-amber-400 text-stone-950'
-                              : 'bg-warm-950 text-stone-300 border border-amber-500/30 hover:border-amber-400'
-                          }`}
-                        >
-                          {isSelected ? '✓ Currently Chosen' : 'Select This Room'}
-                        </button>
-                        <button
-                          type="button"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            handleBookSuite(room);
-                          }}
-                          className="px-5 py-2.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold flex items-center gap-1.5 shadow-md shadow-amber-500/20 cursor-pointer"
-                        >
-                          Reserve Suite <ArrowRight className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* 3. PHOTO GALLERY */}
           {activeTab === 'gallery' && (
@@ -867,11 +700,11 @@ export const DestinationDetail = () => {
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
                 <div>
                   <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">
-                    Iconic Landmarks & Wonders
+                    Sanctuary & Landmark Dossiers
                   </span>
-                  <h3 className="text-3xl font-normal text-white mt-1">Must-Visit Places in {destination.name}</h3>
+                  <h3 className="text-3xl font-normal text-white mt-1">Must-Visit Places & Heritage Dossier: {destination.name}</h3>
                   <p className="text-xs text-stone-400 mt-1 font-sans font-light">
-                    Hand-curated sanctuary sights, scenic viewpoints, and heritage destinations with VIP access guidance.
+                    Comprehensive historical insights, cultural lore, insider timing, and photography spots for each landmark.
                   </p>
                 </div>
                 <a
@@ -885,63 +718,115 @@ export const DestinationDetail = () => {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans">
+              <div className="space-y-6 font-sans">
                 {destination.places?.map((place, idx) => {
                   const placeData = getEnrichedPlace(place, idx);
+                  const isExpanded = expandedPlaceIdx === idx;
                   return (
                     <div
                       key={idx}
-                      className="group p-6 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/20 hover:border-amber-400/50 transition-all duration-300 shadow-[0_10px_30px_rgba(0,0,0,0.5)] flex flex-col justify-between"
+                      className="p-6 sm:p-8 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/20 hover:border-amber-400/50 transition-all duration-300 shadow-[0_12px_35px_rgba(0,0,0,0.5)]"
                     >
-                      <div>
-                        {/* Header: Number & Category Badge */}
-                        <div className="flex items-center justify-between gap-2 mb-4">
-                          <span className="w-8 h-8 rounded-xl bg-amber-500 text-stone-950 flex items-center justify-center font-bold text-xs shadow-md">
+                      {/* Top Header Row */}
+                      <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4 pb-4 border-b border-amber-500/15">
+                        <div className="flex items-start gap-4">
+                          <span className="w-10 h-10 rounded-2xl bg-amber-500 text-stone-950 flex items-center justify-center font-bold text-sm shrink-0 shadow-md">
                             0{idx + 1}
                           </span>
-                          <span className="text-[11px] px-3 py-1 rounded-full bg-warm-950 text-amber-300 font-semibold border border-amber-500/30 truncate max-w-[200px]">
-                            {placeData.category}
-                          </span>
+                          <div>
+                            <div className="flex items-center gap-2 mb-1">
+                              <span className="text-[11px] px-3 py-0.5 rounded-full bg-warm-950 text-amber-300 font-semibold border border-amber-500/30">
+                                {placeData.category}
+                              </span>
+                              <span className="text-[11px] text-stone-400 font-mono">
+                                • {placeData.distance}
+                              </span>
+                            </div>
+                            <h4 className="text-xl sm:text-2xl font-normal text-white font-serif">{placeData.name}</h4>
+                            <p className="text-xs text-amber-400 font-medium font-sans mt-0.5">{placeData.subtitle}</p>
+                          </div>
                         </div>
 
-                        {/* Title */}
-                        <h4 className="text-lg font-normal text-white font-serif mb-2 group-hover:text-amber-300 transition-colors">
-                          {placeData.name}
-                        </h4>
-
-                        {/* Description */}
-                        <p className="text-xs text-stone-300 leading-relaxed font-light mb-5">
-                          {placeData.highlight}
-                        </p>
-                      </div>
-
-                      {/* Metadata Details & Direct Map Action */}
-                      <div className="pt-4 border-t border-amber-500/15 space-y-3">
-                        <div className="flex items-center justify-between text-[11px] text-stone-400">
-                          <span className="flex items-center gap-1.5">
-                            <Clock className="w-3.5 h-3.5 text-amber-400" />
-                            {placeData.bestTime}
-                          </span>
-                          <span className="font-medium text-stone-300">
-                            {placeData.duration}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center justify-between pt-2">
-                          <span className="text-[10px] text-amber-400/80 font-mono">
-                            {placeData.distance}
-                          </span>
+                        <div className="flex items-center gap-3 shrink-0 self-start sm:self-center">
                           <a
                             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(place + ' ' + destination.name)}`}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1 text-xs text-amber-300 hover:text-amber-200 font-bold group-hover:translate-x-1 transition-all"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-warm-950 text-stone-300 hover:text-white border border-amber-500/30 text-xs font-semibold hover:border-amber-400 transition-colors"
                           >
-                            <span>Directions</span>
-                            <ArrowRight className="w-3.5 h-3.5" />
+                            <Navigation className="w-3.5 h-3.5 text-amber-400" />
+                            <span>Map Pin</span>
                           </a>
+                          <button
+                            type="button"
+                            onClick={() => setExpandedPlaceIdx(isExpanded ? null : idx)}
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-yellow-500 text-stone-950 text-xs font-bold shadow-md cursor-pointer transition-all"
+                          >
+                            <BookOpen className="w-3.5 h-3.5" />
+                            <span>{isExpanded ? 'Collapse Dossier' : 'Read Full History & Dossier'}</span>
+                          </button>
                         </div>
                       </div>
+
+                      {/* Main Detailed Overview Text */}
+                      <div className="pt-4">
+                        <p className="text-sm sm:text-base text-stone-200 leading-relaxed font-light mb-4 font-sans">
+                          {placeData.overview}
+                        </p>
+                      </div>
+
+                      {/* Quick Meta Badges */}
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-3 border-t border-amber-500/10 text-xs text-stone-300">
+                        <div className="flex items-center gap-2 p-3 rounded-xl bg-warm-950/80 border border-amber-500/15">
+                          <Clock className="w-4 h-4 text-amber-400 shrink-0" />
+                          <div>
+                            <span className="text-[10px] text-stone-400 uppercase tracking-wider block">Optimal Visit Timing</span>
+                            <span className="font-semibold text-stone-100">{placeData.bestTime}</span>
+                          </div>
+                        </div>
+                        <div className="flex items-center gap-2 p-3 rounded-xl bg-warm-950/80 border border-amber-500/15">
+                          <Sparkles className="w-4 h-4 text-amber-400 shrink-0" />
+                          <div>
+                            <span className="text-[10px] text-stone-400 uppercase tracking-wider block">Recommended Stay & Duration</span>
+                            <span className="font-semibold text-stone-100">{placeData.duration}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Expanded In-Depth Reading Section */}
+                      {isExpanded && (
+                        <div className="mt-5 pt-5 border-t border-amber-500/20 space-y-4 animate-fadeIn">
+                          {/* Historical Significance */}
+                          <div className="p-5 rounded-2xl bg-warm-950/90 border border-amber-500/20">
+                            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-1.5 flex items-center gap-2">
+                              <BookOpen className="w-4 h-4" /> Historical Heritage & Cultural Chronicle
+                            </span>
+                            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-light font-sans">
+                              {placeData.history}
+                            </p>
+                          </div>
+
+                          {/* Insider VIP Advice */}
+                          <div className="p-5 rounded-2xl bg-warm-950/90 border border-amber-500/20">
+                            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-1.5 flex items-center gap-2">
+                              <Sparkles className="w-4 h-4" /> Concierge Insider Recommendation
+                            </span>
+                            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-light font-sans">
+                              {placeData.insiderTip}
+                            </p>
+                          </div>
+
+                          {/* Photography Spot & Angles */}
+                          <div className="p-5 rounded-2xl bg-warm-950/90 border border-amber-500/20">
+                            <span className="text-amber-400 text-xs font-bold uppercase tracking-widest block mb-1.5 flex items-center gap-2">
+                              <Camera className="w-4 h-4" /> Prime Vantage & Photography Angle
+                            </span>
+                            <p className="text-xs sm:text-sm text-stone-300 leading-relaxed font-light font-sans">
+                              {placeData.photoSpot}
+                            </p>
+                          </div>
+                        </div>
+                      )}
                     </div>
                   );
                 })}

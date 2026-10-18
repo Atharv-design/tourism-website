@@ -35,12 +35,28 @@ export const PackageDetail = () => {
     );
   }
 
-  const roomOptions = pkg.roomOptions?.length > 0 ? pkg.roomOptions : [
+  const luxuryBedroomImages = [
+    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', // Deluxe 5-Star Bedroom with Velvet Headboard
+    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', // Signature Panoramic Suite Bedroom
+    'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', // Presidential Royal Suite Master King Bed
+  ];
+
+  const roomOptions = pkg.roomOptions?.length > 0 ? pkg.roomOptions.map((r, i) => ({
+    ...r,
+    image: r.image || luxuryBedroomImages[i % luxuryBedroomImages.length],
+    description: r.description || (i === 2
+      ? 'Ultra-exclusive private villa with personal plunge pool, dedicated butler, and panoramic view.'
+      : i === 1
+      ? 'Spacious executive sanctuary with cantilevered panoramic balcony and jacuzzi bath.'
+      : 'Elegantly appointed 5-star haven with artisanal linens, rain shower, and courtyard garden.'),
+  })) : [
     {
       type: 'Standard Luxury Room',
       priceMultiplier: 1.0,
       size: '650 sq.ft',
       bed: 'King Bed',
+      image: luxuryBedroomImages[0],
+      description: 'Elegantly appointed 5-star haven with artisanal linens, rain shower, and serene courtyard garden view.',
       features: ['Garden/Courtyard View', 'Free High-Speed Wi-Fi', 'Marble Bath & Rain Shower', 'Artisanal Breakfast']
     },
     {
@@ -48,6 +64,8 @@ export const PackageDetail = () => {
       priceMultiplier: 1.3,
       size: '1,200 sq.ft',
       bed: 'Grand King Bed',
+      image: luxuryBedroomImages[1],
+      description: 'Spacious executive sanctuary with cantilevered panoramic balcony, bespoke bar, and private jacuzzi bath.',
       features: ['Panoramic Balcony', 'Private Jacuzzi Bath', 'Complimentary Champagne', 'VIP Sunset Lounge Access']
     },
     {
@@ -55,6 +73,8 @@ export const PackageDetail = () => {
       priceMultiplier: 1.7,
       size: '2,200 sq.ft',
       bed: 'Palace Master Canopy Bed',
+      image: luxuryBedroomImages[2],
+      description: 'Ultra-exclusive private sanctuary with personal plunge pool, 24/7 dedicated butler, and vintage champagne.',
       features: ['Private Plunge Pool', '24/7 Dedicated Butler', 'Rolls-Royce Chauffeur', 'Chef Tasting Dinner']
     },
   ];
@@ -146,17 +166,22 @@ export const PackageDetail = () => {
             </p>
           </div>
 
-          {/* ROOM TYPE SELECTION */}
+          {/* ROOM TYPE SELECTION (CHOSEN FOR THIS PACKAGE & HOTEL) */}
           <div className="p-8 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
-            <div className="flex items-center justify-between mb-6">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
               <div>
                 <span className="text-amber-400 text-xs font-semibold uppercase tracking-widest font-sans">Accommodations & Suites</span>
-                <h3 className="text-2xl font-bold text-stone-100 mt-1">Select Room Category</h3>
-                <p className="text-xs text-stone-400 mt-1 font-sans">Choose your preferred suite level for this package</p>
+                <h3 className="text-2xl font-bold text-stone-100 mt-1">Select Room Category for {pkg.hotel}</h3>
+                <p className="text-xs text-stone-400 mt-1 font-sans">
+                  Choose your preferred bedroom suite level. Photos and amenities update your reservation live.
+                </p>
               </div>
+              <span className="text-xs px-3 py-1 rounded-full bg-amber-500/15 text-amber-300 font-semibold border border-amber-500/30 font-sans self-start sm:self-auto">
+                Step 2: Choose Room
+              </span>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {roomOptions.map((room, idx) => {
                 const isSelected = selectedRoomIndex === idx;
                 const roomPrice = Math.round(pkg.price * (room.priceMultiplier || 1.0));
@@ -164,49 +189,76 @@ export const PackageDetail = () => {
                   <div
                     key={idx}
                     onClick={() => setSelectedRoomIndex(idx)}
-                    className={`p-6 rounded-2xl cursor-pointer transition-all border flex flex-col justify-between ${
+                    className={`rounded-3xl overflow-hidden cursor-pointer transition-all duration-300 border flex flex-col justify-between ${
                       isSelected
-                        ? 'border-amber-400 bg-amber-500/15 shadow-xl ring-2 ring-amber-400/60'
-                        : 'border-amber-500/20 bg-warm-950/70 hover:border-amber-400/50 hover:bg-warm-900/60'
+                        ? 'border-amber-400 bg-warm-900/90 shadow-2xl ring-2 ring-amber-400/60 shadow-amber-500/20 scale-[1.02]'
+                        : 'border-amber-500/20 bg-warm-950/80 hover:border-amber-400/50 hover:bg-warm-900/50'
                     }`}
                   >
                     <div>
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
-                          {idx === 2 ? <Crown className="w-4 h-4" /> : <BedDouble className="w-4 h-4" />}
-                        </div>
-                        {isSelected && (
-                          <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-[10px] uppercase tracking-wider font-sans">
-                            Selected
+                      {/* Room Photo */}
+                      <div className="relative h-44 w-full overflow-hidden bg-warm-950">
+                        <img
+                          src={room.image}
+                          alt={room.type}
+                          className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
+                        
+                        <div className="absolute top-3 left-3">
+                          <span className="px-2.5 py-0.5 rounded-full bg-warm-950/90 text-amber-300 font-bold text-[10px] uppercase tracking-wider font-sans border border-amber-500/30">
+                            {idx === 2 ? 'Presidential' : idx === 1 ? 'Executive' : 'Deluxe'}
                           </span>
+                        </div>
+
+                        {isSelected && (
+                          <div className="absolute top-3 right-3">
+                            <span className="px-2.5 py-0.5 rounded-full bg-amber-400 text-stone-950 font-bold text-[10px] uppercase tracking-wider font-sans flex items-center gap-1 shadow-md">
+                              <Check className="w-3 h-3" /> Selected
+                            </span>
+                          </div>
                         )}
+
+                        <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[11px] text-white font-sans">
+                          <span className="px-2 py-0.5 rounded bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                            {room.size}
+                          </span>
+                          <span className="px-2 py-0.5 rounded bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                            {room.bed}
+                          </span>
+                        </div>
                       </div>
 
-                      <h4 className="font-bold text-base text-stone-100 mb-1">{room.type}</h4>
-                      <div className="flex items-center gap-2 text-[11px] text-stone-400 mb-3 font-sans">
-                        <span>{room.size || '750 sq.ft'}</span>
-                        <span>•</span>
-                        <span>{room.bed || 'King Bed'}</span>
-                      </div>
+                      {/* Content */}
+                      <div className="p-5">
+                        <h4 className="font-bold text-base text-stone-100 mb-1 font-serif">{room.type}</h4>
+                        <p className="text-xs text-stone-300 font-sans font-light leading-relaxed mb-3 line-clamp-2">
+                          {room.description}
+                        </p>
 
-                      <div className="text-lg font-bold text-amber-300 font-serif mb-4">
-                        ₹{roomPrice.toLocaleString()} <span className="text-xs text-stone-400 font-sans font-normal">/ pkg</span>
-                      </div>
+                        <div className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif mb-4">
+                          ₹{roomPrice.toLocaleString()} <span className="text-xs text-stone-400 font-sans font-normal">/ package</span>
+                        </div>
 
-                      <ul className="space-y-1.5 text-xs text-stone-300 border-t border-amber-500/15 pt-3 font-sans">
-                        {room.features?.map((f, i) => (
-                          <li key={i} className="flex items-center gap-1.5">
-                            <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
-                            <span>{f}</span>
-                          </li>
-                        ))}
-                      </ul>
+                        <ul className="space-y-1.5 text-xs text-stone-300 border-t border-amber-500/15 pt-3 font-sans">
+                          {room.features?.map((f, i) => (
+                            <li key={i} className="flex items-center gap-1.5 font-light">
+                              <Check className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
+                              <span className="text-[11px]">{f}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     </div>
 
-                    <div className="mt-5 pt-3 border-t border-amber-500/15 text-center">
-                      <span className={`text-xs font-semibold block font-sans ${isSelected ? 'text-amber-300' : 'text-stone-400'}`}>
-                        {isSelected ? '✓ Active Selection' : 'Click to Select'}
-                      </span>
+                    <div className="p-4 pt-0">
+                      <div className={`py-2 text-center rounded-xl text-xs font-semibold font-sans transition-colors ${
+                        isSelected
+                          ? 'bg-amber-400 text-stone-950 font-bold'
+                          : 'bg-warm-950 text-stone-400 border border-amber-500/20 hover:border-amber-400/50 hover:text-white'
+                      }`}>
+                        {isSelected ? '✓ Active Selection for Booking' : 'Click to Select This Suite'}
+                      </div>
                     </div>
                   </div>
                 );
