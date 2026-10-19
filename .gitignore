@@ -31,3 +31,6 @@ Thumbs.db
 *.ntvs*
 *.njsproj
 *.sln
+
+# Video exports & commercial media
+SAFAR_COMMERCIAL/
