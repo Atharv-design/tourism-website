@@ -17,7 +17,6 @@ import { BookingSuccess } from './pages/BookingSuccess';
 import { MyBookings } from './pages/MyBookings';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
-import { CinematicShowcase } from './pages/CinematicShowcase';
 
 function ScrollToTop() {
   const { pathname } = useLocation();
@@ -30,21 +29,19 @@ function ScrollToTop() {
 export function App() {
   const location = useLocation();
   const isLandingPage = location.pathname === '/';
-  const isShowcasePage = location.pathname === '/showcase';
 
   return (
     <div className="flex flex-col min-h-screen bg-warm-950 text-stone-100 font-serif selection:bg-amber-500 selection:text-stone-950">
       <TopLoadingBar />
       <SafarLoadingIntro />
       <ScrollToTop />
-      {!isShowcasePage && <Navbar />}
+      <Navbar />
       <AuthModal />
 
       <main className="flex-grow">
         <Routes>
           {/* Public Routes */}
           <Route path="/" element={<Home />} />
-          <Route path="/showcase" element={<CinematicShowcase />} />
           <Route path="/destinations" element={<Destinations />} />
           <Route path="/destinations/:slug" element={<DestinationDetail />} />
           <Route path="/packages" element={<Packages />} />
@@ -83,7 +80,7 @@ export function App() {
         </Routes>
       </main>
 
-      {!isLandingPage && !isShowcasePage && <Footer />}
+      {!isLandingPage && <Footer />}
     </div>
   );
 }
