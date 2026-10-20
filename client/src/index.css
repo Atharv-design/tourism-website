@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700;800;900&family=Lora:ital,wght@0,400..700;1,400..700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -6,7 +6,7 @@
 
 @layer base {
   html, body {
-    font-family: 'Lora', Georgia, serif !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   }
   h1, h2, h3, h4, h5, h6 {
     font-family: 'Lora', Georgia, serif;
@@ -29,7 +29,7 @@ html, body {
   padding: 0;
   background-color: #0F0C0A;
   color: #F5F5F4;
-  font-family: 'Lora', Georgia, serif;
+  font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   overflow-x: clip;
   scroll-behavior: smooth;
 }
@@ -115,6 +115,72 @@ html, body {
   color: #FFFFFF;
   box-shadow: 0 4px 20px rgba(217, 119, 6, 0.3);
   transform: translateY(-2px);
+}
+
+/* ============================================================
+   HAUTE HORLOGERIE & LUXURY MICRO-INTERACTION UTILITIES
+   ============================================================ */
+
+/* Shimmer Sweep: Subtle liquid-gold light reflection across buttons & cards on hover */
+.shimmer-sweep {
+  position: relative;
+  overflow: hidden;
+}
+
+.shimmer-sweep::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -120%;
+  width: 80%;
+  height: 200%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.18) 50%,
+    transparent 100%
+  );
+  transform: rotate(25deg);
+  transition: all 0.75s ease-in-out;
+  pointer-events: none;
+}
+
+.shimmer-sweep:hover::after {
+  left: 150%;
+}
+
+/* Radiant Gold Hairline Divider */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(245, 158, 11, 0.35) 50%, transparent 100%);
+}
+
+/* Haute Horlogerie Telemetry HUD Pill */
+.hud-pill {
+  background: rgba(20, 16, 13, 0.75);
+  border: 1px solid rgba(245, 158, 11, 0.22);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hud-pill:hover {
+  border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7), 0 0 15px rgba(245, 158, 11, 0.12);
+  transform: translateY(-1px);
+}
+
+/* Engraved Digital Invitation Pass */
+.engraved-pass {
+  background: linear-gradient(180deg, rgba(28, 22, 17, 0.95) 0%, rgba(14, 11, 9, 0.98) 100%);
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  box-shadow: 
+    0 25px 70px rgba(0, 0, 0, 0.85),
+    inset 0 0 0 1px rgba(245, 158, 11, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
 /* 3D Perspective Cinema */

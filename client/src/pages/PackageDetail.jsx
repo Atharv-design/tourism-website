@@ -4,6 +4,7 @@ import { useQuery } from '@apollo/client';
 import { GET_PACKAGE } from '../apollo/queries';
 import { useAuth } from '../context/AuthContext';
 import { DetailSkeleton } from '../components/SkeletonLoader';
+import { TelemetryHUD } from '../components/TelemetryHUD';
 import {
   Building, Calendar, Star, CheckCircle, Shield,
   ArrowRight, Users, Sparkles, MapPin, Lock, BedDouble, Crown, Check,
@@ -529,7 +530,7 @@ export const PackageDetail = () => {
   };
 
   return (
-    <div className="min-h-screen pt-28 pb-36 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 bg-warm-950 text-stone-100 font-serif">
+    <div className="min-h-screen pt-28 pb-36 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 bg-warm-950 text-stone-100 font-sans">
       {/* Breadcrumb */}
       <div className="flex items-center gap-2 text-xs text-stone-400 mb-6 font-sans">
         <Link to="/" className="hover:text-amber-400 transition-colors">Home</Link>
@@ -538,6 +539,13 @@ export const PackageDetail = () => {
         <span>/</span>
         <span className="text-amber-300 font-semibold truncate font-serif">{pkg.packageName}</span>
       </div>
+
+      {/* Haute Horlogerie Telemetry HUD Bar */}
+      <TelemetryHUD
+        destinationName={pkg.packageName}
+        location={pkg.hotel}
+        coords={pkg.destination?.name || pkg.destinationSlug}
+      />
 
       <div className="space-y-10">
         {/* Main Cover Image */}
@@ -559,7 +567,7 @@ export const PackageDetail = () => {
                 <MapPin className="w-4 h-4" />
                 <span>{pkg.destination?.name || pkg.destinationSlug}</span>
               </div>
-              <h1 className="text-2xl sm:text-4xl font-bold text-stone-100 tracking-tight drop-shadow-md">
+              <h1 className="text-2xl sm:text-4xl font-normal text-stone-100 tracking-tight drop-shadow-md font-cinzel">
                 {pkg.packageName}
               </h1>
             </div>
@@ -662,12 +670,12 @@ export const PackageDetail = () => {
 
                       {/* Content */}
                       <div className="p-5">
-                        <h4 className="font-bold text-base text-stone-100 mb-1 font-serif">{room.type}</h4>
+                        <h4 className="font-normal text-base text-stone-100 mb-1 font-cinzel tracking-wide">{room.type}</h4>
                         <p className="text-xs text-stone-300 font-sans font-light leading-relaxed mb-3 line-clamp-2">
                           {room.description}
                         </p>
 
-                        <div className="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif mb-4">
+                        <div className="text-xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-cinzel mb-4">
                           ₹{roomPrice.toLocaleString()} <span className="text-xs text-stone-400 font-sans font-normal">/ package</span>
                         </div>
 
@@ -682,10 +690,10 @@ export const PackageDetail = () => {
                       </div>
                     </div>
 
-                    <div className="p-4 pt-0">
-                      <div className={`py-2 text-center rounded-xl text-xs font-semibold font-sans transition-colors ${
+                    <div className="p-4 pt-0 font-sans">
+                      <div className={`shimmer-sweep py-2.5 text-center rounded-xl text-xs font-semibold tracking-wider uppercase transition-all ${
                         isSelected
-                          ? 'bg-amber-400 text-stone-950 font-bold'
+                          ? 'bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 text-stone-950 font-bold shadow-md shadow-amber-500/30'
                           : 'bg-warm-950 text-stone-400 border border-amber-500/20 hover:border-amber-400/50 hover:text-white'
                       }`}>
                         {isSelected ? '✓ Active Selection for Booking' : 'Click to Select This Suite'}
@@ -909,7 +917,7 @@ export const PackageDetail = () => {
 
             <button
               onClick={handleBookNow}
-              className="px-6 py-2.5 sm:py-3 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-xs sm:text-sm font-bold flex items-center gap-2 shadow-xl shadow-amber-500/25 cursor-pointer hover:scale-[1.02] transition-all shrink-0 font-sans"
+              className="shimmer-sweep px-7 py-3 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-xs sm:text-sm font-bold uppercase tracking-wider flex items-center gap-2 shadow-[0_8px_30px_rgba(245,158,11,0.4)] cursor-pointer hover:scale-105 transition-all shrink-0 font-sans"
             >
               {isAuthenticated ? (
                 <>

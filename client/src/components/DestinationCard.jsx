@@ -6,7 +6,7 @@ export const DestinationCard = ({ destination }) => {
   return (
     <Link
       to={`/destinations/${destination.slug}`}
-      className="group relative block rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/60 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_rgba(245,158,11,0.15)] transition-all duration-500 hover:-translate-y-1.5 backdrop-blur-xl font-serif"
+      className="shimmer-sweep group relative block rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/60 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_rgba(245,158,11,0.18)] transition-all duration-500 hover:-translate-y-1.5 backdrop-blur-xl font-sans"
     >
       {/* Visual Media Header */}
       <div className="relative h-72 w-full overflow-hidden bg-warm-950">
@@ -39,7 +39,7 @@ export const DestinationCard = ({ destination }) => {
             <MapPin className="w-3.5 h-3.5 shrink-0" />
             <span>{destination.location || destination.name}</span>
           </div>
-          <h3 className="text-2xl font-normal text-white group-hover:text-amber-300 transition-colors tracking-tight font-serif">
+          <h3 className="text-2xl font-normal text-white group-hover:text-amber-200 transition-colors tracking-tight font-cinzel">
             {destination.name}
           </h3>
         </div>

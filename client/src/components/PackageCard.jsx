@@ -7,7 +7,7 @@ export const PackageCard = ({ pkg }) => {
   const strikePrice = Math.round((pkg.price || 30000) * 1.25);
 
   return (
-    <div className="group rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/60 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_rgba(245,158,11,0.15)] backdrop-blur-xl font-serif">
+    <div className="shimmer-sweep group rounded-3xl overflow-hidden bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 hover:border-amber-400/60 flex flex-col justify-between transition-all duration-500 hover:-translate-y-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.6)] hover:shadow-[0_20px_50px_rgba(245,158,11,0.18)] backdrop-blur-xl font-sans">
       <div>
         {/* Media Header */}
         <div className="relative h-64 w-full overflow-hidden bg-warm-950">
@@ -53,7 +53,7 @@ export const PackageCard = ({ pkg }) => {
             <span className="truncate">{pkg.hotel || '5-Star Luxury Resort'}</span>
           </div>
 
-          <h3 className="text-xl font-normal text-white group-hover:text-amber-200 transition-colors mb-2 tracking-tight leading-snug font-serif">
+          <h3 className="text-xl font-normal text-white group-hover:text-amber-200 transition-colors mb-2 tracking-tight leading-snug font-cinzel">
             {pkg.packageName}
           </h3>
 
@@ -82,11 +82,11 @@ export const PackageCard = ({ pkg }) => {
       <div className="px-5 sm:px-6 pb-6 pt-3 border-t border-amber-500/15 flex items-end justify-between font-sans">
         <div>
           <div className="flex items-center gap-2">
-            <span className="text-[11px] text-stone-500 line-through font-serif">₹{strikePrice.toLocaleString()}</span>
+            <span className="text-[11px] text-stone-500 line-through font-cinzel">₹{strikePrice.toLocaleString()}</span>
             <span className="text-[10px] font-bold uppercase text-emerald-400 bg-emerald-950/60 px-1.5 py-0.2 rounded border border-emerald-500/30">25% OFF</span>
           </div>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif">₹{pkg.price?.toLocaleString()}</span>
+            <span className="text-2xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-cinzel">₹{pkg.price?.toLocaleString()}</span>
             <span className="text-[10px] text-stone-400 font-light">/ person</span>
           </div>
           <span className="text-[10px] text-stone-400 block font-light">or ₹{emiPerMonth.toLocaleString()}/mo EMI</span>
@@ -94,7 +94,7 @@ export const PackageCard = ({ pkg }) => {
 
         <Link
           to={`/packages/${pkg.id}`}
-          className="px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 flex items-center gap-1.5 shadow-[0_4px_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer"
+          className="shimmer-sweep px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 flex items-center gap-1.5 shadow-[0_4px_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer font-sans"
         >
           <span>Book Now</span>
           <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />

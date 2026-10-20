@@ -26,34 +26,43 @@ export const Navbar = () => {
   const isHome = location.pathname === '/';
 
   return (
-    <nav className="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-warm-950/85 backdrop-blur-2xl border-b border-amber-500/20 text-stone-100 shadow-[0_10px_30px_rgba(0,0,0,0.6)] font-serif">
+    <nav className="fixed top-0 left-0 w-full z-40 transition-all duration-300 bg-warm-950/90 backdrop-blur-3xl border-b border-amber-500/20 text-stone-100 shadow-[0_12px_35px_rgba(0,0,0,0.7)] font-sans">
+      {/* Delicate Haute Horlogerie Gold Top Line */}
+      <div className="absolute top-0 inset-x-0 h-[1px] bg-gradient-to-r from-transparent via-amber-400/70 to-transparent pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-20">
           
           {/* Persistent SAFAR Navbar Logo with 10s Recurring Flight Animation */}
           <SafarNavbarLogo isDark={true} />
 
-          {/* Desktop Nav Links */}
-          <div className="hidden md:flex items-center gap-8 font-sans">
+          {/* Desktop Nav Links & Ambient Status */}
+          <div className="hidden md:flex items-center gap-9 font-sans">
             {navLinks.map((link) => {
               const isActive = location.pathname === link.path;
               return (
                 <Link
                   key={link.path}
                   to={link.path}
-                  className={`text-sm tracking-wide transition-all relative py-1 ${
+                  className={`text-xs uppercase tracking-[0.18em] transition-all relative py-1 ${
                     isActive
-                      ? 'text-amber-400 font-bold'
-                      : 'text-stone-300 hover:text-amber-300 font-medium'
+                      ? 'text-amber-300 font-bold'
+                      : 'text-stone-300 hover:text-amber-200 font-medium'
                   }`}
                 >
                   {link.label}
                   {isActive && (
-                    <span className="absolute bottom-0 left-0 w-full h-0.5 bg-gradient-to-r from-amber-400 to-yellow-300 rounded-full shadow-[0_0_8px_rgba(245,158,11,0.6)]" />
+                    <span className="absolute bottom-0 left-0 w-full h-[2px] bg-gradient-to-r from-amber-400 via-yellow-300 to-amber-500 rounded-full shadow-[0_0_10px_rgba(245,158,11,0.8)]" />
                   )}
                 </Link>
               );
             })}
+
+            {/* Subtle Atelier Status Chip */}
+            <div className="hidden lg:flex items-center gap-2 px-3 py-1 rounded-full bg-warm-900/60 border border-amber-500/20 text-[10px] text-amber-200/80 tracking-wider">
+              <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse shadow-[0_0_6px_#34d399]" />
+              <span>13 Sanctuaries • VIP Concierge Online</span>
+            </div>
           </div>
 
           {/* Right Action: User Auth or Google Login */}
@@ -62,16 +71,16 @@ export const Navbar = () => {
               <div className="relative">
                 <button
                   onClick={() => setDropdownOpen(!dropdownOpen)}
-                  className="flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-amber-500/30 bg-warm-900/90 hover:bg-warm-850 text-stone-100 backdrop-blur-md shadow-xs transition-all cursor-pointer"
+                  className="flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-amber-500/35 bg-warm-900/90 hover:bg-warm-850 text-stone-100 backdrop-blur-md shadow-xs transition-all cursor-pointer group"
                 >
                   {user?.avatar ? (
-                    <img src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full object-cover border border-amber-400" />
+                    <img src={user.avatar} alt={user.name} className="w-7 h-7 rounded-full object-cover border border-amber-400 shadow-xs" />
                   ) : (
                     <div className="w-7 h-7 rounded-full bg-gradient-to-br from-amber-400 to-amber-600 text-stone-950 flex items-center justify-center font-bold text-xs font-serif">
                       {user?.name?.[0]?.toUpperCase() || 'U'}
                     </div>
                   )}
-                  <span className="text-sm font-semibold hidden sm:inline text-stone-100">{user?.name}</span>
+                  <span className="text-xs tracking-wider uppercase font-semibold hidden sm:inline text-stone-200 group-hover:text-amber-300 transition-colors">{user?.name}</span>
                 </button>
 
                 {/* Dropdown Menu */}
@@ -106,7 +115,7 @@ export const Navbar = () => {
             ) : (
               <button
                 onClick={() => openAuthModal()}
-                className="flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/40 bg-warm-900/90 hover:bg-warm-800 text-stone-100 hover:text-amber-300 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-xs backdrop-blur-md"
+                className="shimmer-sweep flex items-center gap-2 px-4 py-2 rounded-full border border-amber-500/40 bg-gradient-to-r from-warm-900 via-warm-850 to-warm-900 hover:border-amber-400 text-stone-100 hover:text-amber-200 text-xs sm:text-sm font-semibold transition-all cursor-pointer shadow-[0_4px_16px_rgba(0,0,0,0.5)] backdrop-blur-md"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24">
                   <path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" />

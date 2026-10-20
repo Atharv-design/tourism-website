@@ -99,15 +99,15 @@ export const Footer = () => {
               <div className="flex items-center gap-3.5 mb-3">
                 <div className="w-10 h-10 rounded-2xl bg-gradient-to-br from-amber-400 via-amber-500 to-amber-700 p-0.5 shadow-md flex items-center justify-center shrink-0">
                   <div className="w-full h-full rounded-[14px] bg-warm-950 flex items-center justify-center">
-                    <span className="text-base font-black text-amber-300 font-serif">A</span>
+                    <span className="text-base font-black text-amber-300 font-cinzel">A</span>
                   </div>
                 </div>
                 <div>
-                  <h5 className="text-sm font-bold text-white font-serif tracking-tight leading-none">
+                  <h5 className="text-sm font-normal text-white font-cinzel tracking-wider leading-none">
                     Atharv .R. Gupta
                   </h5>
-                  <span className="text-[10px] font-semibold text-amber-400 tracking-wider uppercase block mt-1">
-                    Lead Engineer & Creator
+                  <span className="text-[10px] font-semibold text-amber-400 tracking-[0.2em] uppercase block mt-1 font-sans">
+                    Lead Engineer & Architect
                   </span>
                 </div>
               </div>

@@ -61,20 +61,20 @@ export const BookingSuccess = () => {
       {/* Automated WhatsApp Concierge Dispatch Status */}
       <WhatsAppDispatchCard booking={booking} type="booking" />
 
-      {/* Official Luxury Tax Invoice & Confirmation Dossier */}
+      {/* Official Luxury Tax Invoice & Confirmation Dossier (Engraved VIP Pass) */}
       <div
         id="printable-invoice"
-        className="p-8 sm:p-12 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-2xl shadow-black/80 text-stone-100 backdrop-blur-xl"
+        className="engraved-pass p-8 sm:p-12 rounded-3xl text-stone-100 font-sans"
       >
         {/* Header */}
-        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 mb-8 border-b border-amber-500/15 gap-4">
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between pb-8 mb-8 border-b border-amber-500/20 gap-4">
           <div className="flex items-center gap-3">
             <SafarLogo variant="light" animated={false} showSubtitle={false} />
           </div>
 
           <div className="text-left sm:text-right">
-            <span className="text-xs text-stone-400 block font-sans">Booking Reference</span>
-            <span className="font-mono text-base font-bold text-amber-300 bg-amber-500/10 px-2.5 py-1 rounded-lg border border-amber-500/30 inline-block mt-0.5">
+            <span className="text-[10px] uppercase tracking-[0.2em] text-amber-400/90 block font-semibold">VIP Pass Reference</span>
+            <span className="font-cinzel text-lg font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 bg-amber-500/10 px-3 py-1 rounded-lg border border-amber-500/35 inline-block mt-0.5 tracking-wider">
               {referenceNumber}
             </span>
             <span className="text-xs text-stone-400 block mt-1.5 font-sans">
@@ -187,14 +187,14 @@ export const BookingSuccess = () => {
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-amber-500/15 font-sans">
           <button
             onClick={() => window.print()}
-            className="px-6 py-2.5 rounded-full bg-warm-900 hover:bg-warm-850 text-stone-200 text-sm font-semibold flex items-center gap-2 border border-amber-500/30 transition-colors cursor-pointer"
+            className="shimmer-sweep px-6 py-2.5 rounded-full bg-warm-900 hover:bg-warm-850 text-stone-200 text-sm font-semibold flex items-center gap-2 border border-amber-500/30 transition-all cursor-pointer shadow-md"
           >
-            <Printer className="w-4 h-4 text-amber-400" /> Print / Save PDF
+            <Printer className="w-4 h-4 text-amber-400" /> Print / Save VIP Pass PDF
           </button>
 
           <Link
             to="/my-bookings"
-            className="px-6 py-2.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-600 to-amber-700 hover:from-amber-400 hover:to-amber-600 text-stone-950 text-sm font-bold flex items-center gap-2 shadow-xl shadow-amber-500/20 transition-all cursor-pointer"
+            className="shimmer-sweep px-7 py-3 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-sm font-bold flex items-center gap-2 shadow-[0_6px_25px_rgba(245,158,11,0.35)] transition-all cursor-pointer"
           >
             Go to My Bookings <ArrowRight className="w-4 h-4" />
           </Link>

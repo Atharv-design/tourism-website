@@ -66,8 +66,8 @@ export const Packages = () => {
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-warm-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-4 shadow-lg shadow-black/40 font-sans">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" /> SAFAR Luxe Vacation Portal
           </div>
-          <h1 className="text-3xl sm:text-5xl font-normal text-white tracking-tight font-serif">
-            Explore Handcrafted <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100">Luxury Packages</span>
+          <h1 className="text-3xl sm:text-5xl font-normal text-white tracking-tight font-cinzel">
+            Explore Handcrafted <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100 font-serif">Luxury Packages</span>
           </h1>
           <p className="text-xs sm:text-sm text-stone-300 font-light mt-3 max-w-lg mx-auto font-sans">
             Calibrated 5-day master itineraries, private suites, and seamless VIP logistics across our 13 global sanctuaries.

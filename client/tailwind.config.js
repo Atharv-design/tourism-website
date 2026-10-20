@@ -54,10 +54,11 @@ export default {
         },
       },
       fontFamily: {
+        cinzel: ['Cinzel', 'Times New Roman', 'serif'],
+        display: ['Cinzel', 'Lora', 'Georgia', 'serif'],
         lora: ['Lora', 'Georgia', 'serif'],
         serif: ['Lora', 'Georgia', 'serif'],
-        sans: ['Lora', 'Poppins', 'sans-serif'],
-        poppins: ['Poppins', 'sans-serif'],
+        sans: ['Plus Jakarta Sans', 'system-ui', '-apple-system', 'sans-serif'],
       }
     },
   },

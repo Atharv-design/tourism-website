@@ -7,6 +7,7 @@ import { DetailSkeleton } from '../components/SkeletonLoader';
 import DestinationWeather from '../components/DestinationWeather';
 import DestinationCountryInfo from '../components/DestinationCountryInfo';
 import OpenStreetMapWidget from '../components/OpenStreetMapWidget';
+import { TelemetryHUD } from '../components/TelemetryHUD';
 import {
   MapPin, Navigation, Info, Utensils, Compass, Mountain,
   Calendar, CheckCircle, ArrowRight, X, ChevronLeft, ChevronRight,
@@ -434,7 +435,15 @@ export const DestinationDetail = () => {
       {/* =========================================================================
           MAIN INTERACTIVE CONTENT & TABS
           ========================================================================= */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-10">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8">
+        
+        {/* Haute Horlogerie Telemetry Complications Bar */}
+        <TelemetryHUD
+          destinationName={destination.name}
+          location={destination.location}
+          coords={destination.coords}
+        />
+
         {/* TAB CONTROLS */}
         <div className="flex items-center gap-2.5 border-b border-amber-500/20 pb-4 overflow-x-auto no-scrollbar font-sans scroll-smooth">
           {tabs.map((tab) => {

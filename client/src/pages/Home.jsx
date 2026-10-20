@@ -498,11 +498,11 @@ export const Home = () => {
               </p>
 
               {/* Luxury Action Buttons */}
-              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 font-sans">
                 <button
                   type="button"
                   onClick={() => navigate(`/destinations/${currentStage.slug}`)}
-                  className="px-6 py-3 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 text-xs font-bold uppercase tracking-wider flex items-center justify-center gap-2 shadow-lg shadow-amber-500/30 transition-transform hover:scale-105 cursor-pointer"
+                  className="shimmer-sweep px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-xs font-bold uppercase tracking-[0.16em] flex items-center justify-center gap-2 shadow-[0_8px_30px_rgba(245,158,11,0.35)] transition-all hover:scale-105 cursor-pointer"
                 >
                   <span>Explore Sanctuary</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -511,7 +511,7 @@ export const Home = () => {
                 <button
                   type="button"
                   onClick={() => setSearchModalOpen(true)}
-                  className="px-4 py-3 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs font-semibold uppercase tracking-wider backdrop-blur-md border border-white/20 transition-all cursor-pointer hover:border-amber-400/50 text-center"
+                  className="shimmer-sweep px-5 py-3.5 rounded-full bg-warm-900/80 hover:bg-warm-800 text-stone-100 hover:text-amber-300 text-xs font-semibold uppercase tracking-[0.16em] backdrop-blur-xl border border-amber-500/30 transition-all cursor-pointer hover:border-amber-400/60 text-center shadow-lg"
                 >
                   Check Stays
                 </button>
@@ -646,21 +646,21 @@ export const Home = () => {
         {/* 1. BRAND MANIFESTO & PHILOSOPHY */}
         <section className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center mb-28">
           {/* Atelier Crest Pill */}
-          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-warm-900/80 border border-amber-500/30 text-amber-300 text-xs font-semibold uppercase tracking-[0.2em] mb-8 backdrop-blur-xl shadow-lg shadow-black/40">
+          <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-warm-900/80 border border-amber-500/35 text-amber-300 text-[11px] font-semibold uppercase tracking-[0.25em] mb-8 backdrop-blur-xl shadow-lg shadow-black/40 font-sans">
             <Sparkles className="w-3.5 h-3.5 text-amber-400" />
             <span>L’Atelier Du Voyage • Est. 2026</span>
           </div>
 
-          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight leading-[1.15] mb-6 font-serif">
-            The Art of <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100">Unhurried Exploration</span>
+          <h2 className="text-3xl sm:text-5xl lg:text-6xl font-normal text-white tracking-tight leading-[1.15] mb-6 font-cinzel">
+            The Art of <span className="italic text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-100 font-serif">Unhurried Exploration</span>
           </h2>
 
           <p className="text-sm sm:text-base lg:text-lg text-stone-300 font-light leading-relaxed max-w-3xl mx-auto font-sans">
             SAFAR is an ultra-exclusive travel atelier engineered for discerning wanderers who seek timeless refinement, absolute sanctuary, and rare global horizons. We replace mass-market tourism with hand-curated private villas, bespoke Alpine expeditions, and living visual journeys that transport your spirit before you ever pack your bags.
           </p>
 
-          {/* 4 Golden Stat Counters */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-14 max-w-4xl mx-auto">
+          {/* 4 Golden Stat Counters with Haute Horlogerie Complications */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-14 max-w-4xl mx-auto font-sans">
             {[
               { num: '13', label: 'Bespoke Sanctuaries', sub: 'Across 4 Continents' },
               { num: '100%', label: 'Audited 5-Star', sub: 'Private Villas & Chalets' },
@@ -669,15 +669,15 @@ export const Home = () => {
             ].map((stat, i) => (
               <div
                 key={i}
-                className="p-5 sm:p-6 rounded-2xl bg-gradient-to-b from-warm-900/70 to-warm-950/80 border border-amber-500/20 backdrop-blur-xl shadow-lg shadow-black/40 group hover:border-amber-400/50 transition-all duration-300"
+                className="hud-pill p-5 sm:p-6 rounded-2xl group hover:border-amber-400/60 transition-all duration-300"
               >
-                <div className="text-2xl sm:text-3xl lg:text-4xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-serif mb-1">
+                <div className="text-2xl sm:text-3xl lg:text-4xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-cinzel mb-1">
                   {stat.num}
                 </div>
                 <div className="text-xs sm:text-sm font-semibold text-white tracking-wide font-serif">
                   {stat.label}
                 </div>
-                <div className="text-[11px] text-stone-400 font-light font-sans mt-0.5">
+                <div className="text-[11px] text-stone-400 font-light mt-0.5">
                   {stat.sub}
                 </div>
               </div>
@@ -947,7 +947,7 @@ export const Home = () => {
           <div className="p-10 sm:p-14 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/35 backdrop-blur-2xl shadow-[0_20px_60px_rgba(0,0,0,0.8)] relative overflow-hidden">
             <div className="absolute inset-0 bg-gradient-to-r from-amber-500/5 via-amber-500/10 to-yellow-500/5 pointer-events-none" />
             
-            <h3 className="text-2xl sm:text-4xl font-normal text-white uppercase tracking-wider mb-4 font-serif">
+            <h3 className="text-2xl sm:text-4xl font-normal text-white uppercase tracking-[0.18em] mb-4 font-cinzel">
               Claim Your Sanctuary
             </h3>
             <p className="text-xs sm:text-sm text-stone-300 font-light max-w-xl mx-auto mb-8 leading-relaxed font-sans">
@@ -958,7 +958,7 @@ export const Home = () => {
               <button
                 type="button"
                 onClick={() => navigate('/destinations')}
-                className="w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-sm font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_35px_rgba(245,158,11,0.45)] hover:scale-105 transition-all cursor-pointer"
+                className="shimmer-sweep w-full sm:w-auto px-9 py-4 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-sm font-bold flex items-center justify-center gap-2.5 shadow-[0_10px_35px_rgba(245,158,11,0.45)] hover:scale-105 transition-all cursor-pointer"
               >
                 <span>Enter Destination Catalog</span>
                 <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -967,7 +967,7 @@ export const Home = () => {
               <button
                 type="button"
                 onClick={() => navigate('/packages')}
-                className="w-full sm:w-auto px-9 py-4 rounded-full bg-warm-900/90 hover:bg-warm-800 text-amber-200 hover:text-white border border-amber-500/40 hover:border-amber-400 text-sm font-semibold flex items-center justify-center gap-2 backdrop-blur-xl shadow-lg hover:scale-105 transition-all cursor-pointer"
+                className="shimmer-sweep w-full sm:w-auto px-9 py-4 rounded-full bg-warm-900/90 hover:bg-warm-800 text-amber-200 hover:text-white border border-amber-500/40 hover:border-amber-400 text-sm font-semibold flex items-center justify-center gap-2 backdrop-blur-xl shadow-lg hover:scale-105 transition-all cursor-pointer"
               >
                 <span>Browse Tour Packages</span>
               </button>
