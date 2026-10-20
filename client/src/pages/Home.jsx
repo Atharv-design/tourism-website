@@ -203,11 +203,34 @@ export const Home = () => {
     };
   }, []);
 
-  // 2. Progressive Frame Preloading Strategy (Instant opening view + background buffering)
-  useEffect(() => {
-    let isMounted = true;
+  // 2. Stage Calculation across all 11 Signature Destinations
+  const numStages = scrollStages.length;
+  const stageSpan = 1.0 / numStages;
 
-  // Helper: buffer frames for a specific destination stage on demand
+  const activeStageIndex = Math.min(
+    numStages - 1,
+    Math.floor(scrollProgress / stageSpan)
+  );
+  const currentStage = scrollStages[activeStageIndex];
+
+  // Fraction within current stage: 0.0 to 1.0
+  const stageStart = activeStageIndex * stageSpan;
+  const stageFraction = Math.min(1, Math.max(0, (scrollProgress - stageStart) / stageSpan));
+
+  // 3. Pointer Parallax
+  const handleMouseMove = useCallback((e) => {
+    if (window.innerWidth < 1024) return;
+    const { clientX, clientY } = e;
+    const xRatio = (clientX / window.innerWidth - 0.5) * 2;
+    const yRatio = (clientY / window.innerHeight - 0.5) * 2;
+    setMouseOffset({ x: xRatio * 15, y: yRatio * 15 });
+  }, []);
+
+  const handleMouseLeave = useCallback(() => {
+    setMouseOffset({ x: 0, y: 0 });
+  }, []);
+
+  // 4. High-Performance Proximity Frame Preloading (Drop from 660 eager frames down to active + next stage)
   const preloadStageFrames = useCallback((stageIndex) => {
     const stage = scrollStages[stageIndex];
     if (!stage) return;
@@ -222,15 +245,13 @@ export const Home = () => {
     }
   }, []);
 
-  // 2. High-Performance Proximity Frame Preloading (Drop from 660 eager frames down to active + next stage)
+  // Opening hero view: preload stage 0 & stage 1 only
   useEffect(() => {
     let isMounted = true;
 
-    // Opening hero view: preload stage 0 & stage 1 only
     preloadStageFrames(0);
     preloadStageFrames(1);
 
-    // Initial check for stage 0 first frame readiness
     const firstImg = imageCacheRef.current.get(`${scrollStages[0].id}_0`);
     if (firstImg) {
       if (firstImg.complete) {
@@ -254,38 +275,6 @@ export const Home = () => {
       preloadStageFrames(activeStageIndex + 1);
     }
   }, [activeStageIndex, preloadStageFrames]);
-
-    return () => {
-      isMounted = false;
-    };
-  }, []);
-
-  // 3. Pointer Parallax
-  const handleMouseMove = useCallback((e) => {
-    if (window.innerWidth < 1024) return;
-    const { clientX, clientY } = e;
-    const xRatio = (clientX / window.innerWidth - 0.5) * 2;
-    const yRatio = (clientY / window.innerHeight - 0.5) * 2;
-    setMouseOffset({ x: xRatio * 15, y: yRatio * 15 });
-  }, []);
-
-  const handleMouseLeave = useCallback(() => {
-    setMouseOffset({ x: 0, y: 0 });
-  }, []);
-
-  // 4. Stage Calculation across all 11 Signature Destinations
-  const numStages = scrollStages.length;
-  const stageSpan = 1.0 / numStages;
-
-  const activeStageIndex = Math.min(
-    numStages - 1,
-    Math.floor(scrollProgress / stageSpan)
-  );
-  const currentStage = scrollStages[activeStageIndex];
-
-  // Fraction within current stage: 0.0 to 1.0
-  const stageStart = activeStageIndex * stageSpan;
-  const stageFraction = Math.min(1, Math.max(0, (scrollProgress - stageStart) / stageSpan));
 
   // 5. Hardware-Accelerated Canvas Live Video Scrubbing & Cross-Dissolve
   useEffect(() => {
