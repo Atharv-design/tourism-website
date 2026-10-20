@@ -2,6 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight, Star, Compass, Sparkles } from 'lucide-react';
 
+const optimizeImageUrl = (url, width = 640) => {
+  if (!url) return url;
+  if (url.includes('images.unsplash.com')) {
+    const base = url.split('?')[0];
+    return `${base}?auto=format&fit=crop&w=${width}&q=75`;
+  }
+  return url;
+};
+
 export const DestinationCard = ({ destination }) => {
   return (
     <Link
@@ -11,7 +20,7 @@ export const DestinationCard = ({ destination }) => {
       {/* Visual Media Header */}
       <div className="relative h-72 w-full overflow-hidden bg-warm-950">
         <img
-          src={destination.heroImage}
+          src={optimizeImageUrl(destination.heroImage)}
           alt={destination.name}
           loading="lazy"
           onError={(e) => {

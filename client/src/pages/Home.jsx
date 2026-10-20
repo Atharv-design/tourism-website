@@ -207,42 +207,53 @@ export const Home = () => {
   useEffect(() => {
     let isMounted = true;
 
-    // Immediately load the opening frames of all sanctuaries
-    scrollStages.forEach((stage) => {
-      for (let f = 1; f <= 3; f++) {
-        const numStr = String(f).padStart(2, '0');
+  // Helper: buffer frames for a specific destination stage on demand
+  const preloadStageFrames = useCallback((stageIndex) => {
+    const stage = scrollStages[stageIndex];
+    if (!stage) return;
+    for (let f = 1; f <= stage.frameCount; f++) {
+      const numStr = String(f).padStart(2, '0');
+      const key = `${stage.id}_${f - 1}`;
+      if (!imageCacheRef.current.has(key)) {
         const img = new Image();
         img.src = `${stage.frameDir}/frame_${numStr}.jpg`;
-        const key = `${stage.id}_${f - 1}`;
         imageCacheRef.current.set(key, img);
-        if (f === 1 && stage.id === scrollStages[0].id) {
-          img.onload = () => {
-            if (isMounted) setImagesReady(true);
-          };
-        }
       }
-    });
-
-    // In background, progressively buffer remaining 60 frames per destination
-    const bufferRemaining = () => {
-      scrollStages.forEach((stage) => {
-        for (let f = 4; f <= stage.frameCount; f++) {
-          const numStr = String(f).padStart(2, '0');
-          const key = `${stage.id}_${f - 1}`;
-          if (!imageCacheRef.current.has(key)) {
-            const img = new Image();
-            img.src = `${stage.frameDir}/frame_${numStr}.jpg`;
-            imageCacheRef.current.set(key, img);
-          }
-        }
-      });
-    };
-
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(bufferRemaining, { timeout: 1500 });
-    } else {
-      setTimeout(bufferRemaining, 300);
     }
+  }, []);
+
+  // 2. High-Performance Proximity Frame Preloading (Drop from 660 eager frames down to active + next stage)
+  useEffect(() => {
+    let isMounted = true;
+
+    // Opening hero view: preload stage 0 & stage 1 only
+    preloadStageFrames(0);
+    preloadStageFrames(1);
+
+    // Initial check for stage 0 first frame readiness
+    const firstImg = imageCacheRef.current.get(`${scrollStages[0].id}_0`);
+    if (firstImg) {
+      if (firstImg.complete) {
+        setImagesReady(true);
+      } else {
+        firstImg.onload = () => {
+          if (isMounted) setImagesReady(true);
+        };
+      }
+    }
+
+    return () => {
+      isMounted = false;
+    };
+  }, [preloadStageFrames]);
+
+  // Dynamically warm up next stage as user scrolls through the 11 sanctuaries
+  useEffect(() => {
+    preloadStageFrames(activeStageIndex);
+    if (activeStageIndex + 1 < scrollStages.length) {
+      preloadStageFrames(activeStageIndex + 1);
+    }
+  }, [activeStageIndex, preloadStageFrames]);
 
     return () => {
       isMounted = false;

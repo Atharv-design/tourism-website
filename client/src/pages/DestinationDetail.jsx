@@ -6,8 +6,9 @@ import { PackageCard } from '../components/PackageCard';
 import { DetailSkeleton } from '../components/SkeletonLoader';
 import DestinationWeather from '../components/DestinationWeather';
 import DestinationCountryInfo from '../components/DestinationCountryInfo';
-import OpenStreetMapWidget from '../components/OpenStreetMapWidget';
 import { TelemetryHUD } from '../components/TelemetryHUD';
+
+const OpenStreetMapWidget = React.lazy(() => import('../components/OpenStreetMapWidget'));
 import {
   MapPin, Navigation, Info, Utensils, Compass, Mountain,
   Calendar, CheckCircle, ArrowRight, X, ChevronLeft, ChevronRight,
@@ -914,12 +915,19 @@ export const DestinationDetail = () => {
                   100% Free Open Spatial Data • Live destination pins, coordinates, and interactive zoom
                 </p>
               </div>
-              <OpenStreetMapWidget
-                latitude={destination.latitude}
-                longitude={destination.longitude}
-                destinationName={destination.name}
-                locationName={destination.location}
-              />
+              <React.Suspense fallback={
+                <div className="h-96 rounded-3xl bg-warm-900/60 border border-amber-500/20 flex flex-col items-center justify-center gap-3 text-amber-400 font-sans">
+                  <div className="w-8 h-8 rounded-full border-2 border-amber-500/30 border-t-amber-400 animate-spin" />
+                  <span className="text-xs uppercase tracking-[0.2em] text-amber-300 font-semibold">Loading High-Precision Cartography...</span>
+                </div>
+              }>
+                <OpenStreetMapWidget
+                  latitude={destination.latitude}
+                  longitude={destination.longitude}
+                  destinationName={destination.name}
+                  locationName={destination.location}
+                />
+              </React.Suspense>
             </div>
           )}
         </div>

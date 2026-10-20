@@ -2,6 +2,15 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Building, Star, CheckCircle, ArrowRight, BedDouble, ShieldCheck, Sparkles } from 'lucide-react';
 
+const optimizeImageUrl = (url, width = 640) => {
+  if (!url) return url;
+  if (url.includes('images.unsplash.com')) {
+    const base = url.split('?')[0];
+    return `${base}?auto=format&fit=crop&w=${width}&q=75`;
+  }
+  return url;
+};
+
 export const PackageCard = ({ pkg }) => {
   const emiPerMonth = Math.round((pkg.price || 30000) / 6);
   const strikePrice = Math.round((pkg.price || 30000) * 1.25);
@@ -12,7 +21,7 @@ export const PackageCard = ({ pkg }) => {
         {/* Media Header */}
         <div className="relative h-64 w-full overflow-hidden bg-warm-950">
           <img
-            src={pkg.images?.[0] || '/images/hero/hero1.jpg'}
+            src={optimizeImageUrl(pkg.images?.[0] || '/images/hero/hero1.jpg')}
             alt={pkg.packageName}
             loading="lazy"
             onError={(e) => {
