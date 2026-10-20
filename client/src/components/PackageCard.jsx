@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Calendar, Building, Star, CheckCircle, ArrowRight, BedDouble, ShieldCheck, Sparkles } from 'lucide-react';
+import { getDestinationFallback, handleImageError } from '../utils/imageFallback';
 
 const optimizeImageUrl = (url, width = 640) => {
   if (!url) return url;
@@ -22,11 +23,11 @@ export const PackageCard = ({ pkg, searchParamsString = '' }) => {
         {/* Media Header */}
         <div className="relative h-64 w-full overflow-hidden bg-warm-950">
           <img
-            src={optimizeImageUrl(pkg.images?.[0] || '/images/hero/hero1.jpg')}
+            src={optimizeImageUrl(pkg.images?.[0] || getDestinationFallback(pkg.destinationSlug || pkg.destination?.slug || pkg.packageName, 'hero'))}
             alt={pkg.packageName}
             loading="lazy"
             onError={(e) => {
-              e.currentTarget.src = '/images/destinations/maldives/maldives1.jpg';
+              handleImageError(e, getDestinationFallback(pkg.destinationSlug || pkg.destination?.slug || pkg.packageName, 'hero'));
             }}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
           />

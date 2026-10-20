@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
-import { Compass, CalendarCheck, LogOut, Menu, X, Sparkles, User, Search } from 'lucide-react';
+import { Compass, CalendarCheck, LogOut, Menu, X, Sparkles, User, Search, Building2 } from 'lucide-react';
 import { SafarNavbarLogo } from './SafarNavbarLogo';
 
 export const Navbar = () => {
@@ -65,8 +65,26 @@ export const Navbar = () => {
             </div>
           </div>
 
-          {/* Right Action: User Auth or Google Login */}
+            {/* Right Action: User Auth or Google Login */}
           <div className="flex items-center gap-3 font-sans">
+            {/* List Property / Hotel Partner Quick Link */}
+            {user?.role === 'hotel_manager' || user?.role === 'super_admin' ? (
+              <Link
+                to="/partner/dashboard"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-xs tracking-wider uppercase shadow-md hover:brightness-110 transition-all"
+              >
+                <Building2 className="w-3.5 h-3.5" />
+                <span>Partner Desk</span>
+              </Link>
+            ) : (
+              <Link
+                to="/partner-register"
+                className="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-warm-900 hover:bg-warm-850 border border-amber-500/30 text-amber-300 hover:text-white text-xs font-semibold tracking-wider transition-all"
+              >
+                <span>List Property</span>
+              </Link>
+            )}
+
             {isAuthenticated ? (
               <div className="relative">
                 <button
@@ -99,6 +117,26 @@ export const Navbar = () => {
                         <CalendarCheck className="w-4 h-4 text-amber-400" />
                         My Bookings & Invoices
                       </Link>
+
+                      {user?.role === 'hotel_manager' || user?.role === 'super_admin' ? (
+                        <Link
+                          to="/partner/dashboard"
+                          onClick={() => setDropdownOpen(false)}
+                          className="flex items-center gap-2.5 px-4 py-2 text-sm text-amber-300 hover:bg-warm-800 hover:text-amber-200 transition-colors font-semibold"
+                        >
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          Hotel Partner Portal
+                        </Link>
+                      ) : (
+                        <Link
+                          to="/partner-register"
+                          onClick={() => setDropdownOpen(false)}
+                          className="flex items-center gap-2.5 px-4 py-2 text-sm text-stone-300 hover:bg-warm-800 hover:text-amber-300 transition-colors font-medium"
+                        >
+                          <Sparkles className="w-4 h-4 text-amber-400" />
+                          List Your Hotel
+                        </Link>
+                      )}
                     </div>
                     <div className="py-1">
                       <button

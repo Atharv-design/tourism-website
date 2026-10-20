@@ -12,7 +12,10 @@ export const Packages = () => {
   const [searchParams] = useSearchParams();
   const destQueryParam = searchParams.get('dest');
 
-  const { data: pkgData, loading: pkgLoading } = useQuery(GET_PACKAGES);
+  const { data: pkgData, loading: pkgLoading } = useQuery(GET_PACKAGES, {
+    pollInterval: 10000,
+    fetchPolicy: 'cache-and-network',
+  });
   const { data: destData } = useQuery(GET_DESTINATIONS);
 
   const [selectedDestination, setSelectedDestination] = useState(destQueryParam || 'ALL');

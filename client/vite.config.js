@@ -9,7 +9,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/graphql': {
-        target: 'https://safar-world.vercel.app',
+        target: process.env.VITE_BACKEND_URL || 'http://localhost:4000',
         changeOrigin: true,
       },
     },
@@ -20,7 +20,7 @@ export default defineConfig({
     strictPort: true,
     proxy: {
       '/graphql': {
-        target: 'https://safar-world.vercel.app',
+        target: process.env.VITE_BACKEND_URL || 'http://localhost:4000',
         changeOrigin: true,
       },
     },

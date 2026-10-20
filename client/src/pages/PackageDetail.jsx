@@ -1,29 +1,110 @@
 import React, { useState } from 'react';
 import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
-import { useQuery } from '@apollo/client';
-import { GET_PACKAGE } from '../apollo/queries';
+import { useQuery, useMutation } from '@apollo/client';
+import { GET_PACKAGE, GET_MY_BOOKINGS } from '../apollo/queries';
+import { ADD_VERIFIED_REVIEW } from '../apollo/mutations';
 import { useAuth } from '../context/AuthContext';
 import { DetailSkeleton } from '../components/SkeletonLoader';
 import { TelemetryHUD } from '../components/TelemetryHUD';
+import { getVerifiedDestinationAsset } from '../data/verifiedDestinationAssets';
+import { getDestinationFallback, handleImageError } from '../utils/imageFallback';
 import {
   Building, Calendar, Star, CheckCircle, Shield,
   ArrowRight, Users, Sparkles, MapPin, Lock, BedDouble, Crown, Check,
-  Compass, Navigation, ExternalLink, Route, Footprints, Car, Eye
+  Compass, Navigation, ExternalLink, Route, Footprints, Car, Eye,
+  MessageSquare, CheckCircle2, ShieldCheck, AlertCircle, X, Send
 } from 'lucide-react';
 
 export const PackageDetail = () => {
   const { id } = useParams();
   const [searchParams] = useSearchParams();
   const navigate = useNavigate();
-  const { isAuthenticated, openAuthModal } = useAuth();
+  const { isAuthenticated, openAuthModal, user } = useAuth();
 
-  const { data, loading, error } = useQuery(GET_PACKAGE, {
+  const { data, loading, error, refetch: refetchPackage } = useQuery(GET_PACKAGE, {
     variables: { id },
+    pollInterval: 10000,
+    fetchPolicy: 'cache-and-network',
   });
+
+  const { data: myBookingsData } = useQuery(GET_MY_BOOKINGS, {
+    skip: !isAuthenticated,
+  });
+
+  const [addReviewMutation, { loading: submittingReview }] = useMutation(ADD_VERIFIED_REVIEW);
 
   const [selectedRoomIndex, setSelectedRoomIndex] = useState(0);
 
+  // Review submission state
+  const [showReviewModal, setShowReviewModal] = useState(false);
+  const [reviewRating, setReviewRating] = useState(5);
+  const [reviewTitle, setReviewTitle] = useState('');
+  const [reviewComment, setReviewComment] = useState('');
+  const [reviewBookingId, setReviewBookingId] = useState('');
+  const [reviewError, setReviewError] = useState('');
+  const [reviewSuccess, setReviewSuccess] = useState('');
+
   const pkg = data?.package;
+
+  // Anti-fraud validation checks
+  const isHotelManagerOfThis = user?.role === 'hotel_manager' && (user?.managedPackageId === pkg?.id || pkg?.managerEmail === user?.email);
+  const eligibleBookings = myBookingsData?.myBookings?.filter(
+    (b) => b.package?.id === pkg?.id && b.bookingStatus === 'confirmed'
+  ) || [];
+
+  const handleOpenReviewModal = () => {
+    if (!isAuthenticated) {
+      openAuthModal();
+      return;
+    }
+    if (isHotelManagerOfThis) {
+      alert('Anti-Fraud Security Policy: Hotel managers are strictly forbidden from rating or reviewing their own property.');
+      return;
+    }
+    if (eligibleBookings.length === 0) {
+      alert('Verified Guest Review Only: You must have a confirmed reservation for this hotel to submit a verified rating.');
+      return;
+    }
+    setReviewBookingId(eligibleBookings[0].id);
+    setReviewError('');
+    setReviewSuccess('');
+    setShowReviewModal(true);
+  };
+
+  const handleSubmitReview = async (e) => {
+    e.preventDefault();
+    if (!reviewBookingId) {
+      setReviewError('Please select your verified booking stay.');
+      return;
+    }
+    if (!reviewComment.trim()) {
+      setReviewError('Please share your genuine experience.');
+      return;
+    }
+
+    try {
+      setReviewError('');
+      await addReviewMutation({
+        variables: {
+          packageId: pkg.id,
+          bookingId: reviewBookingId,
+          rating: Number(reviewRating),
+          title: reviewTitle.trim() || undefined,
+          comment: reviewComment.trim(),
+        },
+      });
+      setReviewSuccess('Thank you! Your verified guest review has been published.');
+      await refetchPackage();
+      setTimeout(() => {
+        setShowReviewModal(false);
+        setReviewSuccess('');
+        setReviewComment('');
+        setReviewTitle('');
+      }, 2000);
+    } catch (err) {
+      setReviewError(err.message || 'Failed to submit review.');
+    }
+  };
 
   if (loading) {
     return <DetailSkeleton />;
@@ -38,57 +119,52 @@ export const PackageDetail = () => {
     );
   }
 
-  const luxuryBedroomImages = [
-    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', // Deluxe 5-Star Bedroom with Velvet Headboard
-    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', // Signature Panoramic Suite Bedroom
-    'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', // Presidential Royal Suite Master King Bed
-  ];
+  const slug = (pkg.destinationSlug || pkg.destination?.slug || pkg.packageName || '').toLowerCase();
+  const verifiedAsset = getVerifiedDestinationAsset(slug);
 
-  const roomOptions = pkg.roomOptions?.length > 0 ? pkg.roomOptions.map((r, i) => ({
-    ...r,
-    image: r.image || luxuryBedroomImages[i % luxuryBedroomImages.length],
-    description: r.description || (i === 2
-      ? 'Ultra-exclusive private villa with personal plunge pool, dedicated butler, and panoramic view.'
-      : i === 1
-      ? 'Spacious executive sanctuary with cantilevered panoramic balcony and jacuzzi bath.'
-      : 'Elegantly appointed 5-star haven with artisanal linens, rain shower, and courtyard garden.'),
+  // Authenticated luxury room options strictly matching this hotel & destination
+  const roomOptions = pkg.roomOptions?.length > 0 ? pkg.roomOptions.map((r, i) => {
+    const fallbackRoom = verifiedAsset.rooms?.[i % (verifiedAsset.rooms?.length || 1)];
+    return {
+      ...r,
+      image: r.image || fallbackRoom?.image || getDestinationFallback(slug, 'room', i),
+      size: r.size || fallbackRoom?.size || '850 sq.ft',
+      bed: r.bed || fallbackRoom?.bed || 'King Bed',
+      description: r.description || fallbackRoom?.description || `Exquisite luxury accommodation at ${pkg.hotel || verifiedAsset.hotel?.name || 'the resort'}.`,
+      features: r.features?.length > 0 ? r.features : (fallbackRoom?.features || ['Private Balcony', 'High-Speed Wi-Fi', 'Luxury Ensuite Bath']),
+    };
+  }) : (verifiedAsset.rooms && verifiedAsset.rooms.length > 0) ? verifiedAsset.rooms.map((r, i) => ({
+    type: r.type,
+    priceMultiplier: r.priceMultiplier || (i === 0 ? 1.0 : i === 1 ? 1.3 : 1.7),
+    size: r.size,
+    bed: r.bed,
+    image: r.image,
+    description: r.description,
+    features: r.features || ['Private Balcony', 'High-Speed Wi-Fi', 'Luxury Ensuite Bath'],
   })) : [
     {
       type: 'Standard Luxury Room',
       priceMultiplier: 1.0,
       size: '650 sq.ft',
       bed: 'King Bed',
-      image: luxuryBedroomImages[0],
+      image: getDestinationFallback(slug, 'room', 0),
       description: 'Elegantly appointed 5-star haven with artisanal linens, rain shower, and serene courtyard garden view.',
       features: ['Garden/Courtyard View', 'Free High-Speed Wi-Fi', 'Marble Bath & Rain Shower', 'Artisanal Breakfast']
-    },
-    {
-      type: 'Executive Ocean/Valley Suite',
-      priceMultiplier: 1.3,
-      size: '1,200 sq.ft',
-      bed: 'Grand King Bed',
-      image: luxuryBedroomImages[1],
-      description: 'Spacious executive sanctuary with cantilevered panoramic balcony, bespoke bar, and private jacuzzi bath.',
-      features: ['Panoramic Balcony', 'Private Jacuzzi Bath', 'Complimentary Champagne', 'VIP Sunset Lounge Access']
-    },
-    {
-      type: 'Presidential Royal VIP Villa',
-      priceMultiplier: 1.7,
-      size: '2,200 sq.ft',
-      bed: 'Palace Master Canopy Bed',
-      image: luxuryBedroomImages[2],
-      description: 'Ultra-exclusive private sanctuary with personal plunge pool, 24/7 dedicated butler, and vintage champagne.',
-      features: ['Private Plunge Pool', '24/7 Dedicated Butler', 'Rolls-Royce Chauffeur', 'Chef Tasting Dinner']
-    },
+    }
   ];
 
-  const currentRoom = roomOptions[selectedRoomIndex];
-  const calculatedPrice = Math.round(pkg.price * (currentRoom.priceMultiplier || 1.0));
+  const currentRoom = roomOptions[selectedRoomIndex] || roomOptions[0];
+  const calculatedPrice = Math.round(pkg.price * (currentRoom?.priceMultiplier || 1.0));
 
-  // Curated proximity & attractions organizer (sorted closest to furthest)
+  // Curated proximity & attractions organizer (strictly verified for this destination & hotel)
   const getNearbyAttractionsFromHotel = (currentPkg) => {
     const hotel = currentPkg?.hotel || 'Resort';
     const slug = (currentPkg?.destinationSlug || currentPkg?.destination?.slug || '').toLowerCase();
+    const asset = getVerifiedDestinationAsset(slug);
+
+    if (asset?.attractions && asset.attractions.length > 0) {
+      return asset.attractions;
+    }
 
     const cityDossiers = {
       paris: [
@@ -510,7 +586,7 @@ export const PackageDetail = () => {
         transitMode: isWalking ? 'walk' : 'drive',
         direction: directionsList[index % directionsList.length],
         description: `Explore iconic architecture and scenic vistas at ${placeName}. Enjoy guided cultural walks, capture panoramic photographs, and savor authentic regional specialties nearby.`,
-        image: sampleImages[index % sampleImages.length]
+        image: getDestinationFallback(slug, 'attraction', index)
       };
     });
   };
@@ -561,8 +637,11 @@ export const PackageDetail = () => {
         {/* Main Cover Image */}
           <div className="relative h-96 sm:h-[450px] rounded-3xl overflow-hidden bg-warm-900 border border-amber-500/25 shadow-2xl">
             <img
-              src={pkg.images?.[0] || '/images/hero/hero1.jpg'}
+              src={pkg.images?.[0] || verifiedAsset.heroImage || getDestinationFallback(slug, 'hero')}
               alt={pkg.packageName}
+              onError={(e) => {
+                handleImageError(e, verifiedAsset.heroImage || getDestinationFallback(slug, 'hero'));
+              }}
               className="w-full h-full object-cover"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-warm-950/95 via-warm-950/40 to-transparent"></div>
@@ -650,6 +729,9 @@ export const PackageDetail = () => {
                         <img
                           src={room.image}
                           alt={room.type}
+                          onError={(e) => {
+                            handleImageError(e, getDestinationFallback(slug, 'room', idx));
+                          }}
                           className="w-full h-full object-cover transition-transform duration-700 hover:scale-105"
                         />
                         <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
@@ -753,6 +835,9 @@ export const PackageDetail = () => {
                       <img
                         src={spot.image}
                         alt={spot.name}
+                        onError={(e) => {
+                          handleImageError(e, getDestinationFallback(slug, 'attraction', index));
+                        }}
                         className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-warm-950/90 via-transparent to-transparent" />
@@ -833,6 +918,107 @@ export const PackageDetail = () => {
             </div>
           </div>
 
+          {/* VERIFIED GUEST REVIEWS & HOTEL MANAGEMENT DIALOGUE */}
+          <div className="p-8 rounded-3xl bg-gradient-to-b from-warm-900/90 to-warm-950/95 border border-amber-500/25 shadow-xl backdrop-blur-xl">
+            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6 pb-6 border-b border-amber-500/15">
+              <div>
+                <div className="flex items-center gap-2 text-amber-400 text-xs font-semibold uppercase tracking-widest font-sans mb-1">
+                  <Star className="w-4 h-4 fill-amber-400 text-amber-400" />
+                  <span>Verified Guest Reviews</span>
+                </div>
+                <h3 className="text-2xl font-bold text-stone-100">
+                  Guest Stays at {pkg.hotel}
+                </h3>
+                <p className="text-xs text-stone-400 mt-1 font-sans">
+                  Average Rating: <b className="text-amber-300 font-mono text-sm">{pkg.rating ? pkg.rating.toFixed(1) : '5.0'} / 5.0</b> • {pkg.reviews?.length || 0} Verified Guest Experiences
+                </p>
+              </div>
+
+              <div>
+                <button
+                  type="button"
+                  onClick={handleOpenReviewModal}
+                  className="px-5 py-2.5 rounded-full bg-warm-900 hover:bg-amber-500/20 text-amber-300 hover:text-white border border-amber-500/30 hover:border-amber-400 text-xs font-bold transition-all shadow-sm flex items-center gap-2 cursor-pointer font-sans"
+                >
+                  <MessageSquare className="w-3.5 h-3.5" />
+                  <span>Write a Verified Review</span>
+                </button>
+              </div>
+            </div>
+
+            {/* List of Reviews */}
+            {(!pkg.reviews || pkg.reviews.length === 0) ? (
+              <div className="p-8 text-center rounded-2xl bg-warm-950/60 border border-amber-500/15 font-sans">
+                <Star className="w-8 h-8 text-stone-600 mx-auto mb-2" />
+                <p className="text-xs text-stone-400">
+                  Be the first verified guest to review your stay at {pkg.hotel}.
+                </p>
+              </div>
+            ) : (
+              <div className="space-y-4 font-sans">
+                {pkg.reviews.map((rev) => (
+                  <div
+                    key={rev.id}
+                    className="p-5 rounded-2xl bg-warm-950/80 border border-amber-500/20 space-y-2.5"
+                  >
+                    <div className="flex items-center justify-between">
+                      <div className="flex items-center gap-2.5">
+                        <div className="w-8 h-8 rounded-full bg-gradient-to-tr from-amber-500 to-amber-700 text-stone-950 font-bold text-xs flex items-center justify-center font-serif">
+                          {rev.user?.name?.charAt(0) || 'G'}
+                        </div>
+                        <div>
+                          <div className="flex items-center gap-2">
+                            <span className="font-bold text-stone-100 text-sm font-serif">
+                              {rev.user?.name || 'Verified Traveler'}
+                            </span>
+                            {rev.isVerifiedStay && (
+                              <span className="px-2 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[10px] font-bold flex items-center gap-1">
+                                <ShieldCheck className="w-3 h-3" />
+                                Verified Stay
+                              </span>
+                            )}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center text-amber-400">
+                        {[...Array(5)].map((_, idx) => (
+                          <Star
+                            key={idx}
+                            className={`w-3.5 h-3.5 ${
+                              idx < rev.rating ? 'fill-amber-400' : 'text-stone-700'
+                            }`}
+                          />
+                        ))}
+                      </div>
+                    </div>
+
+                    {rev.reviewTitle && (
+                      <h4 className="font-bold text-stone-200 text-sm font-serif">
+                        "{rev.reviewTitle}"
+                      </h4>
+                    )}
+
+                    <p className="text-xs text-stone-300 font-light leading-relaxed font-serif">
+                      "{rev.comment}"
+                    </p>
+
+                    {/* Official Hotel Reply */}
+                    {rev.hotelReply?.comment && (
+                      <div className="mt-2 p-3 rounded-xl bg-warm-900/90 border border-amber-500/20 text-xs text-stone-300">
+                        <div className="flex items-center gap-1.5 font-bold text-amber-400 text-[11px] mb-1">
+                          <Building className="w-3.5 h-3.5" />
+                          <span>Official Reply from {pkg.hotel} Management:</span>
+                        </div>
+                        <p className="italic font-serif">"{rev.hotelReply.comment}"</p>
+                      </div>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
+
           {/* GRAND ANCHORED RESERVATION SUITE */}
           <div className="p-8 sm:p-10 rounded-3xl bg-gradient-to-b from-warm-900/95 to-warm-950/98 border border-amber-500/30 shadow-[0_20px_50px_rgba(0,0,0,0.8)] backdrop-blur-2xl">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
@@ -899,8 +1085,9 @@ export const PackageDetail = () => {
                   )}
                 </button>
 
-                <p className="text-[11px] text-stone-400 flex items-center gap-1 font-medium font-sans lg:justify-end">
-                  🔒 Instant confirmation with digital tax invoice
+                <p className="text-[11px] text-stone-400 flex items-center gap-1.5 font-medium font-sans lg:justify-end">
+                  <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 flex-shrink-0" />
+                  <span>Instant confirmation with digital tax invoice</span>
                 </p>
               </div>
             </div>
@@ -943,6 +1130,142 @@ export const PackageDetail = () => {
             </button>
           </div>
         </div>
+
+        {/* VERIFIED GUEST REVIEW SUBMISSION MODAL */}
+        {showReviewModal && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-stone-950/85 backdrop-blur-md animate-in fade-in">
+            <div className="relative w-full max-w-lg bg-warm-950 border border-amber-500/30 rounded-3xl p-6 sm:p-8 shadow-2xl font-serif text-stone-100">
+              <button
+                type="button"
+                onClick={() => setShowReviewModal(false)}
+                className="absolute top-4 right-4 p-2 rounded-full text-stone-400 hover:text-stone-100 hover:bg-warm-900 cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+
+              <div className="flex items-center gap-2 mb-2 font-sans">
+                <span className="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold">
+                  ✓ Verified Stay Required
+                </span>
+              </div>
+
+              <h3 className="text-xl font-bold mb-1">Review Your Stay at {pkg.hotel}</h3>
+              <p className="text-xs text-stone-400 mb-4 font-sans">
+                Share your genuine feedback with future luxury travelers. Anti-fraud security verifies your completed booking reference.
+              </p>
+
+              {reviewSuccess ? (
+                <div className="p-4 rounded-2xl bg-emerald-950/60 border border-emerald-500/40 text-emerald-300 text-xs font-sans flex items-center gap-2">
+                  <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+                  <span>{reviewSuccess}</span>
+                </div>
+              ) : (
+                <form onSubmit={handleSubmitReview} className="space-y-4 font-sans">
+                  {reviewError && (
+                    <div className="p-3 rounded-xl bg-rose-950/50 border border-rose-500/40 text-rose-300 text-xs flex items-center gap-2">
+                      <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+                      <span>{reviewError}</span>
+                    </div>
+                  )}
+
+                  {/* Booking Stay Selection */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-300 uppercase tracking-wider mb-1.5">
+                      Select Your Confirmed Reservation Stay *
+                    </label>
+                    <select
+                      value={reviewBookingId}
+                      onChange={(e) => setReviewBookingId(e.target.value)}
+                      className="w-full px-3 py-2.5 rounded-xl bg-warm-900 border border-amber-500/30 text-stone-100 text-xs focus:outline-none focus:border-amber-400"
+                      required
+                    >
+                      {eligibleBookings.map((b) => (
+                        <option key={b.id} value={b.id}>
+                          {b.bookingReference || b.id} — Checked In: {b.checkIn} ({b.roomType || 'Suite'})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  {/* Rating Stars */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-300 uppercase tracking-wider mb-1.5">
+                      Rating (1 to 5 Stars) *
+                    </label>
+                    <div className="flex items-center gap-2">
+                      {[1, 2, 3, 4, 5].map((star) => (
+                        <button
+                          key={star}
+                          type="button"
+                          onClick={() => setReviewRating(star)}
+                          className="p-1 cursor-pointer focus:outline-none"
+                        >
+                          <Star
+                            className={`w-6 h-6 transition-all ${
+                              star <= reviewRating
+                                ? 'fill-amber-400 text-amber-400 scale-110'
+                                : 'text-stone-700 hover:text-stone-500'
+                            }`}
+                          />
+                        </button>
+                      ))}
+                      <span className="text-xs font-bold text-amber-300 ml-2 font-serif">
+                        {reviewRating} Stars
+                      </span>
+                    </div>
+                  </div>
+
+                  {/* Review Title */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-300 uppercase tracking-wider mb-1.5">
+                      Review Headline (Optional)
+                    </label>
+                    <input
+                      type="text"
+                      value={reviewTitle}
+                      onChange={(e) => setReviewTitle(e.target.value)}
+                      placeholder="e.g. Unparalleled Maldives sunset villa experience"
+                      className="w-full px-3 py-2.5 rounded-xl bg-warm-900 border border-amber-500/30 text-stone-100 text-xs focus:outline-none focus:border-amber-400"
+                    />
+                  </div>
+
+                  {/* Detailed Comment */}
+                  <div>
+                    <label className="block text-xs font-bold text-stone-300 uppercase tracking-wider mb-1.5">
+                      Detailed Review *
+                    </label>
+                    <textarea
+                      rows={4}
+                      value={reviewComment}
+                      onChange={(e) => setReviewComment(e.target.value)}
+                      placeholder="Describe the hospitality, culinary excellence, room acoustics, view, or butler attention..."
+                      className="w-full px-3 py-2.5 rounded-xl bg-warm-900 border border-amber-500/30 text-stone-100 text-xs focus:outline-none focus:border-amber-400 resize-none"
+                      required
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={submittingReview}
+                    className="w-full py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-stone-950 font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-amber-500/20 cursor-pointer disabled:opacity-50"
+                  >
+                    {submittingReview ? (
+                      <>
+                        <div className="w-4 h-4 border-2 border-stone-950 border-t-transparent rounded-full animate-spin" />
+                        <span>Submitting Verified Review...</span>
+                      </>
+                    ) : (
+                      <>
+                        <Send className="w-3.5 h-3.5" />
+                        <span>Publish Verified Review</span>
+                      </>
+                    )}
+                  </button>
+                </form>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     );
   };

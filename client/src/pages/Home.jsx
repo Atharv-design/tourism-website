@@ -8,6 +8,7 @@ import {
   Globe, Sparkles, ShieldCheck, ArrowUp, Search, X, CheckCircle, BedDouble, Hotel, Palmtree,
   Award, Lock, Crown, Clock, ArrowUpRight
 } from 'lucide-react';
+import { getDestinationFallback, handleImageError } from '../utils/imageFallback';
 
 const scrollStages = [
   {
@@ -762,6 +763,9 @@ export const Home = () => {
                   <img
                     src={item.image}
                     alt={item.title}
+                    onError={(e) => {
+                      handleImageError(e, getDestinationFallback(item.slug, 'hero'));
+                    }}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out"
                     loading="lazy"
                   />

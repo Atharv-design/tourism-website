@@ -87,14 +87,15 @@ export const MyBookings = () => {
           </div>
           {cancellationNotice.whatsappUrl && (
             <a
-              href={cancellationNotice.whatsappUrl}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={cancellationNotice.whatsappUrl.replace('https://api.whatsapp.com/send?', 'whatsapp://send?')}
+              onClick={(e) => {
+                e.preventDefault();
+                window.location.href = cancellationNotice.whatsappUrl.replace('https://api.whatsapp.com/send?', 'whatsapp://send?');
+              }}
               className="px-4 py-2 rounded-full bg-[#25D366] hover:bg-[#20ba59] text-stone-950 text-xs font-bold inline-flex items-center gap-1.5 shadow-md transition-all cursor-pointer self-start sm:self-center"
             >
               <MessageSquare className="w-3.5 h-3.5 text-stone-950" />
-              <span>Open Cancellation in WhatsApp</span>
-              <ExternalLink className="w-3 h-3 opacity-80" />
+              <span>Open in WhatsApp App</span>
             </a>
           )}
         </div>
@@ -194,18 +195,19 @@ export const MyBookings = () => {
                     </span>
                   </div>
 
-                  {/* WhatsApp Quick Dispatch Button */}
+                  {/* WhatsApp Direct App Launch Button */}
                   {b.whatsappUrl && (
                     <a
-                      href={b.whatsappUrl}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      title="Open WhatsApp dossier"
+                      href={b.whatsappUrl.replace('https://api.whatsapp.com/send?', 'whatsapp://send?')}
+                      onClick={(e) => {
+                        e.preventDefault();
+                        window.location.href = b.whatsappUrl.replace('https://api.whatsapp.com/send?', 'whatsapp://send?');
+                      }}
+                      title="Launch WhatsApp Application"
                       className="px-3.5 py-2 rounded-xl bg-emerald-950/60 hover:bg-[#25D366] text-emerald-300 hover:text-stone-950 border border-emerald-500/40 text-xs font-semibold inline-flex items-center gap-1.5 transition-all cursor-pointer shadow-sm"
                     >
                       <MessageSquare className="w-3.5 h-3.5" />
-                      <span>WhatsApp</span>
-                      <ExternalLink className="w-3 h-3 opacity-60" />
+                      <span>WhatsApp App</span>
                     </a>
                   )}
 

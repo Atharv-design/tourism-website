@@ -11,7 +11,8 @@ import {
   Wind, 
   Compass, 
   Calendar, 
-  RefreshCw 
+  RefreshCw,
+  Droplets
 } from 'lucide-react';
 import { fetchDestinationWeather } from '../services/openMeteo';
 
@@ -177,8 +178,9 @@ export default function DestinationWeather({ latitude, longitude, destinationNam
                     <span className="text-stone-400 ml-1">/ {day.minTemp}°</span>
                   </div>
                   {day.precipitation > 0 && (
-                    <span className="text-[10px] text-sky-400 font-medium mt-1">
-                      💧 {day.precipitation}%
+                    <span className="text-[10px] text-sky-400 font-medium mt-1 inline-flex items-center gap-0.5">
+                      <Droplets className="w-2.5 h-2.5" />
+                      <span>{day.precipitation}%</span>
                     </span>
                   )}
                 </div>

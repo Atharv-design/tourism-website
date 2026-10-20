@@ -39,6 +39,81 @@ const packageSchema = new mongoose.Schema({
     type: String,
     required: true,
   },
+  managerName: {
+    type: String,
+    default: '',
+  },
+  managerEmail: {
+    type: String,
+    default: '',
+  },
+  managerPhone: {
+    type: String,
+    default: '', // WhatsApp phone number for instant booking alerts
+  },
+  partnerStatus: {
+    type: String,
+    enum: ['pending', 'approved', 'rejected', 'delisted'],
+    default: 'approved',
+  },
+  verificationDetails: {
+    businessLicense: { type: String, default: '' },
+    managerIdType: { type: String, default: 'Govt ID / Passport' },
+    managerIdNumber: { type: String, default: '' },
+    propertyWebsite: { type: String, default: '' },
+    submittedAt: { type: Date, default: Date.now },
+    verifiedAt: { type: Date },
+    verifiedBy: { type: String },
+    rejectionReason: { type: String },
+  },
+  paymentConfig: {
+    paymentType: {
+      type: String,
+      enum: ['upi', 'bank_transfer', 'both'],
+      default: 'both',
+    },
+    hotelUpiId: {
+      type: String,
+      default: '9372392924@fam',
+    },
+    hotelAccountName: {
+      type: String,
+      default: 'SAFAR Luxury Escapes',
+    },
+    bankName: {
+      type: String,
+      default: 'HDFC Bank',
+    },
+    accountNumber: {
+      type: String,
+      default: '',
+    },
+    ifscCode: {
+      type: String,
+      default: '',
+    },
+    bankBranch: {
+      type: String,
+      default: '',
+    },
+    accountType: {
+      type: String,
+      enum: ['Current Account', 'Savings Account', 'Escrow Account'],
+      default: 'Current Account',
+    },
+    qrImageUrl: {
+      type: String,
+      default: '',
+    },
+    hotelCustomQrImage: {
+      type: String,
+      default: '',
+    },
+    isBankVerified: {
+      type: Boolean,
+      default: true,
+    },
+  },
   images: [{
     type: String,
   }],
@@ -49,10 +124,12 @@ const packageSchema = new mongoose.Schema({
     type: { type: String },
     priceMultiplier: { type: Number, default: 1 },
     features: [{ type: String }],
+    availableCount: { type: Number, default: 5 },
+    isSoldOut: { type: Boolean, default: false },
   }],
   rating: {
     type: Number,
-    default: 4.8,
+    default: 0,
   },
 }, {
   timestamps: true,

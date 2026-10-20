@@ -1,6 +1,7 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, ArrowRight, Star, Compass, Sparkles } from 'lucide-react';
+import { getDestinationFallback, handleImageError } from '../utils/imageFallback';
 
 const optimizeImageUrl = (url, width = 640) => {
   if (!url) return url;
@@ -20,11 +21,11 @@ export const DestinationCard = ({ destination }) => {
       {/* Visual Media Header */}
       <div className="relative h-72 w-full overflow-hidden bg-warm-950">
         <img
-          src={optimizeImageUrl(destination.heroImage)}
+          src={optimizeImageUrl(destination.heroImage || getDestinationFallback(destination.slug || destination.name, 'hero'))}
           alt={destination.name}
           loading="lazy"
           onError={(e) => {
-            e.currentTarget.src = '/images/destinations/maldives/maldives1.jpg';
+            handleImageError(e, getDestinationFallback(destination.slug || destination.name, 'hero'));
           }}
           className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-108"
         />

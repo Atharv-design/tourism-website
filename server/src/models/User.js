@@ -45,8 +45,13 @@ const userSchema = new mongoose.Schema({
   },
   role: {
     type: String,
-    enum: ['user', 'admin'],
+    enum: ['user', 'admin', 'hotel_manager', 'super_admin'],
     default: 'user',
+  },
+  managedPackageId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Package',
+    default: null,
   },
 }, {
   timestamps: true,

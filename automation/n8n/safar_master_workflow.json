@@ -1,0 +1,159 @@
+{
+  "name": "SAFAR Luxury 24-7 Cloud Automation Master",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "safar-events",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "1",
+      "name": "SAFAR Webhook Receiver",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 1,
+      "position": [240, 300],
+      "webhookId": "safar-events"
+    },
+    {
+      "parameters": {
+        "dataType": "string",
+        "value1": "={{ $json.body.event }}",
+        "rules": {
+          "rules": [
+            {
+              "value2": "booking.created",
+              "outputKey": "booking_created"
+            },
+            {
+              "value2": "booking.cancelled",
+              "outputKey": "booking_cancelled"
+            },
+            {
+              "value2": "partner.registered",
+              "outputKey": "partner_registered"
+            },
+            {
+              "value2": "review.created",
+              "outputKey": "review_created"
+            }
+          ]
+        }
+      },
+      "id": "2",
+      "name": "Route Event Type",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 2,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "=@atharv_luxury_desk",
+        "text": "=👑 *SAFAR NEW RESERVATION ALERT* 👑\n\n🏨 *Hotel:* {{ $json.body.data.package.hotel }}\n👤 *Guest:* {{ $json.body.data.booking.guestName }} (+{{ $json.body.data.booking.guestPhone }})\n🛏️ *Suite:* {{ $json.body.data.booking.roomType }}\n📅 *Dates:* {{ $json.body.data.booking.checkIn }} to {{ $json.body.data.booking.checkOut }}\n💰 *Amount:* ₹{{ $json.body.data.booking.totalPrice }}\n💳 *UTR Ref:* {{ $json.body.data.booking.transactionId }}\n📋 *Ref:* {{ $json.body.data.booking.bookingReference }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "3",
+      "name": "Telegram Alert to Atharv",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [780, 180]
+    },
+    {
+      "parameters": {
+        "url": "https://api.whatsapp.com/send",
+        "method": "POST",
+        "sendBody": true,
+        "bodyParameters": {
+          "parameters": [
+            {
+              "name": "phone",
+              "value": "={{ $json.body.data.package.managerPhone || '919372392924' }}"
+            },
+            {
+              "name": "message",
+              "value": "=🔔 *NEW SAFAR VIP RESERVATION — DIRECT HOTEL ALERT* 🔔\n\nDear {{ $json.body.data.package.hotel }} Reservations Team,\nA new luxury booking has been completed for your property.\n\n• Ref: {{ $json.body.data.booking.bookingReference }}\n• Guest: {{ $json.body.data.booking.guestName }}\n• Suite: {{ $json.body.data.booking.roomType }}\n• Amount: ₹{{ $json.body.data.booking.totalPrice }}\n• Payment UTR: {{ $json.body.data.booking.transactionId }}\n\nOpen Partner Portal: https://safar-world.vercel.app/partner/dashboard"
+            }
+          ]
+        }
+      },
+      "id": "4",
+      "name": "WhatsApp Alert to Hotel Manager",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 3,
+      "position": [780, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "=@atharv_luxury_desk",
+        "text": "=⚠️ *SAFAR RESERVATION CANCELLED* ⚠️\n\n🏨 *Hotel:* {{ $json.body.data.package.hotel }}\n👤 *Guest:* {{ $json.body.data.booking.guestName }}\n📋 *Ref:* {{ $json.body.data.booking.bookingReference }}\nRoom released back to inventory.",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "5",
+      "name": "Telegram Cancellation Notice",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [780, 420]
+    },
+    {
+      "parameters": {
+        "chatId": "=@atharv_luxury_desk",
+        "text": "=🏨 *NEW LUXURY HOTEL PARTNER REGISTERED* 🏨\n\n🏨 *Hotel Name:* {{ $json.body.data.hotelName }}\n📍 *Destination:* {{ $json.body.data.destination }}\n👤 *Manager:* {{ $json.body.data.managerName }}\n📱 *WhatsApp:* {{ $json.body.data.managerPhone }}\n💳 *Hotel UPI:* {{ $json.body.data.hotelUpiId }}\n\nReview in Admin: https://safar-world.vercel.app/admin",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "6",
+      "name": "New Hotel Partner Alert",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1,
+      "position": [780, 540]
+    }
+  ],
+  "connections": {
+    "SAFAR Webhook Receiver": {
+      "main": [
+        [
+          {
+            "node": "Route Event Type",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Route Event Type": {
+      "main": [
+        [
+          {
+            "node": "Telegram Alert to Atharv",
+            "type": "main",
+            "index": 0
+          },
+          {
+            "node": "WhatsApp Alert to Hotel Manager",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Telegram Cancellation Notice",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "New Hotel Partner Alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  }
+}

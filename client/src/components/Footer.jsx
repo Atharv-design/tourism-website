@@ -82,6 +82,12 @@ export const Footer = () => {
                 <Link to="/my-bookings" className="hover:text-amber-300 transition-colors">My VIP Reservations</Link>
               </li>
               <li>
+                <Link to="/partner-register" className="hover:text-amber-300 transition-colors text-amber-400 font-medium">List Your Luxury Hotel</Link>
+              </li>
+              <li>
+                <Link to="/partner/login" className="hover:text-amber-300 transition-colors">Hotel Partner Portal</Link>
+              </li>
+              <li>
                 <a href="#about-architect" className="hover:text-amber-300 transition-colors">Architect Manifesto</a>
               </li>
             </ul>

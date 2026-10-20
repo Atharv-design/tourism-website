@@ -34,6 +34,7 @@ export const BookNow = () => {
 
   const { data, loading: pkgLoading } = useQuery(GET_PACKAGE, {
     variables: { id: packageId },
+    fetchPolicy: 'network-only',
   });
 
   const [createBooking, { loading: bookingLoading }] = useMutation(CREATE_BOOKING_MUTATION);
@@ -768,6 +769,7 @@ export const BookNow = () => {
         totalPrice={totalPrice}
         packageName={pkg?.packageName || 'VIP Luxury Escapes Package'}
         guestName={`${formData.title} ${formData.guestName}`}
+        hotelPaymentConfig={pkg?.paymentConfig}
         onPaymentSuccess={(paymentDetails) => {
           setShowFamPayModal(false);
           handleBookingSubmit(paymentDetails);

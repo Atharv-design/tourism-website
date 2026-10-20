@@ -139,6 +139,19 @@ export const GET_PACKAGE = gql`
         priceMultiplier
         features
       }
+      paymentConfig {
+        paymentType
+        hotelUpiId
+        hotelAccountName
+        bankName
+        bankBranch
+        accountNumber
+        accountType
+        ifscCode
+        qrImageUrl
+        hotelCustomQrImage
+        isBankVerified
+      }
       destination {
         id
         name
@@ -146,6 +159,174 @@ export const GET_PACKAGE = gql`
         location
         places
         heroImage
+        reviews {
+          id
+          rating
+          comment
+          createdAt
+          user {
+            name
+            avatar
+          }
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PARTNER_PACKAGE = gql`
+  query GetPartnerPackage($id: ID!) {
+    package(id: $id) {
+      id
+      destinationId
+      destinationSlug
+      packageName
+      title
+      description
+      price
+      days
+      nights
+      hotel
+      images
+      inclusions
+      rating
+      partnerStatus
+      managerName
+      managerEmail
+      managerPhone
+      paymentConfig {
+        paymentType
+        hotelUpiId
+        hotelAccountName
+        bankName
+        bankBranch
+        accountNumber
+        accountType
+        ifscCode
+        qrImageUrl
+        hotelCustomQrImage
+        isBankVerified
+      }
+      verificationDetails {
+        businessLicense
+        managerIdType
+        managerIdNumber
+        propertyWebsite
+        submittedAt
+        verifiedAt
+        verifiedBy
+        rejectionReason
+      }
+      roomOptions {
+        type
+        priceMultiplier
+        features
+        availableCount
+        isSoldOut
+      }
+    }
+  }
+`;
+
+export const GET_PACKAGE_REVIEWS = gql`
+  query GetPackageReviews($packageId: ID!) {
+    packageReviews(packageId: $packageId) {
+      id
+      rating
+      reviewTitle
+      comment
+      isVerifiedStay
+      createdAt
+      user {
+        name
+        avatar
+      }
+      hotelReply {
+        comment
+        repliedAt
+      }
+    }
+  }
+`;
+
+export const GET_PARTNER_BOOKINGS = gql`
+  query GetPartnerBookings($status: String) {
+    getPartnerBookings(status: $status) {
+      id
+      bookingReference
+      guestName
+      guestEmail
+      guestPhone
+      checkIn
+      checkOut
+      guests
+      rooms
+      roomType
+      specialRequests
+      totalPrice
+      paymentMethod
+      paymentStatus
+      bookingStatus
+      transactionId
+      whatsappUrl
+      createdAt
+      package {
+        id
+        packageName
+        hotel
+        managerPhone
+        paymentConfig {
+          hotelUpiId
+          hotelAccountName
+          bankName
+          bankBranch
+          accountNumber
+          accountType
+          ifscCode
+          hotelCustomQrImage
+          isBankVerified
+        }
+        roomOptions {
+          type
+          priceMultiplier
+          features
+          availableCount
+          isSoldOut
+        }
+      }
+    }
+  }
+`;
+
+export const GET_PENDING_PARTNERS = gql`
+  query GetPendingPartners {
+    getPendingPartners {
+      id
+      packageName
+      hotel
+      managerName
+      managerEmail
+      managerPhone
+      destinationSlug
+      price
+      partnerStatus
+      verificationDetails {
+        businessLicense
+        managerIdType
+        managerIdNumber
+        propertyWebsite
+        submittedAt
+      }
+      paymentConfig {
+        hotelUpiId
+        hotelAccountName
+        bankName
+        bankBranch
+        accountNumber
+        accountType
+        ifscCode
+        hotelCustomQrImage
+        isBankVerified
       }
     }
   }
@@ -226,6 +407,116 @@ export const GET_MY_WISHLIST = gql`
       slug
       heroImage
       location
+    }
+  }
+`;
+
+export const GET_PLATFORM_STATS = gql`
+  query GetPlatformStats($destinationSlug: String) {
+    getPlatformStats(destinationSlug: $destinationSlug) {
+      liveActiveUsers
+      totalUsers
+      totalHotels
+      approvedHotels
+      pendingHotels
+      delistedHotels
+      totalRooms
+      totalBookings
+      totalRevenue
+      destinations {
+        slug
+        name
+        totalHotels
+        liveHotels
+        pendingHotels
+        delistedHotels
+        totalRooms
+        totalBookings
+        revenue
+      }
+    }
+  }
+`;
+
+export const GET_ALL_PLATFORM_HOTELS = gql`
+  query GetAllPlatformHotels($status: String, $search: String, $destinationSlug: String) {
+    getAllPlatformHotels(status: $status, search: $search, destinationSlug: $destinationSlug) {
+      id
+      destinationSlug
+      hotel
+      packageName
+      price
+      rating
+      partnerStatus
+      managerName
+      managerEmail
+      managerPhone
+      verificationDetails {
+        businessLicense
+        managerIdType
+        managerIdNumber
+        propertyWebsite
+        submittedAt
+        verifiedAt
+        verifiedBy
+        rejectionReason
+      }
+      paymentConfig {
+        hotelUpiId
+        hotelAccountName
+        bankName
+        accountNumber
+        accountType
+        ifscCode
+        hotelCustomQrImage
+        isBankVerified
+      }
+      roomOptions {
+        type
+        priceMultiplier
+        availableCount
+        isSoldOut
+      }
+    }
+  }
+`;
+
+export const GET_ALL_PLATFORM_USERS = gql`
+  query GetAllPlatformUsers($role: String, $search: String) {
+    getAllPlatformUsers(role: $role, search: $search) {
+      id
+      name
+      email
+      phone
+      role
+      isVerified
+      managedPackageId
+      createdAt
+    }
+  }
+`;
+
+export const GET_ALL_PLATFORM_BOOKINGS = gql`
+  query GetAllPlatformBookings($limit: Int) {
+    getAllPlatformBookings(limit: $limit) {
+      id
+      bookingReference
+      guestName
+      guestEmail
+      guestPhone
+      checkIn
+      checkOut
+      roomType
+      totalPrice
+      paymentMethod
+      bookingStatus
+      transactionId
+      createdAt
+      package {
+        id
+        hotel
+        packageName
+      }
     }
   }
 `;

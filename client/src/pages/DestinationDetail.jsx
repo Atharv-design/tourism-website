@@ -9,6 +9,8 @@ import DestinationCountryInfo from '../components/DestinationCountryInfo';
 import { TelemetryHUD } from '../components/TelemetryHUD';
 
 const OpenStreetMapWidget = React.lazy(() => import('../components/OpenStreetMapWidget'));
+import { getVerifiedDestinationAsset } from '../data/verifiedDestinationAssets';
+import { getDestinationFallback, handleImageError } from '../utils/imageFallback';
 import {
   MapPin, Navigation, Info, Utensils, Compass, Mountain,
   Calendar, CheckCircle, ArrowRight, X, ChevronLeft, ChevronRight,
@@ -32,6 +34,8 @@ export const DestinationDetail = () => {
 
   const { data, loading, error } = useQuery(GET_DESTINATION, {
     variables: { slug },
+    pollInterval: 10000,
+    fetchPolicy: 'cache-and-network',
   });
 
   const destination = data?.destination;
@@ -49,9 +53,14 @@ export const DestinationDetail = () => {
     );
   }
 
-  const galleryImages = destination.gallery?.length > 0
+  const verifiedAsset = getVerifiedDestinationAsset(destination.slug || destination.name);
+
+  // Strictly authentic gallery images for this destination
+  const galleryImages = (destination.gallery && destination.gallery.length >= 4)
     ? destination.gallery
-    : [destination.heroImage];
+    : (verifiedAsset.gallery && verifiedAsset.gallery.length > 0)
+      ? verifiedAsset.gallery
+      : [destination.heroImage || verifiedAsset.heroImage];
 
   // Budget Calculation Formula
   const tierMultiplier = calcTier === 'Palace' ? 12000 : calcTier === '5-Star' ? 7500 : 4500;
@@ -66,108 +75,37 @@ export const DestinationDetail = () => {
     { day: 'Day 05', title: 'Spa Rejuvenation & Luxury Departure', desc: 'Morning herbal massage or pool leisure followed by private airport transfer with VIP lounge passes.' },
   ];
 
-  // Verified 5-Star Luxury Suite & Hotel Bedroom Interior Images (Strictly Hotel Room Interiors)
-  const luxuryHotelRoomImages = [
-    'https://images.unsplash.com/photo-1590490360182-c33d57733427?auto=format&fit=crop&w=1200&q=80', // Presidential Suite Master King Bed & Ambient Lighting
-    'https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?auto=format&fit=crop&w=1200&q=80', // Signature Panoramic Suite Bedroom
-    'https://images.unsplash.com/photo-1618773928121-c32242e63f39?auto=format&fit=crop&w=1200&q=80', // Deluxe 5-Star Bedroom with Velvet Headboard & Lounge
-    'https://images.unsplash.com/photo-1631049307264-da0ec9d70304?auto=format&fit=crop&w=1200&q=80', // Penthouse Executive Bedroom Suite
-    'https://images.unsplash.com/photo-1566665797739-1674de7a421a?auto=format&fit=crop&w=1200&q=80', // Resort Overwater Luxury Bedchamber with Terrace Glass
-    'https://images.unsplash.com/photo-1591088398332-8a7791972843?auto=format&fit=crop&w=1200&q=80', // Timber Alpine Chalet Luxury Bedroom
-  ];
-
-  const luxuryRoomTypes = [
-    {
-      id: 'presidential',
-      name: 'Presidential Royal Master Suite',
-      category: 'Ultra VIP Suite',
-      pricePerNight: '₹65,000',
-      size: '2,400 sq.ft',
-      capacity: 'Up to 4 Guests',
-      bed: 'Grand King Canopy Bed',
-      image: luxuryHotelRoomImages[0],
-      description: 'The pinnacle of private luxury. Features an exclusive oceanfront infinity plunge pool, glass floor panels, 24/7 dedicated private butler, and 180-degree sunset panorama.',
-      amenities: [
-        'Private Infinity Pool',
-        '24/7 Dedicated Butler Service',
-        'Complimentary Vintage Champagne',
-        'Private Sun Deck & Direct Lagoon/Terrace Access',
-        'Marble En-Suite Bathroom with Jacuzzi',
-        'VIP Airport Chauffeur Rolls-Royce / Mercedes'
-      ]
-    },
-    {
-      id: 'executive',
-      name: 'Executive Panoramic Ocean / Alpine Suite',
-      category: 'Signature Suite',
-      pricePerNight: '₹42,000',
-      size: '1,450 sq.ft',
-      capacity: '2-3 Guests',
-      bed: 'California King Bed',
-      image: luxuryHotelRoomImages[1],
-      description: 'Designed for discerning couples. Enjoy an expansive open-plan lounge, cantilevered private balcony jacuzzi, bespoke teak furnishings, and daily sunset aperitifs.',
-      amenities: [
-        'Private Balcony Jacuzzi',
-        'Sunset Champagne Service',
-        'Complimentary Artisanal Minibar',
-        'Panoramic Floor-to-Ceiling Windows',
-        'Walk-in Rainforest Shower',
-        'Priority Access to Michelin Dining'
-      ]
-    },
-    {
-      id: 'deluxe',
-      name: 'Deluxe Heritage Luxury Room',
-      category: 'Premium Luxury',
-      pricePerNight: '₹28,000',
-      size: '850 sq.ft',
-      capacity: '2 Guests',
-      bed: 'King Size Plush Bed',
-      image: luxuryHotelRoomImages[2],
-      description: 'An elegant retreat blending rich regional artisan decor with modern five-star opulence. Features private garden or valley terrace and gourmet breakfast.',
-      amenities: [
-        'Private Garden / Valley Terrace',
-        'Artisanal Breakfast Buffet Included',
-        'High-Speed Wi-Speed Wi-Fi & Smart Entertainment',
-        'Italian Marble Bathroom with Deep Soak Tub',
-        'Daily Turndown Service with Organic Chocolates'
-      ]
-    },
-    {
-      id: 'superior',
-      name: 'Superior Boutique Sanctuary',
-      category: 'Classic Boutique',
-      pricePerNight: '₹19,500',
-      size: '600 sq.ft',
-      capacity: '2 Guests',
-      bed: 'Queen Bed',
-      image: luxuryHotelRoomImages[3],
-      description: 'Chic, restful boutique sanctuary offering quintessential five-star comfort, local botanical bath amenities, and immediate access to the resort pool and wellness pavilion.',
-      amenities: [
-        'Pool & Wellness Pavilion Access',
-        'Local Botanical Aromatherapy Amenities',
-        'Rainforest Shower & Fluffy Robes',
-        'Nespresso Coffee Machine & Gourmet Tea Bar',
-        'Complimentary High-Speed Wi-Fi'
-      ]
-    }
-  ];
-
+  // Authenticated rooms strictly belonging to this destination and hotel
   const roomsToDisplay = destination.roomTypes && destination.roomTypes.length > 0
-    ? destination.roomTypes.map((r, i) => ({
-        id: `room-${i}`,
-        name: r.name,
-        category: r.badge || (i === 0 ? 'Ultra VIP Suite' : i === 1 ? 'Signature Suite' : i === 2 ? 'Premium Luxury' : 'Classic Sanctuary'),
-        pricePerNight: r.pricePerNight || `₹${Math.round(25000 + i * 15000).toLocaleString()}`,
-        size: r.size || '1,200 sq.ft',
-        capacity: r.capacity || (i === 0 ? 'Up to 4 Guests' : '2 Guests'),
-        bed: r.bed || 'California King Bed',
-        // Strictly use luxury hotel bedroom interior images
-        image: luxuryHotelRoomImages[i % luxuryHotelRoomImages.length],
-        description: r.description || `Exquisite luxury accommodation in ${destination.name}. Includes ${r.amenities?.join(', ')}.`,
-        amenities: r.amenities?.length > 0 ? r.amenities : ['Private Balcony', 'Butler Service', 'High-Speed Wi-Fi', 'Luxury Ensuite Bath'],
-      }))
-    : luxuryRoomTypes;
+    ? destination.roomTypes.map((r, i) => {
+        const fallbackRoom = verifiedAsset.rooms?.[i % (verifiedAsset.rooms?.length || 1)];
+        return {
+          id: `room-${i}`,
+          name: r.name,
+          category: r.badge || fallbackRoom?.type || (i === 0 ? 'Ultra VIP Suite' : i === 1 ? 'Signature Suite' : i === 2 ? 'Premium Luxury' : 'Classic Sanctuary'),
+          pricePerNight: r.pricePerNight || `₹${Math.round(25000 + i * 15000).toLocaleString()}`,
+          size: r.size || fallbackRoom?.size || '1,200 sq.ft',
+          capacity: r.capacity || (i === 0 ? 'Up to 4 Guests' : '2 Guests'),
+          bed: r.bed || fallbackRoom?.bed || 'California King Bed',
+          image: r.images?.[0] || r.image || fallbackRoom?.image || getDestinationFallback(destination.slug || destination.name, 'room', i),
+          description: r.description || fallbackRoom?.description || `Exquisite luxury accommodation in ${destination.name}. Includes ${r.amenities?.join(', ')}.`,
+          amenities: r.amenities?.length > 0 ? r.amenities : (fallbackRoom?.features || ['Private Balcony', 'Butler Service', 'High-Speed Wi-Fi', 'Luxury Ensuite Bath']),
+        };
+      })
+    : (verifiedAsset.rooms && verifiedAsset.rooms.length > 0)
+      ? verifiedAsset.rooms.map((r, i) => ({
+          id: `room-${i}`,
+          name: r.name,
+          category: r.type || (i === 0 ? 'Ultra VIP Suite' : i === 1 ? 'Signature Suite' : 'Premium Luxury'),
+          pricePerNight: `₹${Math.round(32000 * (r.priceMultiplier || (1 + i * 0.3))).toLocaleString()}`,
+          size: r.size,
+          capacity: i === 0 ? 'Up to 4 Guests' : '2 Guests',
+          bed: r.bed,
+          image: r.image,
+          description: r.description,
+          amenities: r.features || ['Private Balcony', 'Butler Service', 'High-Speed Wi-Fi', 'Luxury Ensuite Bath'],
+        }))
+      : [];
 
   // Comprehensive place dossier generator with rich historical context, insider tips, and photography guides
   const getEnrichedPlace = (placeName, index) => {
@@ -322,6 +260,7 @@ export const DestinationDetail = () => {
 
   const tabs = [
     { id: 'about', label: 'Overview', icon: Info },
+    { id: 'suites', label: `Verified Hotel & Suites (${roomsToDisplay.length})`, icon: BedDouble },
     { id: 'places', label: `Iconic Attractions (${destination.places?.length || 0})`, icon: Mountain },
     { id: 'weather', label: 'Atmospheric Weather', icon: Sun },
     { id: 'country', label: 'Country Dossier', icon: Globe2 },
@@ -362,6 +301,9 @@ export const DestinationDetail = () => {
             <img
               src={galleryImages[lightboxIndex]}
               alt={`Photo ${lightboxIndex + 1}`}
+              onError={(e) => {
+                handleImageError(e, getDestinationFallback(destination.slug || destination.name, 'gallery', lightboxIndex));
+              }}
               className="max-h-[75vh] w-auto max-w-full rounded-2xl object-contain shadow-2xl"
             />
             <div className="mt-4 text-center">
@@ -386,8 +328,11 @@ export const DestinationDetail = () => {
           ========================================================================= */}
       <div className="relative h-[65vh] w-full overflow-hidden bg-warm-950">
         <img
-          src={destination.heroImage}
+          src={destination.heroImage || verifiedAsset.heroImage}
           alt={destination.name}
+          onError={(e) => {
+            handleImageError(e, getDestinationFallback(destination.slug || destination.name, 'hero'));
+          }}
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/60 to-warm-950/30" />
@@ -559,6 +504,135 @@ export const DestinationDetail = () => {
             </div>
           )}
 
+          {/* 2. VERIFIED HOTEL & SUITES */}
+          {activeTab === 'suites' && (
+            <div className="font-serif space-y-8">
+              {/* Hotel Verification Header Banner */}
+              <div className="relative rounded-3xl overflow-hidden bg-warm-950 border border-amber-500/30 shadow-2xl">
+                <div className="relative h-64 sm:h-80 w-full overflow-hidden">
+                  <img
+                    src={verifiedAsset.hotel?.image || destination.heroImage}
+                    alt={verifiedAsset.hotel?.name || destination.name}
+                    onError={(e) => {
+                      handleImageError(e, getDestinationFallback(destination.slug || destination.name, 'hotel'));
+                    }}
+                    className="w-full h-full object-cover"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/50 to-transparent" />
+                  
+                  <div className="absolute top-4 left-4 px-3.5 py-1.5 rounded-full bg-warm-950/90 backdrop-blur-md border border-amber-500/40 text-amber-300 text-xs font-bold uppercase tracking-wider flex items-center gap-1.5 shadow-xl font-sans">
+                    <ShieldCheck className="w-4 h-4 text-amber-400" />
+                    <span>{verifiedAsset.hotel?.verifiedBadge || '100% Authenticated Luxury Property'}</span>
+                  </div>
+
+                  <div className="absolute bottom-6 left-6 right-6">
+                    <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">
+                      Verified Signature Partner
+                    </span>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-white mt-1">
+                      {verifiedAsset.hotel?.name || `${destination.name} Luxury Estate`}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-stone-300 font-sans font-light mt-1 max-w-2xl">
+                      Exclusive five-star atelier featuring dedicated butler service, Michelin-caliber dining, and authenticated private accommodations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              {/* Suites & Rooms Showcase */}
+              <div>
+                <div className="flex items-center justify-between mb-6">
+                  <div>
+                    <span className="text-amber-400 text-xs font-semibold uppercase tracking-[0.2em] font-sans">
+                      Authentic Bedroom Accommodations
+                    </span>
+                    <h4 className="text-2xl font-normal text-white mt-1">
+                      Curated Suites & Villas in {destination.name}
+                    </h4>
+                  </div>
+                  <span className="text-xs text-stone-400 font-sans">
+                    {roomsToDisplay.length} Verified Categories
+                  </span>
+                </div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 font-sans">
+                  {roomsToDisplay.map((room, idx) => (
+                    <div
+                      key={room.id || idx}
+                      className="rounded-3xl overflow-hidden bg-warm-950/80 border border-amber-500/25 flex flex-col justify-between shadow-xl hover:border-amber-400/60 transition-all duration-300 group"
+                    >
+                      <div>
+                        {/* Room Image */}
+                        <div className="relative h-56 w-full overflow-hidden bg-warm-950">
+                          <img
+                            src={room.image}
+                            alt={room.name}
+                            onError={(e) => {
+                              handleImageError(e, getDestinationFallback(destination.slug || destination.name, 'room', idx));
+                            }}
+                            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div className="absolute inset-0 bg-gradient-to-t from-warm-950 via-warm-950/20 to-transparent" />
+                          
+                          <div className="absolute top-3 left-3">
+                            <span className="px-3 py-1 rounded-full bg-warm-950/90 text-amber-300 font-bold text-[10px] uppercase tracking-wider border border-amber-500/30 backdrop-blur-md">
+                              {room.category}
+                            </span>
+                          </div>
+
+                          <div className="absolute bottom-2 left-3 right-3 flex items-center justify-between text-[11px] text-white">
+                            <span className="px-2.5 py-0.5 rounded-lg bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                              {room.size}
+                            </span>
+                            <span className="px-2.5 py-0.5 rounded-lg bg-warm-950/80 backdrop-blur-sm border border-amber-500/20">
+                              {room.bed}
+                            </span>
+                          </div>
+                        </div>
+
+                        {/* Room Details */}
+                        <div className="p-5">
+                          <div className="flex items-start justify-between gap-2 mb-2">
+                            <h5 className="text-lg font-serif font-bold text-stone-100 group-hover:text-amber-300 transition-colors">
+                              {room.name}
+                            </h5>
+                          </div>
+
+                          <div className="text-amber-400 font-serif font-semibold text-base mb-3">
+                            {room.pricePerNight} <span className="text-xs text-stone-400 font-sans font-light">/ night</span>
+                          </div>
+
+                          <p className="text-xs text-stone-300 leading-relaxed font-light mb-4 line-clamp-3">
+                            {room.description}
+                          </p>
+
+                          {/* Features */}
+                          <div className="space-y-1.5 pt-3 border-t border-amber-500/15">
+                            {room.amenities?.slice(0, 3).map((feat, fIdx) => (
+                              <div key={fIdx} className="flex items-center gap-2 text-xs text-stone-300 font-light">
+                                <Check className="w-3.5 h-3.5 text-amber-400 shrink-0" />
+                                <span className="truncate">{feat}</span>
+                              </div>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="p-5 pt-0">
+                        <a
+                          href="#packages-section"
+                          className="w-full block text-center py-2.5 rounded-xl bg-warm-900 border border-amber-500/30 text-amber-300 hover:bg-amber-500 hover:text-stone-950 text-xs font-bold transition-all"
+                        >
+                          View Packages with This Suite
+                        </a>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* LIVE WEATHER DEDICATED TAB */}
           {activeTab === 'weather' && (
             <div className="space-y-6">
@@ -612,6 +686,9 @@ export const DestinationDetail = () => {
                     <img
                       src={img}
                       alt={`${destination.name} ${i + 1}`}
+                      onError={(e) => {
+                        handleImageError(e, getDestinationFallback(destination.slug || destination.name, 'gallery', i));
+                      }}
                       className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110"
                     />
                     <div className="absolute inset-0 bg-warm-950/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">

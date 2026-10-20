@@ -159,6 +159,7 @@ export const AuthProvider = ({ children }) => {
         login,
         register,
         handleGoogleAuth,
+        setAuthSession: saveAuthSession,
         logout,
       }}
     >

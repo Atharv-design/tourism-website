@@ -16,7 +16,8 @@ import {
   CheckCircle2,
   RefreshCw,
   Zap,
-  GraduationCap
+  GraduationCap,
+  Building2
 } from 'lucide-react';
 
 const getApiBaseUrl = () => {
@@ -63,15 +64,22 @@ export const FamPayModal = ({
   totalPrice,
   packageName,
   guestName,
+  hotelPaymentConfig,
   onPaymentSuccess,
 }) => {
-  const FAMPAY_UPI_ID = '9372392924@fam';
-  const RECIPIENT_NAME = 'SAFAR Luxury Escapes (Atharv)';
+  const isHotelDirect = Boolean(hotelPaymentConfig?.hotelUpiId || hotelPaymentConfig?.accountNumber);
+  const effectiveUpiId = hotelPaymentConfig?.hotelUpiId || '9372392924@fam';
+  const effectiveRecipientName = hotelPaymentConfig?.hotelAccountName || (isHotelDirect ? 'Direct Hotel Partner' : 'SAFAR Luxury Escapes (Atharv)');
+
+  // Tab switch for direct hotel bank wire vs UPI
+  const hasBankDetails = Boolean(hotelPaymentConfig?.bankName && hotelPaymentConfig?.accountNumber);
+  const [activeTab, setActiveTab] = useState('upi'); // 'upi' | 'bank'
 
   // College presentation test amount options
-  const [selectedAmount, setSelectedAmount] = useState(1); // default to ₹1 for effortless college demo
+  const [selectedAmount, setSelectedAmount] = useState(1); // default to ₹1 for effortless demo
   const [orderId, setOrderId] = useState('');
   const [copied, setCopied] = useState(false);
+  const [copiedBank, setCopiedBank] = useState('');
   const [utrNumber, setUtrNumber] = useState('');
   const [isVerifyingUtr, setIsVerifyingUtr] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
@@ -105,13 +113,14 @@ export const FamPayModal = ({
         amount: selectedAmount,
         packageName,
         guestName,
+        hotelUpiId: effectiveUpiId,
       }),
     }).catch((err) => console.warn('Payment session creation error:', err));
 
-  }, [isOpen, selectedAmount, packageName, guestName]);
+  }, [isOpen, selectedAmount, packageName, guestName, effectiveUpiId]);
 
   // Formulate standard NPCI UPI URI
-  const upiUrl = `upi://pay?pa=${FAMPAY_UPI_ID}&pn=${encodeURIComponent(RECIPIENT_NAME)}&am=${selectedAmount}&cu=INR&tr=${orderId}&tn=${encodeURIComponent('SAFAR Ref ' + orderId)}`;
+  const upiUrl = `upi://pay?pa=${effectiveUpiId}&pn=${encodeURIComponent(effectiveRecipientName)}&am=${selectedAmount}&cu=INR&tr=${orderId}&tn=${encodeURIComponent('SAFAR Ref ' + orderId)}`;
 
   // Render QR Code onto Canvas
   useEffect(() => {
@@ -176,10 +185,16 @@ export const FamPayModal = ({
     }, 2800);
   };
 
-  const handleCopy = () => {
-    navigator.clipboard.writeText(FAMPAY_UPI_ID);
+  const handleCopy = (text = effectiveUpiId) => {
+    navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2500);
+  };
+
+  const handleCopyBankField = (field, text) => {
+    navigator.clipboard.writeText(text);
+    setCopiedBank(field);
+    setTimeout(() => setCopiedBank(''), 2500);
   };
 
   // Automated Bank UTR Submission & NPCI Verification
@@ -320,14 +335,18 @@ export const FamPayModal = ({
 
             <p className="text-stone-300 text-sm max-w-sm mb-4 font-sans">
               Thank you, <span className="font-bold text-stone-100 font-serif">{guestName}</span>. Your real UPI payment of{' '}
-              <span className="font-bold text-emerald-400 font-serif text-base">₹{selectedAmount}</span> has been verified and deposited into FamPay account.
+              <span className="font-bold text-emerald-400 font-serif text-base">₹{selectedAmount}</span> has been verified and deposited directly into {effectiveRecipientName}.
             </p>
 
             {/* Account & Security Summary */}
             <div className="w-full bg-warm-900/80 border border-amber-500/20 rounded-2xl p-4 text-xs text-left mb-6 space-y-1.5 font-sans">
               <div className="flex justify-between">
                 <span className="text-stone-400">Credited To:</span>
-                <span className="font-mono font-bold text-stone-200">{FAMPAY_UPI_ID}</span>
+                <span className="font-mono font-bold text-stone-200">{effectiveUpiId}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-stone-400">Recipient Account:</span>
+                <span className="font-medium text-stone-200">{effectiveRecipientName}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-stone-400">Package:</span>
@@ -357,18 +376,20 @@ export const FamPayModal = ({
           /* ======================================================== */
           <div className="p-5 sm:p-7 max-h-[85vh] overflow-y-auto">
             
-            {/* Header with FamPay & Security Badges */}
+            {/* Header with Hotel/FamPay & Security Badges */}
             <div className="flex items-center justify-between mb-3">
               <div>
                 <div className="flex items-center gap-2 font-sans">
                   <span className="px-2.5 py-0.5 rounded-full bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 font-bold text-[11px] tracking-wider uppercase">
-                    FamPay UPI
+                    {isHotelDirect ? 'Hotel Direct Payment' : 'FamPay UPI'}
                   </span>
                   <span className="inline-flex items-center gap-1 text-[11px] text-emerald-400 font-semibold">
                     <ShieldCheck className="w-3.5 h-3.5" /> 100% Secured
                   </span>
                 </div>
-                <h3 className="text-lg font-bold text-stone-100 mt-1">Scan & Pay via FamPay</h3>
+                <h3 className="text-lg font-bold text-stone-100 mt-1">
+                  {isHotelDirect ? `Pay Directly to ${effectiveRecipientName}` : 'Scan & Pay via FamPay'}
+                </h3>
               </div>
               
               <div className="text-right">
@@ -379,6 +400,40 @@ export const FamPayModal = ({
               </div>
             </div>
 
+            {/* Optional Tab Switcher if Hotel has Bank Wire Configured */}
+            {hasBankDetails && (
+              <div className="flex gap-2 mb-4 p-1 bg-warm-900 rounded-xl border border-amber-500/20 font-sans text-xs">
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('upi')}
+                  className={`flex-1 py-1.5 px-3 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeTab === 'upi'
+                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow'
+                      : 'text-stone-400 hover:text-stone-200'
+                  }`}
+                >
+                  <span className="flex items-center justify-center gap-1.5">
+                    <QrCode className="w-3.5 h-3.5" />
+                    <span>Hotel UPI / QR</span>
+                  </span>
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('bank')}
+                  className={`flex-1 py-1.5 px-3 rounded-lg font-bold transition-all cursor-pointer ${
+                    activeTab === 'bank'
+                      ? 'bg-gradient-to-r from-amber-500 to-amber-600 text-stone-950 shadow'
+                      : 'text-stone-400 hover:text-stone-200'
+                  }`}
+                >
+                  <span className="flex items-center justify-center gap-1.5">
+                    <Building2 className="w-3.5 h-3.5" />
+                    <span>Hotel Bank Wire</span>
+                  </span>
+                </button>
+              </div>
+            )}
+
             {/* 🎓 COLLEGE EVALUATION & LIVE TEST MODE AMOUNT SELECTOR */}
             <div className="mb-4 p-3 rounded-2xl bg-warm-900/80 border border-amber-500/25">
               <div className="flex items-center justify-between mb-2 font-sans">
@@ -387,7 +442,7 @@ export const FamPayModal = ({
                   College Evaluation & Live Test Amounts:
                 </span>
                 <span className="text-[10px] font-semibold text-amber-300 bg-amber-500/15 px-2 py-0.5 rounded-full border border-amber-500/30">
-                  Real UPI Payment
+                  Real Payment
                 </span>
               </div>
               <p className="text-[11px] text-stone-300 mb-2.5 font-sans">
@@ -425,60 +480,125 @@ export const FamPayModal = ({
               </div>
             </div>
 
-            {/* QR Code Container */}
-            <div className="bg-warm-900/60 border-2 border-dashed border-amber-500/30 rounded-3xl p-4 flex flex-col items-center justify-center mb-4 text-center">
-              <div className="relative p-2 bg-white rounded-2xl shadow-xl border border-stone-300">
-                <canvas ref={canvasRef} className="rounded-xl" />
-                {/* FamPay Center Logo Emblem */}
-                <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
-                  <div className="bg-stone-950/95 px-2 py-1 rounded-md shadow border border-amber-400 text-[10px] font-bold text-amber-300">
-                    FAM
+            {activeTab === 'bank' && hasBankDetails ? (
+              /* Direct Hotel Bank Wire Card */
+              <div className="bg-warm-900/80 border border-amber-500/25 rounded-2xl p-4 mb-4 font-sans text-xs space-y-2.5">
+                <div className="flex items-center justify-between pb-2 border-b border-amber-500/15">
+                  <span className="text-amber-300 font-bold text-xs">Direct Hotel Beneficiary Account</span>
+                  <span className="text-[10px] px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30 flex items-center gap-1 font-semibold">
+                    <ShieldCheck className="w-3 h-3 text-emerald-400" />
+                    Verified RBI Commercial Account
+                  </span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-stone-400">Account Name:</span>
+                  <span className="font-semibold text-stone-200">{effectiveRecipientName}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-stone-400">Account Type:</span>
+                  <span className="font-semibold text-amber-200">{hotelPaymentConfig?.accountType || 'Commercial Current Account'}</span>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-stone-400">Bank Name:</span>
+                  <span className="font-semibold text-stone-200">{hotelPaymentConfig?.bankName}</span>
+                </div>
+                {hotelPaymentConfig?.bankBranch && (
+                  <div className="flex justify-between items-center">
+                    <span className="text-stone-400">Branch:</span>
+                    <span className="font-semibold text-stone-300">{hotelPaymentConfig?.bankBranch}</span>
+                  </div>
+                )}
+                <div className="flex justify-between items-center">
+                  <span className="text-stone-400">Account Number:</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-amber-300">{hotelPaymentConfig?.accountNumber}</span>
+                    <button type="button" onClick={() => handleCopyBankField('acc', hotelPaymentConfig?.accountNumber)} className="text-stone-400 hover:text-amber-300 cursor-pointer">
+                      {copiedBank === 'acc' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    </button>
+                  </div>
+                </div>
+                <div className="flex justify-between items-center">
+                  <span className="text-stone-400">IFSC Code:</span>
+                  <div className="flex items-center gap-2">
+                    <span className="font-mono font-bold text-amber-300">{hotelPaymentConfig?.ifscCode}</span>
+                    <button type="button" onClick={() => handleCopyBankField('ifsc', hotelPaymentConfig?.ifscCode)} className="text-stone-400 hover:text-amber-300 cursor-pointer">
+                      {copiedBank === 'ifsc' ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+                    </button>
                   </div>
                 </div>
               </div>
+            ) : (
+              <>
+                {/* QR Code Container */}
+                <div className="bg-warm-900/60 border-2 border-dashed border-amber-500/30 rounded-3xl p-4 flex flex-col items-center justify-center mb-4 text-center">
+                  {hotelPaymentConfig?.hotelCustomQrImage ? (
+                    <div className="relative p-2.5 bg-white rounded-2xl shadow-xl border border-amber-400/50 max-w-[220px]">
+                      <img 
+                        src={hotelPaymentConfig.hotelCustomQrImage} 
+                        alt="Official Hotel Payment QR Code" 
+                        className="w-full h-auto object-contain rounded-xl max-h-[200px]" 
+                      />
+                      <div className="mt-1 text-[10px] font-bold text-emerald-800 bg-emerald-100 rounded py-0.5 px-2 flex items-center justify-center gap-1 font-sans">
+                        <CheckCircle2 className="w-3 h-3 text-emerald-600" />
+                        <span>Hotel's Official QR</span>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="relative p-2 bg-white rounded-2xl shadow-xl border border-stone-300">
+                      <canvas ref={canvasRef} className="rounded-xl" />
+                      {/* Center Logo Emblem */}
+                      <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
+                        <div className="bg-stone-950/95 px-2 py-1 rounded-md shadow border border-amber-400 text-[10px] font-bold text-amber-300">
+                          {isHotelDirect ? 'HOTEL' : 'FAM'}
+                        </div>
+                      </div>
+                    </div>
+                  )}
 
-              {/* 📡 Live Radar Listening Pulse */}
-              <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-semibold font-sans">
-                <span className="relative flex h-2.5 w-2.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
-                </span>
-                <span>Listening for incoming deposit to <b>9372392924@fam</b>...</span>
-              </div>
+                  {/* 📡 Live Radar Listening Pulse */}
+                  <div className="mt-3 flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-950/40 border border-emerald-500/30 text-emerald-300 text-xs font-semibold font-sans">
+                    <span className="relative flex h-2.5 w-2.5">
+                      <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                      <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+                    </span>
+                    <span>Listening for incoming deposit to <b>{effectiveUpiId}</b>...</span>
+                  </div>
 
-              <p className="text-[11px] text-stone-400 mt-1 font-sans">
-                Scan with GPay, PhonePe, Paytm, or FamPay app
-              </p>
-            </div>
+                  <p className="text-[11px] text-stone-400 mt-1 font-sans">
+                    Scan with GPay, PhonePe, Paytm, or FamPay app
+                  </p>
+                </div>
 
-            {/* Direct UPI ID Row with Copy Feature */}
-            <div className="bg-warm-900/80 border border-amber-500/20 rounded-2xl p-2.5 flex items-center justify-between mb-3 text-xs font-sans">
-              <div>
-                <span className="text-[10px] text-stone-400 uppercase tracking-wider block font-semibold">
-                  FamPay UPI ID
-                </span>
-                <span className="font-mono text-xs font-bold text-amber-300 select-all">
-                  {FAMPAY_UPI_ID}
-                </span>
-              </div>
-              <button
-                type="button"
-                onClick={handleCopy}
-                className="px-2.5 py-1 rounded-xl bg-warm-950 hover:bg-warm-900 border border-amber-500/30 text-xs font-semibold text-stone-200 flex items-center gap-1 shadow-sm transition-all cursor-pointer"
-              >
-                {copied ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-300">Copied!</span>
-                  </>
-                ) : (
-                  <>
-                    <Copy className="w-3.5 h-3.5 text-stone-400" />
-                    <span>Copy</span>
-                  </>
-                )}
-              </button>
-            </div>
+                {/* Direct UPI ID Row with Copy Feature */}
+                <div className="bg-warm-900/80 border border-amber-500/20 rounded-2xl p-2.5 flex items-center justify-between mb-3 text-xs font-sans">
+                  <div>
+                    <span className="text-[10px] text-stone-400 uppercase tracking-wider block font-semibold">
+                      {isHotelDirect ? 'Hotel Direct UPI ID' : 'FamPay UPI ID'}
+                    </span>
+                    <span className="font-mono text-xs font-bold text-amber-300 select-all">
+                      {effectiveUpiId}
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => handleCopy(effectiveUpiId)}
+                    className="px-2.5 py-1 rounded-xl bg-warm-950 hover:bg-warm-900 border border-amber-500/30 text-xs font-semibold text-stone-200 flex items-center gap-1 shadow-sm transition-all cursor-pointer"
+                  >
+                    {copied ? (
+                      <>
+                        <Check className="w-3.5 h-3.5 text-emerald-400" />
+                        <span className="text-emerald-300">Copied!</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-3.5 h-3.5 text-stone-400" />
+                        <span>Copy</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+              </>
+            )}
 
             {/* Mobile Direct Intent Deep-link Button */}
             <div className="sm:hidden mb-3 font-sans">
@@ -571,7 +691,7 @@ export const FamPayModal = ({
             {/* SSL Footer Notice */}
             <p className="text-[10px] text-stone-400 text-center mt-3 flex items-center justify-center gap-1 font-sans">
               <Lock className="w-3 h-3 text-stone-400" />
-              Direct NPCI UPI Protocol • Real-time instant deposit to {FAMPAY_UPI_ID}
+              Direct NPCI UPI Protocol • Real-time instant deposit to {effectiveUpiId}
             </p>
           </div>
         )}

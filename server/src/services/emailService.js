@@ -6,8 +6,8 @@ import nodemailer from 'nodemailer';
  * to guestEmail and admin/owner on booking creation and cancellation.
  */
 
-const OWNER_EMAIL = process.env.ADMIN_EMAIL || 'atharvgupta790@gmail.com';
-const OWNER_PHONE = '+91 9372392924';
+const OWNER_EMAIL = process.env.ADMIN_EMAIL || 'concierge@safartravel.com';
+const OWNER_PHONE = process.env.ADMIN_PHONE || '+91 98000 00000';
 
 let transporter = null;
 

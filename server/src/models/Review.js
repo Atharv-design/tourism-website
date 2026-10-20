@@ -9,7 +9,21 @@ const reviewSchema = new mongoose.Schema({
   destinationId: {
     type: mongoose.Schema.Types.ObjectId,
     ref: 'Destination',
-    required: true,
+    required: false,
+  },
+  packageId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Package',
+    required: false,
+  },
+  bookingId: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: 'Booking',
+    required: false,
+  },
+  reviewTitle: {
+    type: String,
+    default: 'Exceptional Luxury Stay',
   },
   rating: {
     type: Number,
@@ -20,6 +34,14 @@ const reviewSchema = new mongoose.Schema({
   comment: {
     type: String,
     required: true,
+  },
+  isVerifiedStay: {
+    type: Boolean,
+    default: true,
+  },
+  hotelReply: {
+    comment: { type: String, default: '' },
+    repliedAt: { type: Date, default: null },
   },
 }, {
   timestamps: true,

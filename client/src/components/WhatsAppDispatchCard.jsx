@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MessageSquare, CheckCircle, ExternalLink, Copy, Check, Send } from 'lucide-react';
+import { getDirectWhatsAppUrl } from '../utils/whatsappHelper';
 
 export const WhatsAppDispatchCard = ({ booking, type = 'booking' }) => {
   const [copied, setCopied] = useState(false);
@@ -10,7 +11,9 @@ export const WhatsAppDispatchCard = ({ booking, type = 'booking' }) => {
   const cleanPhone = phone.replace(/[^0-9]/g, '');
   const displayPhone = cleanPhone.length === 10 ? `+91 ${cleanPhone}` : `+${cleanPhone}`;
   const isCancelled = type === 'cancellation' || booking.bookingStatus === 'Cancelled';
-  const whatsappUrl = booking.whatsappUrl || `https://api.whatsapp.com/send?phone=${cleanPhone}`;
+  const whatsappUrl = booking.whatsappUrl?.startsWith('whatsapp://')
+    ? booking.whatsappUrl
+    : getDirectWhatsAppUrl(cleanPhone);
 
   const handleCopyLink = () => {
     navigator.clipboard.writeText(whatsappUrl);
