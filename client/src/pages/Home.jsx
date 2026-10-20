@@ -502,7 +502,7 @@ export const Home = () => {
                 <button
                   type="button"
                   onClick={() => navigate(`/destinations/${currentStage.slug}`)}
-                  className="shimmer-sweep px-7 py-3.5 rounded-full bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 text-xs font-bold uppercase tracking-[0.16em] flex items-center justify-center gap-2 shadow-[0_8px_30px_rgba(245,158,11,0.35)] transition-all hover:scale-105 cursor-pointer"
+                  className="btn-royal-gold shimmer-sweep px-7 py-3.5 rounded-full text-xs font-bold uppercase tracking-[0.18em] flex items-center justify-center gap-2 cursor-pointer"
                 >
                   <span>Explore Sanctuary</span>
                   <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
@@ -511,7 +511,7 @@ export const Home = () => {
                 <button
                   type="button"
                   onClick={() => setSearchModalOpen(true)}
-                  className="shimmer-sweep px-5 py-3.5 rounded-full bg-warm-900/80 hover:bg-warm-800 text-stone-100 hover:text-amber-300 text-xs font-semibold uppercase tracking-[0.16em] backdrop-blur-xl border border-amber-500/30 transition-all cursor-pointer hover:border-amber-400/60 text-center shadow-lg"
+                  className="shimmer-sweep px-6 py-3.5 rounded-full bg-warm-900/80 hover:bg-warm-800 text-stone-100 hover:text-amber-200 text-xs font-semibold uppercase tracking-[0.18em] backdrop-blur-2xl border border-amber-500/35 transition-all cursor-pointer hover:border-amber-400 text-center shadow-lg"
                 >
                   Check Stays
                 </button>
@@ -662,15 +662,18 @@ export const Home = () => {
           {/* 4 Golden Stat Counters with Haute Horlogerie Complications */}
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 sm:gap-6 mt-14 max-w-4xl mx-auto font-sans">
             {[
-              { num: '13', label: 'Bespoke Sanctuaries', sub: 'Across 4 Continents' },
-              { num: '100%', label: 'Audited 5-Star', sub: 'Private Villas & Chalets' },
-              { num: '₹0', label: 'Platform Fees', sub: 'Direct NPCI Real-Time UPI' },
-              { num: '24 / 7', label: 'Private Concierge', sub: 'Dedicated Travel Director' },
+              { roman: 'I', num: '13', label: 'Bespoke Sanctuaries', sub: 'Across 4 Continents' },
+              { roman: 'II', num: '100%', label: 'Audited 5-Star', sub: 'Private Villas & Chalets' },
+              { roman: 'III', num: '₹0', label: 'Platform Fees', sub: 'Direct NPCI Real-Time UPI' },
+              { roman: 'IV', num: '24 / 7', label: 'Private Concierge', sub: 'Dedicated Travel Director' },
             ].map((stat, i) => (
               <div
                 key={i}
-                className="hud-pill p-5 sm:p-6 rounded-2xl group hover:border-amber-400/60 transition-all duration-300"
+                className="gold-bezel p-5 sm:p-6 rounded-2xl group hover:border-amber-400/60 transition-all duration-300 relative"
               >
+                <span className="text-[10px] font-bold text-amber-500/50 uppercase tracking-[0.25em] block mb-1 font-cinzel">
+                  {stat.roman}
+                </span>
                 <div className="text-2xl sm:text-3xl lg:text-4xl font-normal text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 font-cinzel mb-1">
                   {stat.num}
                 </div>
@@ -685,6 +688,11 @@ export const Home = () => {
           </div>
         </section>
 
+        {/* Editorial Gold Ornament Divider */}
+        <div className="editorial-divider">
+          <span className="text-amber-400/80 text-xs tracking-widest font-serif">✦</span>
+        </div>
+
         {/* 2. CURATED SANCTUARY PREVIEW (Taste of the Collection) */}
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12 border-b border-amber-500/15 pb-6">
@@ -692,7 +700,7 @@ export const Home = () => {
               <span className="text-[11px] font-bold text-amber-400 uppercase tracking-[0.25em] block mb-2 font-sans">
                 Curated Private Stays
               </span>
-              <h3 className="text-2xl sm:text-4xl font-normal text-white font-serif tracking-tight">
+              <h3 className="text-2xl sm:text-4xl font-normal text-white font-cinzel tracking-tight">
                 Signature Residencies & Retreats
               </h3>
             </div>
@@ -747,7 +755,7 @@ export const Home = () => {
               <div
                 key={idx}
                 onClick={() => navigate(`/destinations/${item.slug}`)}
-                className="group relative rounded-2xl overflow-hidden bg-warm-900/60 border border-amber-500/20 hover:border-amber-400/60 backdrop-blur-xl cursor-pointer transition-all duration-500 hover:-translate-y-1.5 shadow-[0_15px_40px_rgba(0,0,0,0.6)]"
+                className="gold-bezel shimmer-sweep group relative rounded-2xl overflow-hidden cursor-pointer"
               >
                 {/* Image Container with Zoom */}
                 <div className="relative h-60 w-full overflow-hidden">
@@ -797,13 +805,18 @@ export const Home = () => {
           </div>
         </section>
 
+        {/* Editorial Gold Ornament Divider */}
+        <div className="editorial-divider">
+          <span className="text-amber-400/80 text-xs tracking-widest font-serif">✦</span>
+        </div>
+
         {/* 3. THE FOUR PILLARS OF DISTINCTION */}
         <section className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
           <div className="text-center max-w-2xl mx-auto mb-16">
             <span className="text-[11px] font-bold text-amber-400 uppercase tracking-[0.25em] block mb-2 font-sans">
               The Four Pillars of Distinction
             </span>
-            <h3 className="text-2xl sm:text-4xl font-normal text-white font-serif tracking-tight">
+            <h3 className="text-2xl sm:text-4xl font-normal text-white font-cinzel tracking-tight">
               Crafted For The Modern Connoisseur
             </h3>
             <p className="text-xs sm:text-sm text-stone-400 font-light mt-3 font-sans">
@@ -846,13 +859,13 @@ export const Home = () => {
               return (
                 <div
                   key={idx}
-                  className="p-8 rounded-3xl bg-gradient-to-b from-warm-900/60 to-warm-950/80 border border-amber-500/20 hover:border-amber-400/50 backdrop-blur-xl transition-all duration-500 hover:-translate-y-1 shadow-[0_15px_40px_rgba(0,0,0,0.6)] group relative overflow-hidden"
+                  className="gold-bezel shimmer-sweep p-8 rounded-3xl group relative overflow-hidden"
                 >
                   <div className="flex items-center justify-between mb-6">
                     <div className="w-12 h-12 rounded-2xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center text-amber-400 group-hover:scale-110 transition-transform">
                       <Icon className="w-5 h-5" />
                     </div>
-                    <span className="text-xl font-normal text-amber-500/40 font-serif">
+                    <span className="text-xl font-normal text-amber-500/50 font-cinzel">
                       {pillar.num}
                     </span>
                   </div>
@@ -860,7 +873,7 @@ export const Home = () => {
                   <span className="text-[10px] font-bold text-amber-400/90 uppercase tracking-[0.2em] block mb-1 font-sans">
                     {pillar.subtitle}
                   </span>
-                  <h4 className="text-lg font-normal text-white mb-3 font-serif leading-snug">
+                  <h4 className="text-lg font-normal text-white mb-3 font-cinzel leading-snug">
                     {pillar.title}
                   </h4>
                   <p className="text-xs text-stone-300 font-light leading-relaxed font-sans">
@@ -872,9 +885,14 @@ export const Home = () => {
           </div>
         </section>
 
+        {/* Editorial Gold Ornament Divider */}
+        <div className="editorial-divider">
+          <span className="text-amber-400/80 text-xs tracking-widest font-serif">✦</span>
+        </div>
+
         {/* 4. CREATOR & ARCHITECT SHOWCASE (Crafted by Atharv .R. Gupta) */}
         <section id="about-architect" className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 mb-28">
-          <div className="p-8 sm:p-12 lg:p-14 rounded-3xl bg-gradient-to-b from-warm-900/90 via-warm-950/95 to-warm-950 border border-amber-500/30 shadow-[0_25px_80px_rgba(0,0,0,0.8)] backdrop-blur-2xl relative overflow-hidden">
+          <div className="gold-bezel p-8 sm:p-12 lg:p-14 rounded-3xl relative overflow-hidden">
             
             {/* Ambient Background Gold Flare */}
             <div className="absolute top-0 right-0 w-80 h-80 bg-amber-500/10 rounded-full blur-[120px] pointer-events-none" />
@@ -883,9 +901,9 @@ export const Home = () => {
               
               {/* Creator Crest / Monogram */}
               <div className="shrink-0 relative">
-                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-0.5 shadow-2xl shadow-amber-500/30 flex items-center justify-center">
+                <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-3xl bg-gradient-to-br from-amber-300 via-yellow-500 to-amber-700 p-0.5 shadow-2xl shadow-amber-500/40 flex items-center justify-center">
                   <div className="w-full h-full rounded-[22px] bg-warm-950 flex flex-col items-center justify-center">
-                    <span className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-200 font-serif">
+                    <span className="text-4xl sm:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-br from-amber-200 via-amber-400 to-yellow-200 font-cinzel">
                       A
                     </span>
                     <span className="text-[9px] text-amber-400 font-bold tracking-[0.25em] uppercase mt-1 font-sans">
@@ -905,8 +923,8 @@ export const Home = () => {
                   <span>Platform Architect & Lead Engineer</span>
                 </div>
 
-                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-white font-serif leading-tight">
-                  Crafted & Engineered by <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200">Atharv .R. Gupta</span>
+                <h3 className="text-2xl sm:text-3xl lg:text-4xl font-normal text-white font-cinzel leading-tight">
+                  Crafted & Engineered by <span className="text-transparent bg-clip-text bg-gradient-to-r from-amber-200 via-amber-400 to-yellow-200 gold-text-glow font-cinzel">Atharv .R. Gupta</span>
                 </h3>
 
                 <p className="text-xs sm:text-sm text-stone-300 font-light mt-4 leading-relaxed font-sans">
