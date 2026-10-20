@@ -19,6 +19,18 @@ export const BookNow = () => {
 
   const roomTypeParam = searchParams.get('roomType') || 'Standard Luxury Suite';
   const priceParam = Number(searchParams.get('price')) || 0;
+  const initialCheckInParam = searchParams.get('checkIn');
+  const initialCheckOutParam = searchParams.get('checkOut');
+  const initialGuestsParam = Number(searchParams.get('guests')) || 2;
+  const initialRoomsParam = Number(searchParams.get('rooms')) || 1;
+
+  const todayStr = new Date().toISOString().split('T')[0];
+  const defaultCheckIn = initialCheckInParam && initialCheckInParam >= todayStr
+    ? initialCheckInParam
+    : new Date(Date.now() + 86400000 * 5).toISOString().split('T')[0];
+  const defaultCheckOut = initialCheckOutParam && initialCheckOutParam > defaultCheckIn
+    ? initialCheckOutParam
+    : new Date(new Date(defaultCheckIn).getTime() + 86400000 * 5).toISOString().split('T')[0];
 
   const { data, loading: pkgLoading } = useQuery(GET_PACKAGE, {
     variables: { id: packageId },
@@ -54,10 +66,10 @@ export const BookNow = () => {
     address: 'Connaught Place',
     city: 'New Delhi',
     country: 'India',
-    checkIn: new Date(Date.now() + 86400000 * 5).toISOString().split('T')[0],
-    checkOut: new Date(Date.now() + 86400000 * 10).toISOString().split('T')[0],
-    guests: 2,
-    rooms: 1,
+    checkIn: defaultCheckIn,
+    checkOut: defaultCheckOut,
+    guests: initialGuestsParam,
+    rooms: initialRoomsParam,
     idType: 'Aadhar Card',
     idNumber: '4567 8901 2345',
     paymentMethod: 'FamPay UPI',
@@ -78,10 +90,23 @@ export const BookNow = () => {
 
   const handleChange = (e) => {
     const { name, value } = e.target;
-    setFormData((prev) => ({
-      ...prev,
-      [name]: name === 'guests' || name === 'rooms' ? Number(value) : value,
-    }));
+    setFormData((prev) => {
+      const updated = {
+        ...prev,
+        [name]: name === 'guests' || name === 'rooms' ? Number(value) : value,
+      };
+
+      // Guard: when checkIn moves on or past checkOut, automatically advance checkOut by 1 day
+      if (name === 'checkIn') {
+        const checkInDate = new Date(value);
+        const checkOutDate = new Date(prev.checkOut);
+        if (checkInDate >= checkOutDate) {
+          const nextDay = new Date(checkInDate.getTime() + 86400000).toISOString().split('T')[0];
+          updated.checkOut = nextDay;
+        }
+      }
+      return updated;
+    });
   };
 
   const handleApplyPromo = (e) => {
@@ -161,6 +186,11 @@ export const BookNow = () => {
 
     if (!formData.guestName || !formData.guestEmail || !formData.guestPhone) {
       setFormError('Please fill in all mandatory guest details.');
+      return;
+    }
+
+    if (new Date(formData.checkOut) <= new Date(formData.checkIn)) {
+      setFormError('Please select a valid check-out date after your check-in date.');
       return;
     }
 
@@ -387,6 +417,7 @@ export const BookNow = () => {
                         type="date"
                         name="checkIn"
                         required
+                        min={todayStr}
                         value={formData.checkIn}
                         onChange={handleChange}
                         className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
@@ -400,6 +431,7 @@ export const BookNow = () => {
                         type="date"
                         name="checkOut"
                         required
+                        min={new Date(new Date(formData.checkIn).getTime() + 86400000).toISOString().split('T')[0]}
                         value={formData.checkOut}
                         onChange={handleChange}
                         className="w-full px-3 py-2.5 rounded-xl bg-warm-950 border border-amber-500/25 text-stone-100 text-sm focus:outline-none focus:border-amber-400 [color-scheme:dark]"
@@ -441,7 +473,7 @@ export const BookNow = () => {
                 {/* Special Requests Checkboxes */}
                 <div className="pt-4 border-t border-amber-500/15">
                   <label className="block text-xs font-semibold text-amber-400 uppercase tracking-wider mb-2">
-                    Special Requests (Complimentary on TRAVEL100 Luxe)
+                    Special Requests (Complimentary on SAFAR Luxe)
                   </label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                     {[

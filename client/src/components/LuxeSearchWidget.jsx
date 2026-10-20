@@ -318,7 +318,7 @@ export const LuxeSearchWidget = ({ compact = false, onSearch }) => {
           {/* Promo code badge */}
           <div className="flex items-center gap-2 bg-warm-950 border border-amber-500/30 px-3 py-1 rounded-full text-amber-300">
             <Tag className="w-3.5 h-3.5 text-amber-400" />
-            <span className="text-[11px] font-medium">Use Code <span className="underline tracking-wider font-mono text-amber-400 font-bold">TRAVEL100</span> for 15% OFF</span>
+            <span className="text-[11px] font-medium">Use Code <span className="underline tracking-wider font-mono text-amber-400 font-bold">SAFAR100</span> for 15% OFF</span>
           </div>
         </div>
       </div>

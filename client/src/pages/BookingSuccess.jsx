@@ -33,7 +33,7 @@ export const BookingSuccess = () => {
   }
 
   const isPending = booking.bookingStatus === 'Pending';
-  const referenceNumber = booking.bookingReference || `TRV-${booking.id.slice(-8).toUpperCase()}`;
+  const referenceNumber = booking.bookingReference || `SFR-${booking.id.slice(-8).toUpperCase()}`;
 
   return (
     <div className="min-h-screen pt-28 pb-20 max-w-4xl mx-auto px-4 sm:px-6 bg-warm-950 text-stone-100 font-serif">

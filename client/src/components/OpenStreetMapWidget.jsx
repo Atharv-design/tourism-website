@@ -67,7 +67,7 @@ export default function OpenStreetMapWidget({
     const popupContent = `
       <div style="font-family: 'Poppins', sans-serif; padding: 6px 4px; min-width: 180px;">
         <span style="display: inline-block; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: #D97706; margin-bottom: 2px;">
-          TRAVEL100 VIP Destination
+          SAFAR Luxe Sanctuary
         </span>
         <h4 style="font-size: 14px; font-weight: 700; color: #1C1917; margin: 0 0 4px 0;">
           ${destinationName}

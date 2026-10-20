@@ -4,8 +4,9 @@ import react from '@vitejs/plugin-react';
 export default defineConfig({
   plugins: [react()],
   server: {
-    port: 5173,
+    port: 5175,
     host: true,
+    strictPort: true,
     proxy: {
       '/graphql': {
         target: 'https://safar-world.vercel.app',
@@ -14,8 +15,9 @@ export default defineConfig({
     },
   },
   preview: {
-    port: 5173,
+    port: 5175,
     host: true,
+    strictPort: true,
     proxy: {
       '/graphql': {
         target: 'https://safar-world.vercel.app',

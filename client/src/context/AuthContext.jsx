@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { useLazyQuery, useMutation } from '@apollo/client';
+import { apolloClient } from '../apollo/client';
 import { GET_ME } from '../apollo/queries';
 import { LOGIN_MUTATION, REGISTER_MUTATION, GOOGLE_LOGIN_MUTATION } from '../apollo/mutations';
 import { jwtDecode } from 'jwt-decode';
@@ -8,7 +9,7 @@ import { signInWithGoogleFirebase, signOut as firebaseSignOut } from '../config/
 const AuthContext = createContext(null);
 
 export const AuthProvider = ({ children }) => {
-  const [token, setToken] = useState(() => localStorage.getItem('travel100_token'));
+  const [token, setToken] = useState(() => localStorage.getItem('safar_token') || localStorage.getItem('travel100_token'));
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
@@ -43,7 +44,8 @@ export const AuthProvider = ({ children }) => {
   }, [meData, meError]);
 
   const saveAuthSession = (tokenData, userData) => {
-    localStorage.setItem('travel100_token', tokenData);
+    localStorage.setItem('safar_token', tokenData);
+    localStorage.removeItem('travel100_token');
     setToken(tokenData);
     setUser(userData);
 
@@ -132,7 +134,11 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    localStorage.removeItem('safar_token');
     localStorage.removeItem('travel100_token');
+    try {
+      apolloClient.clearStore().catch(() => {});
+    } catch (e) {}
     try {
       firebaseSignOut();
     } catch (e) {}

@@ -11,9 +11,10 @@ const optimizeImageUrl = (url, width = 640) => {
   return url;
 };
 
-export const PackageCard = ({ pkg }) => {
+export const PackageCard = ({ pkg, searchParamsString = '' }) => {
   const emiPerMonth = Math.round((pkg.price || 30000) / 6);
   const strikePrice = Math.round((pkg.price || 30000) * 1.25);
+  const targetUrl = searchParamsString ? `/packages/${pkg.id}?${searchParamsString}` : `/packages/${pkg.id}`;
 
   return (
     <div className="gold-bezel shimmer-sweep group rounded-3xl overflow-hidden flex flex-col justify-between font-sans">
@@ -102,7 +103,7 @@ export const PackageCard = ({ pkg }) => {
         </div>
 
         <Link
-          to={`/packages/${pkg.id}`}
+          to={targetUrl}
           className="shimmer-sweep px-5 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-stone-950 flex items-center gap-1.5 shadow-[0_4px_20px_rgba(245,158,11,0.35)] hover:scale-105 active:scale-95 transition-all cursor-pointer font-sans"
         >
           <span>Book Now</span>

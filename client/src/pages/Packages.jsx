@@ -198,7 +198,7 @@ export const Packages = () => {
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {filteredPackages?.map((pkg) => (
-              <PackageCard key={pkg.id} pkg={pkg} />
+              <PackageCard key={pkg.id} pkg={pkg} searchParamsString={searchParams.toString()} />
             ))}
             {filteredPackages?.length === 0 && (
               <div className="col-span-full text-center py-16 bg-warm-900/80 border border-amber-500/20 rounded-3xl p-8 shadow-xl font-sans">

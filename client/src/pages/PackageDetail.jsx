@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { useParams, useNavigate, Link } from 'react-router-dom';
+import { useParams, useNavigate, Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GET_PACKAGE } from '../apollo/queries';
 import { useAuth } from '../context/AuthContext';
@@ -13,6 +13,7 @@ import {
 
 export const PackageDetail = () => {
   const { id } = useParams();
+  const [searchParams] = useSearchParams();
   const navigate = useNavigate();
   const { isAuthenticated, openAuthModal } = useAuth();
 
@@ -517,7 +518,16 @@ export const PackageDetail = () => {
   const nearbyAttractions = getNearbyAttractionsFromHotel(pkg);
 
   const handleBookNow = () => {
-    const bookingUrl = `/book/${pkg.id}?roomType=${encodeURIComponent(currentRoom.type)}&price=${calculatedPrice}`;
+    const checkIn = searchParams.get('checkIn');
+    const checkOut = searchParams.get('checkOut');
+    const guests = searchParams.get('guests');
+    const rooms = searchParams.get('rooms');
+
+    let bookingUrl = `/book/${pkg.id}?roomType=${encodeURIComponent(currentRoom.type)}&price=${calculatedPrice}`;
+    if (checkIn) bookingUrl += `&checkIn=${encodeURIComponent(checkIn)}`;
+    if (checkOut) bookingUrl += `&checkOut=${encodeURIComponent(checkOut)}`;
+    if (guests) bookingUrl += `&guests=${encodeURIComponent(guests)}`;
+    if (rooms) bookingUrl += `&rooms=${encodeURIComponent(rooms)}`;
 
     if (!isAuthenticated) {
       // 🔒 TRIGGER IN-PAGE POP-UP MODAL!

@@ -10,7 +10,7 @@ const httpLink = createHttpLink({
 });
 
 const authLink = setContext((_, { headers }) => {
-  const token = localStorage.getItem('travel100_token');
+  const token = localStorage.getItem('safar_token') || localStorage.getItem('travel100_token');
   return {
     headers: {
       ...headers,

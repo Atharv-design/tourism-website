@@ -1,4 +1,5 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import { useQuery } from '@apollo/client';
 import { GET_DESTINATIONS } from '../apollo/queries';
 import { DestinationCard } from '../components/DestinationCard';
@@ -15,9 +16,18 @@ const CATEGORIES = [
 ];
 
 export const Destinations = () => {
+  const [searchParams] = useSearchParams();
+  const querySearch = searchParams.get('search') || '';
+  const queryCategory = searchParams.get('category') || 'All';
+
   const { data, loading, error } = useQuery(GET_DESTINATIONS);
-  const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [searchTerm, setSearchTerm] = useState(querySearch);
+  const [selectedCategory, setSelectedCategory] = useState(queryCategory);
+
+  useEffect(() => {
+    if (querySearch) setSearchTerm(querySearch);
+    if (queryCategory) setSelectedCategory(queryCategory);
+  }, [querySearch, queryCategory]);
 
   const filteredDestinations = useMemo(() => {
     if (!data?.destinations) return [];
